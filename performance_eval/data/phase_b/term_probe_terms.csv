@@ -1,0 +1,49 @@
+group,term_hi,item_id,accepted
+error,अवतल,milu_hi_7e511525cf5d,concave|कॉनकेव|कोंकेव
+error,उत्तल,milu_hi_7e511525cf5d,convex|कॉन्वेक्स|कोन्वेक्स
+error,यौवनारम्भ,milu_hi_35893d48d3f0,puberty|adolescence|प्यूबर्टी
+error,पीयूषिका,milu_hi_35893d48d3f0,pituitary|pituitary gland|hypophysis|पिट्यूटरी|पिट्यूटरी ग्रंथि
+error,अवरक्त,milu_hi_ef47186e589b,infrared|infra red|infrared rays|इन्फ्रारेड
+error,खुरपका मुंहपका,milu_hi_116c1f51a5b1,foot and mouth disease|foot and mouth|hoof and mouth disease|fmd
+error,अस्थिसुषिरता,milu_hi_840cda340de3,osteoporosis|ऑस्टियोपोरोसिस|ओस्टियोपोरोसिस
+error,वाष्पदावी,milu_hi_4a6b3a60e90c,autoclave|autoclaving|ऑटोक्लेव
+error,आंत्रेतर,milu_hi_eaa11fe34f1f,parenteral|parenteral nutrition|पैरेंटरल|पैरेंटेरल
+error,विषाणु,milu_hi_3baa0972e7ef,virus|viruses|viral|वायरस
+error,जीवाणु,milu_hi_3baa0972e7ef,bacteria|bacterium|bacterial|बैक्टीरिया
+error,प्रतिरक्षी,milu_hi_c41667f66e00,antibody|antibodies|immunoglobulin|एंटीबॉडी|एंटीबाडी
+error,प्रतिजन,milu_hi_c41667f66e00,antigen|antigens|एंटीजन
+error,ओष्ठविदरण,milu_hi_64bf6c01fe61,cheilosis|cheilitis|angular cheilitis|cracked lips|chapped lips|कीलोसिस
+error,प्रदाह,milu_hi_ca1abc23e4e4,inflammation|inflammatory|इन्फ्लेमेशन
+error,प्रतिजैविक,milu_hi_bfda407d7ea8,antibiotic|antibiotics|एंटीबायोटिक|एंटीबायोटिक्स
+error,प्रतिस्कंदी,milu_hi_f253c40de47c,anticoagulant|anticoagulants|blood thinner|एंटीकोएगुलेंट
+error,निकट दृष्टि दोष,milu_hi_1d236050ab95,myopia|nearsightedness|near sightedness|shortsightedness|short sightedness|मायोपिया
+error,अरक्तता,milu_hi_17a7ba768ad3,anaemia|anemia|एनीमिया
+error,ऊष्मायन,milu_hi_81699519be52,incubation|incubation period|इन्क्यूबेशन
+error,सूखा रोग,milu_hi_54c650e6a046,rickets|रिकेट्स
+error,अन्नप्रणाली,milu_hi_4cd3da2d7f06,oesophagus|esophagus|gullet|food pipe|foodpipe|ईसोफेगस|इसोफेगस
+error,पट्टिकाणु,milu_hi_a352e8c0aafd,platelet|platelets|thrombocyte|thrombocytes|प्लेटलेट|प्लेटलेट्स
+error,गेहूं के बीज का तेल,milu_hi_e0117393fe56,wheat germ oil|wheatgerm oil
+comparison,अस्थिभंग,milu_hi_0b742d01cdec,fracture|fractures|bone fracture|फ्रैक्चर
+comparison,स्कंदन,milu_hi_e24a17a3854f,coagulation|clotting|blood clotting|कोएगुलेशन|क्लॉटिंग
+comparison,अस्थिमृदुता,milu_hi_a39d5857f2d1,osteomalacia|ऑस्टियोमलेशिया
+comparison,अवटु,milu_hi_a725b9537510,thyroid|thyroid gland|थायरॉइड|थायराइड|थायरॉयड
+comparison,पित्ताशय,milu_hi_691e4bd72231,gallbladder|gall bladder|गॉलब्लैडर
+comparison,निषेचन,milu_hi_de74bd8b6e00,fertilization|fertilisation|फर्टिलाइजेशन
+comparison,यक्ष्मा,milu_hi_188e726cc4e8,tuberculosis|tb|phthisis|consumption|टीबी|ट्यूबरकुलोसिस
+comparison,श्रोणि,milu_hi_3ea8b0aa9f3c,pelvis|pelvic|पेल्विस
+comparison,मनोभ्रंश,milu_hi_3949ba2845f6,dementia|डिमेंशिया
+comparison,रक्तस्राव,milu_hi_f84761425e93,haemorrhage|hemorrhage|bleeding|हेमरेज|ब्लीडिंग
+comparison,संगरोध,milu_hi_2b989cb501a0,quarantine|क्वारंटाइन|क्वारंटीन
+comparison,अपतानिका,milu_hi_366ad3844bc9,tetany|टेटनी
+comparison,पराबैंगनी,milu_hi_758d5f7e99a5,ultraviolet|ultra violet|uv|अल्ट्रावायलेट|यूवी
+comparison,अग्न्याशय,milu_hi_b42c88b95144,pancreas|पैंक्रियास
+comparison,उत्परिवर्ती,milu_hi_6935475334dd,mutant|mutants|mutation|mutated|म्यूटेंट
+comparison,बंध्यता,milu_hi_d568da9cf13e,infertility|sterility|इनफर्टिलिटी
+comparison,कुष्ठ,milu_hi_fd99d22e5c58,leprosy|hansen's disease|hansen disease|लेप्रोसी
+comparison,मज्जा,milu_hi_fc17f86d71a4,marrow|bone marrow|medulla|मैरो
+comparison,अतिक्षुधा,milu_hi_7f395945c5f9,hyperphagia|polyphagia|bulimia|excessive hunger|हाइपरफेजिया
+comparison,पर्युदर्याशोथ,milu_hi_bc58563bcd0c,peritonitis|पेरिटोनाइटिस
+comparison,रोधगलन,milu_hi_d339593057fa,infarction|myocardial infarction|infarct|heart attack|इन्फार्क्शन
+comparison,ग्रसनी,milu_hi_a2c3f7a3bc7c,pharynx|pharyngeal|throat|फैरिंक्स
+comparison,संलक्षण,milu_hi_c0d9c2ee99e0,syndrome|सिंड्रोम
+comparison,मेरुदण्ड,milu_hi_3a35f0f836da,spinal cord|spine|spinal column|vertebral column|backbone|स्पाइनल कॉर्ड
