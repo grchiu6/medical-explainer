@@ -36,12 +36,17 @@ class StageBudget:
 
 
 def run_batches(batches: list[tuple[str, str]], call_fn, out_path: Path, budget: StageBudget,
-                parse=parse_json) -> None:
+                parse=parse_json, workers: int = 1) -> None:
     """Call call_fn(prompt) per (key, prompt); append {"key", "data"} to out_path; skip keys already there.
 
-    One retry when the answer does not parse, then data = null. Prints the projected stage cost after the
-    first billed batch (spend so far x number of batches still to run + already spent).
+    One retry when the answer does not parse, then data = null. With workers > 1, batches run in a thread pool
+    (records are appended in completion order). The stage cap is checked before each batch is submitted, so up
+    to `workers` batches may finish after the cap is reached. Prints the projected stage cost after the first
+    finished batch.
     """
+    import threading
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -50,19 +55,48 @@ def run_batches(batches: list[tuple[str, str]], call_fn, out_path: Path, budget:
     todo = [(k, p) for k, p in batches if k not in done]
     print(f"{len(batches)} batches, {len(done)} already done, {len(todo)} to run")
     run_start = budget.spent()
-    with open(out_path, "a", encoding="utf-8") as f:
-        for i, (key, prompt) in enumerate(todo):
-            budget.check()
-            data = parse(call_fn(prompt))
-            if data is None:
-                data = parse(call_fn(prompt))
-            f.write(json.dumps({"key": key, "data": data}, ensure_ascii=False) + "\n")
-            f.flush()
-            if i == 0:
+    lock = threading.Lock()
+
+    def one(prompt):
+        data = parse(call_fn(prompt))
+        return data if data is not None else parse(call_fn(prompt))
+
+    with open(out_path, "a", encoding="utf-8") as f, ThreadPoolExecutor(max_workers=workers) as pool:
+        pending = {}
+        it = iter(todo)
+        n_done = 0
+
+        stop = []
+
+        def submit_next():
+            if stop:
+                return
+            nxt = next(it, None)
+            if nxt is not None:
+                try:
+                    budget.check()
+                except gf.BudgetExceeded as e:  # stop submitting; still write what is in flight (already billed)
+                    stop.append(e)
+                    return
+                pending[pool.submit(one, nxt[1])] = nxt[0]
+
+        for _ in range(workers):
+            submit_next()
+        while pending:
+            fut = next(as_completed(pending))
+            key = pending.pop(fut)
+            with lock:
+                f.write(json.dumps({"key": key, "data": fut.result()}, ensure_ascii=False) + "\n")
+                f.flush()
+            n_done += 1
+            if n_done == 1:
                 per = budget.spent() - run_start
                 print(f"projected stage cost ≈ ${run_start + per * len(todo):.3f} (cap ${budget.cap:.2f})")
-            if (i + 1) % 20 == 0:
-                print(f"  {i + 1}/{len(todo)} batches, stage spend ${budget.spent():.4f}")
+            if n_done % 20 == 0:
+                print(f"  {n_done}/{len(todo)} batches, stage spend ${budget.spent():.4f}")
+            submit_next()
+    if stop:
+        raise stop[0]
 
 
 # words that end in -s but are not plurals (or whose plural is the usual form of the term)

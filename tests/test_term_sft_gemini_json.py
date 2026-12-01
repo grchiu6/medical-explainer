@@ -62,3 +62,28 @@ def test_projection_uses_this_runs_spend(tmp_path, monkeypatch, capsys):
 
     gj.run_batches([("a", "p"), ("b", "p")], call, tmp_path / "o.jsonl", b)
     assert "projected stage cost ≈ $1.020" in capsys.readouterr().out
+
+
+def test_run_batches_parallel_writes_every_key_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(gf, "total_cost", lambda: 0.0)
+    out = tmp_path / "o.jsonl"
+    batches = [(f"k{i}", f"p{i}") for i in range(30)]
+    gj.run_batches(batches, lambda p: f'["{p}"]', out, gj.StageBudget(1.0), workers=6)
+    recs = [json.loads(l) for l in out.read_text().splitlines()]
+    assert sorted(r["key"] for r in recs) == sorted(k for k, _ in batches)
+    assert all(r["data"] == ["p" + r["key"][1:]] for r in recs)
+
+
+def test_parallel_cap_stop_keeps_finished_batches(tmp_path, monkeypatch):
+    cost = {"v": 0.0}
+    monkeypatch.setattr(gf, "total_cost", lambda: cost["v"])
+
+    def call(p):
+        cost["v"] += 0.1
+        return "[1]"
+
+    out = tmp_path / "o.jsonl"
+    with pytest.raises(gf.BudgetExceeded):
+        gj.run_batches([(f"k{i}", "p") for i in range(20)], call, out, gj.StageBudget(0.35), workers=2)
+    n = len(out.read_text().splitlines())
+    assert n == round(cost["v"] / 0.1)  # every billed batch was written

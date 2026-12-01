@@ -181,3 +181,12 @@ def test_budget_is_global_across_runs(fake, monkeypatch, tmp_path):
     with pytest.raises(gf.BudgetExceeded):
         gf.get_answer("p")
     assert gf.total_cost() == pytest.approx(0.75)
+
+
+def test_add_to_total_is_thread_safe(tmp_path, monkeypatch):
+    import threading
+    monkeypatch.setattr(gf, "TOTAL_PATH", tmp_path / "gemini_total_usage.json")
+    ts = [threading.Thread(target=lambda: [gf._add_to_total(0.001) for _ in range(50)]) for _ in range(8)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert abs(gf.total_cost() - 0.4) < 1e-9

@@ -10,6 +10,7 @@ literacy_eval keeps using models/gemini.py (2.5 Flash); this file is separate on
 
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -70,9 +71,13 @@ def total_cost() -> float:
     return float(json.loads(TOTAL_PATH.read_text(encoding="utf-8"))["cost_usd"])
 
 
+_TOTAL_LOCK = threading.Lock()  # Phase B stages call get_answer from worker threads
+
+
 def _add_to_total(cost: float) -> None:
-    TOTAL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    TOTAL_PATH.write_text(json.dumps({"cost_usd": total_cost() + cost}, indent=2), encoding="utf-8")
+    with _TOTAL_LOCK:
+        TOTAL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TOTAL_PATH.write_text(json.dumps({"cost_usd": total_cost() + cost}, indent=2), encoding="utf-8")
 
 
 def _budget() -> float:
@@ -80,6 +85,14 @@ def _budget() -> float:
 
 
 def _record(resp) -> None:
+    with _TOTAL_LOCK_USAGE:
+        _record_unlocked(resp)
+
+
+_TOTAL_LOCK_USAGE = threading.Lock()
+
+
+def _record_unlocked(resp) -> None:
     u = getattr(resp, "usage_metadata", None)
     p = (getattr(u, "prompt_token_count", 0) or 0) if u else 0
     o = (getattr(u, "candidates_token_count", 0) or 0) if u else 0
