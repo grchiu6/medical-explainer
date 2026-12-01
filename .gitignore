@@ -28,3 +28,6 @@ data/register_raw/
 data/register_corpus*/
 register_runs/
 data/register_eval/
+
+# CSTT glossary source PDF (76 MB; re-download URL in performance_eval/data/cstt/SOURCE.md)
+performance_eval/data/cstt/*.pdf
