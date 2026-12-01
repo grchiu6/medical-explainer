@@ -209,3 +209,50 @@ def test_mixed_validates_like_english_loader(tmp_path):
 def test_load_english_items_unchanged(tmp_path):
     p, hi = _mixed_fixture(tmp_path)
     assert data_milu.load_english_items(p, [hi]) == data_milu.load_mixed_items(p, [hi], "en", "en")
+
+
+def _ov_items():
+    from performance_eval.data_milu import _format_qwo
+
+    items = []
+    for k in range(3):
+        opts = {"A": f"a{k}", "B": f"b{k}"}
+        items.append({"id": f"m{k}", "question": f"q{k}", "options": opts,
+                      "question_with_options": _format_qwo(f"q{k}", opts), "answer_letter": "B", "n_options": 2})
+    return items
+
+
+def _ov_file(tmp_path, items, drop=None, keys=("A", "B")):
+    import json
+
+    p = tmp_path / "ov.jsonl"
+    p.write_text("".join(json.dumps({"item_id": it["id"], "question": f"G {it['question']}",
+                                     "options": {k: f"G {k}" for k in keys}, "gloss_ok": True}) + "\n"
+                         for it in items if it["id"] != drop), encoding="utf-8")
+    return p
+
+
+def test_overrides_replace_text_keep_gold(tmp_path):
+    from performance_eval.data_milu import load_item_overrides
+
+    items = _ov_items()
+    out = load_item_overrides(_ov_file(tmp_path, items), items)
+    assert [o["id"] for o in out] == ["m0", "m1", "m2"]
+    assert out[0]["question_with_options"] == "G q0\nA. G A\nB. G B"
+    assert out[0]["answer_letter"] == "B" and out[0]["n_options"] == 2
+
+
+def test_overrides_missing_item_raises(tmp_path):
+    from performance_eval.data_milu import load_item_overrides
+
+    items = _ov_items()
+    with pytest.raises(ValueError, match="m1"):
+        load_item_overrides(_ov_file(tmp_path, items, drop="m1"), items)
+
+
+def test_overrides_option_key_mismatch_raises(tmp_path):
+    from performance_eval.data_milu import load_item_overrides
+
+    items = _ov_items()
+    with pytest.raises(ValueError, match="option"):
+        load_item_overrides(_ov_file(tmp_path, items, keys=("A",)), items)

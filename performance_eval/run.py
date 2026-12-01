@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 
 from performance_eval.exclusions import apply_exclusions, exclusion_sidecar_fields, load_exclusions
 from performance_eval.data_milu import (
+    load_item_overrides,
     load_mixed_items,
     load_milu_hindi_medicine,
     pick_exemplars,
@@ -260,7 +261,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--system-prompt", choices=["default", *SYSTEM_PROMPTS], default="default",
                         help="HiMed only: replace its Hindi system message ('...answer in Hindi'). "
                              "Run both arms of a comparison with the same value")
+    parser.add_argument("--item-overrides", type=Path, default=None,
+                        help="JSONL (item_id, question, options) replacing each test item's Hindi text, e.g. "
+                             "Phase B0.2 glossed items; --language hi only; gold and item_ids unchanged")
     args = parser.parse_args(argv)
+    if args.item_overrides is not None and args.language != "hi":
+        parser.error("--item-overrides requires --language hi")
+    if args.item_overrides is not None and args.shuffle_options:
+        parser.error("--item-overrides is not supported with --shuffle-options (overrides keep native option order)")
     if args.system_prompt != "default" and args.model != "himed":
         parser.error("--system-prompt is only supported for --model himed")
     if args.reasoning_language is not None and not args.use_cot:
@@ -301,6 +309,8 @@ def main(argv: list[str] | None = None) -> None:
         test = [shuffle_item_options(it, seed=args.seed) for it in test]
     if args.limit is not None:
         test = test[: args.limit]
+    if args.item_overrides is not None:
+        test = load_item_overrides(args.item_overrides, test)
 
     passages = None
     if args.passages_file is not None:
@@ -332,6 +342,8 @@ def main(argv: list[str] | None = None) -> None:
         # Only when set, so sidecars written before this flag existed still match on resume.
         **({"reasoning_language": args.reasoning_language} if args.reasoning_language is not None else {}),
         **({"system_prompt": args.system_prompt} if args.system_prompt != "default" else {}),
+        **({"item_overrides_sha256": hashlib.sha256(args.item_overrides.read_bytes()).hexdigest()}
+           if args.item_overrides is not None else {}),
     })
 
     _set_seed(args.gen_seed)

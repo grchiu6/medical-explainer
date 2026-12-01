@@ -154,3 +154,30 @@ def load_mixed_items(translations_path, hindi_items: list[dict], question_lang: 
         out.append({**it, "question": question, "options": options,
                     "question_with_options": _format_qwo(question, options)})
     return out
+
+
+def load_item_overrides(path, items: list[dict]) -> list[dict]:
+    """Replace each item's question/options with the JSONL record of the same item_id (Phase B0.2 glossed
+    items). Keeps id, answer_letter and n_options so runs pair with c0_baseline by item_id. Every item must
+    have a record with the same option keys; extra records are ignored (for --limit smoke runs)."""
+    import json
+    from pathlib import Path
+
+    recs = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            recs[r["item_id"]] = r
+    missing = [it["id"] for it in items if it["id"] not in recs]
+    if missing:
+        raise ValueError(f"{path}: {len(missing)} item(s) have no override record, e.g. {missing[:5]}")
+    bad = [it["id"] for it in items if sorted(recs[it["id"]].get("options", {})) != sorted(it["options"])]
+    if bad:
+        raise ValueError(f"{path}: option keys differ from the item for {len(bad)} item(s), e.g. {bad[:5]}")
+    out = []
+    for it in items:
+        r = recs[it["id"]]
+        options = {l: r["options"][l] for l in sorted(it["options"])}
+        out.append({**it, "question": r["question"], "options": options,
+                    "question_with_options": _format_qwo(r["question"], options)})
+    return out

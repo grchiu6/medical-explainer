@@ -560,3 +560,62 @@ def test_system_prompt_rejected_for_other_models(tmp_path, fakes):
     with pytest.raises(SystemExit):
         run_mod.main(["--model", "nanda", "--condition", "x", "--system-prompt", "neutral",
                       "--output-dir", str(tmp_path)])
+
+
+def _write_overrides(tmp_path, items):
+    import json
+
+    p = tmp_path / "ov.jsonl"
+    p.write_text("".join(json.dumps({"item_id": t["id"], "question": f"GLOSSED {t['id']}",
+                                     "options": dict(t["options"]), "gloss_ok": True}) + "\n" for t in items),
+                 encoding="utf-8")
+    return p
+
+
+def test_run_item_overrides_used_and_recorded(tmp_path, fakes):
+    import json
+
+    from performance_eval.data_milu import split_test_fewshot
+
+    test, _ = split_test_fewshot(_fake_items(), fewshot_n=10, seed=42)
+    ov = _write_overrides(tmp_path, test)
+    run_mod.main(["--model", "himed", "--condition", "c0_gloss", "--item-overrides", str(ov),
+                  "--output-dir", str(tmp_path)])
+    rows = list(csv.DictReader(open(tmp_path / "himed_c0_gloss_raw.csv", encoding="utf-8")))
+    assert [r["item_id"] for r in rows] == [t["id"] for t in test]
+    assert rows[0]["question_with_options"].startswith("GLOSSED ")
+    assert "in Hindi" in fakes["prompts"][0]
+    cfg = json.loads((tmp_path / "himed_c0_gloss_raw.csv.config.json").read_text(encoding="utf-8"))
+    assert len(cfg["item_overrides_sha256"]) == 64
+
+
+def test_run_rejects_overrides_with_non_hindi_language(tmp_path, fakes):
+    ov = _write_overrides(tmp_path, _fake_items())
+    with pytest.raises(SystemExit):
+        run_mod.main(["--model", "himed", "--condition", "x", "--language", "en", "--translations", str(ov),
+                      "--item-overrides", str(ov), "--output-dir", str(tmp_path)])
+
+
+def test_sidecar_overrides_key_absent_by_default(tmp_path, fakes):
+    import json
+
+    run_mod.main(["--model", "himed", "--condition", "c", "--limit", "1", "--output-dir", str(tmp_path)])
+    cfg = json.loads((tmp_path / "himed_c_raw.csv.config.json").read_text(encoding="utf-8"))
+    assert "item_overrides_sha256" not in cfg
+
+
+def test_run_item_overrides_with_limit_needs_only_limited_items(tmp_path, fakes):
+    from performance_eval.data_milu import split_test_fewshot
+
+    test, _ = split_test_fewshot(_fake_items(), fewshot_n=10, seed=42)
+    ov = _write_overrides(tmp_path, test[:1])
+    run_mod.main(["--model", "himed", "--condition", "s", "--item-overrides", str(ov), "--limit", "1",
+                  "--output-dir", str(tmp_path)])
+    assert len(list(csv.DictReader(open(tmp_path / "himed_s_raw.csv", encoding="utf-8")))) == 1
+
+
+def test_run_rejects_overrides_with_shuffle(tmp_path, fakes):
+    ov = _write_overrides(tmp_path, _fake_items())
+    with pytest.raises(SystemExit):
+        run_mod.main(["--model", "himed", "--condition", "x", "--shuffle-options",
+                      "--item-overrides", str(ov), "--output-dir", str(tmp_path)])
