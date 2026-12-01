@@ -25,7 +25,7 @@ MODEL = "FreedomIntelligence/HiMed-8B"
 SYSTEM_PROMPT = "आप एक सहायक चिकित्सा शिक्षक हैं। दिए गए निर्देशों का पालन करते हुए हिंदी में उत्तर दें।"
 EOT = "<|eot_id|>"
 CFG = {"r": 16, "alpha": 32, "dropout": 0.05, "lr": 2e-4, "epochs": 2, "per_device_bs": 2, "grad_accum": 8,
-       "max_len": 1792, "warmup_ratio": 0.03, "seed": 42, "recall_max_new_tokens": 384, "recall_batch": 16}
+       "max_len": 1792, "warmup_ratio": 0.03, "seed": 42, "recall_max_new_tokens": 512, "recall_batch": 16}
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
@@ -40,6 +40,18 @@ def encode_example(ex: dict, tokenizer, max_len: int) -> dict | None:
     if len(p) + len(a) > max_len:
         return None
     return {"input_ids": p + a, "labels": [-100] * len(p) + a}
+
+
+def recall_gen_kwargs() -> dict:
+    """Same decoding as the B0.1 term probe (greedy, 512 new tokens, HiMed's sampling defaults neutralized)."""
+    from performance_eval.run import build_gen_kwargs
+
+    return build_gen_kwargs(False, max_new_tokens=CFG["recall_max_new_tokens"])
+
+
+def warmup_steps(total_steps: int) -> int:
+    """warmup_ratio as explicit steps (TrainingArguments.warmup_ratio is deprecated in transformers 5.x)."""
+    return max(1, math.ceil(CFG["warmup_ratio"] * total_steps))
 
 
 def half_epoch_steps(n_examples: int, effective_batch: int) -> int:
@@ -79,8 +91,14 @@ def _collate(pad_id):
 
 
 def _val_terms(term_list: Path, limit: int | None) -> list[dict]:
-    rows = [r for r in _read_jsonl(term_list) if r["kind"] == "b1" and r["split"] == "val"]
-    return rows[:limit] if limit else rows
+    """Held-out B1 terms whose probed Hindi word (first variant) is not a variant of any training term,
+    so recall measures transfer, not memorized near-duplicates (b cell / b-cell, ज्वर under pyrexia)."""
+    from performance_eval.cstt_glossary import hi_letters
+
+    rows = _read_jsonl(term_list)
+    seen = {hi_letters(v["hi"]) for r in rows if r["split"] == "train" for v in r["variants"]}
+    out = [r for r in rows if r["kind"] == "b1" and r["split"] == "val" and hi_letters(r["variants"][0]["hi"]) not in seen]
+    return out[:limit] if limit else out
 
 
 def _recall(model, tok, terms: list[dict]) -> tuple[float, list[dict]]:
@@ -97,8 +115,7 @@ def _recall(model, tok, terms: list[dict]) -> tuple[float, list[dict]]:
                                            add_generation_prompt=True, tokenize=False) for t in chunk]
         enc = tok(prompts, return_tensors="pt", padding=True).to(model.device)
         with torch.no_grad():
-            gen = model.generate(**enc, max_new_tokens=CFG["recall_max_new_tokens"], do_sample=False,
-                                 pad_token_id=tok.pad_token_id)
+            gen = model.generate(**enc, **recall_gen_kwargs(), pad_token_id=tok.pad_token_id)
         for t, g in zip(chunk, gen[:, enc["input_ids"].shape[1]:]):
             ans = tok.decode(g, skip_special_tokens=True).strip()
             ok = score_response(ans, [t["en"], *t.get("en_synonyms", [])])
@@ -131,10 +148,14 @@ def main(argv=None) -> None:
     train, skip_t = _encode_all(train_rows, tok, CFG["max_len"])
     val, skip_v = _encode_all(val_rows, tok, CFG["max_len"])
     eff = CFG["per_device_bs"] * CFG["grad_accum"]
+    import transformers
+
     step = 2 if args.smoke else half_epoch_steps(len(train), eff)
+    total = 4 if args.smoke else CFG["epochs"] * math.ceil(len(train) / eff)
     info = {"train_file": str(args.train), "val_file": str(args.val) if args.val else None, "n_train": len(train),
             "n_val": len(val), "skipped_too_long": {"train": skip_t, "val": skip_v}, "half_epoch_steps": step,
-            "cfg": CFG, "targets": TARGETS, "smoke": args.smoke}
+            "cfg": CFG, "targets": TARGETS, "smoke": args.smoke, "warmup_steps": warmup_steps(total),
+            "transformers": transformers.__version__}
     (args.out / "run_info.json").write_text(json.dumps(info, indent=2))
     print(json.dumps(info, indent=2))
 
@@ -148,7 +169,7 @@ def main(argv=None) -> None:
         output_dir=str(args.out), num_train_epochs=CFG["epochs"], max_steps=4 if args.smoke else -1,
         per_device_train_batch_size=CFG["per_device_bs"], per_device_eval_batch_size=CFG["per_device_bs"],
         gradient_accumulation_steps=CFG["grad_accum"], learning_rate=CFG["lr"], lr_scheduler_type="cosine",
-        warmup_ratio=CFG["warmup_ratio"], bf16=True, logging_steps=10, save_strategy="steps", save_steps=step,
+        warmup_steps=warmup_steps(total), bf16=True, logging_steps=10, save_strategy="steps", save_steps=step,
         eval_strategy="steps" if val else "no", eval_steps=step if val else None, save_only_model=True,
         seed=CFG["seed"], data_seed=CFG["seed"], report_to=[], remove_unused_columns=False,
         dataloader_num_workers=2)

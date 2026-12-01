@@ -54,3 +54,29 @@ def test_himed_lora_requires_adapter_env(monkeypatch):
     from models import himed_lora
     with pytest.raises(RuntimeError, match="HIMED_ADAPTER"):
         himed_lora.get_answer("x")
+
+
+def test_recall_decoding_matches_b0_probe():
+    from performance_eval.run import build_gen_kwargs
+    from performance_eval.term_sft.train_lora import recall_gen_kwargs
+    assert recall_gen_kwargs() == build_gen_kwargs(False, max_new_tokens=512)
+
+
+def test_recall_terms_exclude_hindi_seen_in_training(tmp_path):
+    import json
+    from performance_eval.term_sft.train_lora import _val_terms
+    rows = [
+        {"en": "b cell", "kind": "b1", "split": "val", "variants": [{"hi": "बी कोशिका"}]},
+        {"en": "b-cell", "kind": "b1", "split": "train", "variants": [{"hi": "बी कोशिका"}]},
+        {"en": "osteoporosis", "kind": "b1", "split": "val", "variants": [{"hi": "अस्थिसुषिरता"}]},
+        {"en": "x", "kind": "cstt_sample", "split": "train", "variants": [{"hi": "अस्थि"}]},
+    ]
+    p = tmp_path / "t.jsonl"
+    p.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
+    assert [t["en"] for t in _val_terms(p, None)] == ["osteoporosis"]
+
+
+def test_warmup_steps():
+    from performance_eval.term_sft.train_lora import warmup_steps
+    assert warmup_steps(2538) == 77  # ceil(0.03 * 2538)
+    assert warmup_steps(4) == 1

@@ -9,7 +9,7 @@ Everything below is committed data; nothing is generated with Gemini on PACE.
 | 2 | B6 LoRA, 95% of terms + val (val loss, val term recall, checkpoint choice) | `phase_b/train/term_sft_95/` |
 | 3 | B6 LoRA, 100% of terms, same settings (the model that will be scored) | `phase_b/train/term_sft_100/` |
 
-Jobs 2 and 3 use identical settings and save a LoRA checkpoint every half epoch (4 per run). Job 2's
+Jobs 2 and 3 use identical settings and save a LoRA checkpoint every half epoch. Job 2's
 `selection.json` names the half-epoch point with the best validation term recall; the scored model is job 3's
 checkpoint at that same point. This replaces "wait for the 95% run, then retrain" so both can queue at once.
 
@@ -33,7 +33,7 @@ sbatch scripts/phase_b_train.sh --smoke performance_eval/data/phase_b/sft_train.
 Check:
 - `milu_hi_med/himed_smoke_gloss_list_raw.csv`: 3 rows; `question_with_options` has English in parentheses.
 - `phase_b/train/smoke_term_sft_95/`: `checkpoint-2/`, `checkpoint-4/`, `recall.csv` (base + 2 rows), `selection.json`;
-  the `.err` log shows decreasing `loss` lines and no CUDA OOM.
+  the `.err` log shows decreasing `loss` lines and no CUDA OOM; `run_info.json` records the transformers version.
 
 Then delete them:
 ```bash
@@ -51,7 +51,7 @@ sbatch scripts/phase_b_train.sh performance_eval/data/phase_b/sft_train_full.jso
 ```
 
 GPU: the training script asks for one H100. If that queue is slow, override on the command line, e.g.
-`sbatch --gres=gpu:a100:1 scripts/phase_b_train.sh ...` (also fine: `l40s`, `h200`; not `v100`, `rtx_6000`, `mi210`).
+`sbatch --gres=gpu:a100:1 scripts/phase_b_train.sh ...` (also fine: `h200`; `l40s` works but may approach the 8 h limit — add `--time=12:00:00`; not `v100`, `rtx_6000`, `mi210`).
 Expected: 388 rows for job 1 (resume = re-run the same command); jobs 2–3 each finish in well under 8 h.
 Training does not resume mid-run: if a training job dies, re-submit it (it starts over).
 
@@ -68,8 +68,9 @@ The B5 result is read like B0.2: `c0_gloss_list` vs `c0_baseline`, exact McNemar
 ## 4. B7 scoring — DO NOT RUN until the B0 report exists and the user says go
 
 One scored attempt on the 388 items (design B7). Pick the checkpoint: `selection.json` → `best.epoch_fraction`;
-in `term_sft_100/`, use the checkpoint whose step / total steps equals that fraction (each run has 4 checkpoints,
-at 0.5, 1.0, 1.5, 2.0 epochs, so it is the same position in the sorted list).
+in `term_sft_100/`, use the checkpoint whose step / total steps (total = last checkpoint's step) is nearest to that
+fraction. Checkpoints sit at 0.5, 1.0, 1.5 and 2.0 epochs; when an epoch has an odd number of steps, the trainer also
+saves a final checkpoint 1–2 steps after the 2.0-epoch one — treat those two as the same point.
 
 ```bash
 EX="--exclude-file performance_eval/data/excluded_items.csv --exclude-file performance_eval/data/bad_translation_items.csv"
