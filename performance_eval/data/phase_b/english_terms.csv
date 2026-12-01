@@ -1,0 +1,3001 @@
+en,sources,medmcqa_df
+abdomen,ncert_en|medmcqa,1180
+abdominal aorta,medmcqa,97
+abdominal mass,medmcqa,109
+abdominal pain,ncert_en|medmcqa,780
+abducen,medmcqa,71
+abducent,medmcqa,117
+abduction,medmcqa,271
+abortion,ncert_en|medmcqa,479
+abscess,medmcqa,1033
+absence seizure,medmcqa,97
+absorption,ncert_en|medmcqa,618
+acanthamoeba,medmcqa,80
+accommodation,ncert_en,67
+ace inhibitor,medmcqa,230
+acellular,ncert_en,39
+acetaminophen,medmcqa,83
+acetazolamide,medmcqa,152
+acetyl choline,ncert_en,36
+acetyl coa,ncert_en|medmcqa,199
+acetylcholine,medmcqa,278
+ach,medmcqa,108
+achalasia,medmcqa,265
+achalasia cardia,medmcqa,167
+achondroplasia,medmcqa,89
+acid,ncert_en,4417
+acid phosphatase,medmcqa,119
+acidic,ncert_en,124
+acidosis,medmcqa,811
+acne,ncert_en,189
+acoustic neuroma,medmcqa,176
+acromegaly,ncert_en|medmcqa,122
+acth,ncert_en|medmcqa,274
+actin,ncert_en|medmcqa,119
+actinomyce,medmcqa,107
+actinomycosis,medmcqa,99
+action potential,ncert_en|medmcqa,140
+activator,ncert_en,124
+active,ncert_en,1075
+active site,ncert_en,37
+active transport,ncert_en|medmcqa,51
+acute cholecystitis,medmcqa,116
+acute inflammation,medmcqa,102
+acute lymphoblastic leukemia,medmcqa,70
+acute myeloid leukemia,medmcqa,75
+acute onset,medmcqa,133
+acute pancreatitis,medmcqa,328
+acute rheumatic fever,medmcqa,84
+acute tubular necrosis,medmcqa,65
+acyclovir,medmcqa,179
+adaptation,ncert_en,70
+addiction,ncert_en,75
+addison's disease,ncert_en|medmcqa,128
+adduction,medmcqa,208
+adductor pollicis,medmcqa,63
+adenine,ncert_en,69
+adenocarcinoma,medmcqa,614
+adenoid,medmcqa,143
+adenoma,medmcqa,828
+adenomyosis,medmcqa,67
+adenosine,ncert_en,248
+adenosine deaminase,ncert_en,62
+adenovirus,medmcqa,210
+adh,ncert_en|medmcqa,155
+adipose tissue,ncert_en,107
+adjuvant,medmcqa,70
+adolescence,ncert_en,32
+adolescent,medmcqa,148
+adp,ncert_en,110
+adrenal,ncert_en,724
+adrenal gland,ncert_en|medmcqa,85
+adrenal hyperplasia,medmcqa,177
+adrenal medulla,ncert_en|medmcqa,56
+adrenaline,ncert_en|medmcqa,355
+adverse effect,medmcqa,311
+aede,medmcqa,143
+aerial,ncert_en,415
+aerobic,ncert_en,78
+aerosol,ncert_en,62
+afb,medmcqa,64
+afferent arteriole,ncert_en|medmcqa,47
+affinity,medmcqa,227
+afp,medmcqa,193
+agar,ncert_en,412
+agglutination test,medmcqa,66
+aging,ncert_en,52
+aids,ncert_en|medmcqa,501
+air embolism,medmcqa,72
+airway,medmcqa,397
+alanine,ncert_en|medmcqa,335
+albendazole,medmcqa,94
+albumin,ncert_en|medmcqa,437
+alcohol,ncert_en|medmcqa,1240
+alcohol abuse,ncert_en|medmcqa,41
+alcohol dehydrogenase,ncert_en|medmcqa,50
+alcoholic,medmcqa,464
+alcoholism,medmcqa,163
+aldosterone,ncert_en|medmcqa,260
+alkaline phosphatase,medmcqa,403
+alkaloid,ncert_en,64
+alkaptonuria,medmcqa,132
+alkylating agent,medmcqa,69
+allergic reaction,ncert_en,52
+allergy,ncert_en,129
+allopurinol,medmcqa,154
+alopecia,medmcqa,245
+alopecia areata,medmcqa,84
+alpha fetoprotein,medmcqa,65
+alprazolam,medmcqa,71
+altered sensorium,medmcqa,116
+aluminium,medmcqa,89
+alveoli,ncert_en|medmcqa,134
+alzheimer's disease,medmcqa,251
+alzheimer’,ncert_en,57
+amalgam,ncert_en|medmcqa,246
+amantadine,medmcqa,77
+amenorrhea,medmcqa,320
+amenorrhoea,medmcqa,145
+amikacin,medmcqa,101
+amiloride,medmcqa,98
+amino acid,ncert_en|medmcqa,791
+aminoacid,medmcqa,68
+aminoglycoside,medmcqa,146
+amiodarone,medmcqa,206
+aml,medmcqa,196
+amlodipine,medmcqa,80
+ammonia,ncert_en|medmcqa,149
+amniocentesis,ncert_en,92
+amniotic fluid,ncert_en|medmcqa,218
+amoebiasis,ncert_en|medmcqa,102
+amoxicillin,ncert_en|medmcqa,114
+amphetamine,ncert_en|medmcqa,167
+amphotericin b,medmcqa,148
+ampicillin,ncert_en|medmcqa,240
+amplification,ncert_en,74
+amplitude,medmcqa,72
+ampulla,medmcqa,109
+amygdala,ncert_en|medmcqa,52
+amylase,medmcqa,198
+amyloid,medmcqa,259
+amyloidosis,medmcqa,320
+ana,medmcqa,85
+anaemia,ncert_en|medmcqa,482
+anaesthesia,medmcqa,493
+anaesthetic agent,medmcqa,166
+anaesthetics,ncert_en,67
+anal canal,medmcqa,109
+anal sphincter,ncert_en,32
+analgesia,medmcqa,155
+analgesic,ncert_en|medmcqa,157
+analgesics,medmcqa,88
+anaphylaxis,medmcqa,95
+anaplastic,medmcqa,260
+anastomosis,medmcqa,167
+anatomical,ncert_en,196
+anatomy,ncert_en,58
+androgen,ncert_en|medmcqa,239
+anemia,ncert_en|medmcqa,1935
+anemia of chronic disease,medmcqa,64
+anencephaly,medmcqa,141
+anesthesia,medmcqa,376
+angina,ncert_en|medmcqa,380
+angina pectoris,ncert_en|medmcqa,73
+angiofibroma,medmcqa,150
+angiotensin,medmcqa,188
+angiotensin ii,ncert_en|medmcqa,72
+angle closure glaucoma,medmcqa,148
+animal,ncert_en,287
+anion,ncert_en,190
+anion gap,medmcqa,150
+ankle,ncert_en|medmcqa,337
+ankle joint,medmcqa,77
+ankylosing spondylitis,medmcqa,237
+ankylosis,medmcqa,69
+anophele,medmcqa,118
+anorexia,medmcqa,182
+ant,ncert_en,73
+antacid,ncert_en|medmcqa,68
+anterior cerebral,medmcqa,104
+anterior cerebral artery,medmcqa,79
+anterior chamber,medmcqa,130
+anterior pituitary,ncert_en|medmcqa,55
+anterior uveitis,medmcqa,153
+anterior wall,medmcqa,96
+anthrax,medmcqa,146
+antibacterial,medmcqa,65
+antibiotic,ncert_en|medmcqa,536
+antibiotics,ncert_en|medmcqa,809
+antibody,ncert_en|medmcqa,1624
+anticoagulant,ncert_en|medmcqa,193
+antidepressant,medmcqa,171
+antidiuretic hormone,ncert_en,34
+antidote,medmcqa,140
+antiepileptic,medmcqa,85
+antigen,ncert_en|medmcqa,861
+antihypeensive,medmcqa,106
+antioxidant,ncert_en,90
+antipsychotic,medmcqa,145
+antitoxin,ncert_en,37
+antiviral,medmcqa,70
+antral,medmcqa,71
+anus,ncert_en|medmcqa,67
+anxiety,ncert_en|medmcqa,437
+anxiety disorder,medmcqa,147
+aorta,ncert_en|medmcqa,904
+aortic arch,ncert_en|medmcqa,95
+aortic dissection,medmcqa,84
+aortic regurgitation,medmcqa,177
+aortic stenosis,medmcqa,79
+aortic valve,medmcqa,137
+apgar score,medmcqa,73
+apical,ncert_en,296
+aplastic anemia,medmcqa,177
+apnea,medmcqa,123
+aponeurosis,medmcqa,68
+apoptosis,medmcqa,315
+appendicitis,medmcqa,246
+appendix,ncert_en|medmcqa,210
+appetite,medmcqa,227
+apple,ncert_en,52
+aqueous,medmcqa,163
+arachidonic acid,ncert_en|medmcqa,81
+arachnoid,ncert_en,87
+arch of aorta,medmcqa,113
+ard,medmcqa,139
+arginine,ncert_en|medmcqa,300
+arm,ncert_en|medmcqa,658
+arm circumference,medmcqa,63
+arrhythmia,medmcqa,223
+arsenic,medmcqa,434
+arteriole,ncert_en|medmcqa,70
+artery,ncert_en|medmcqa,3876
+arthritis,ncert_en|medmcqa,522
+asbestosis,medmcqa,144
+ascariasis,ncert_en|medmcqa,52
+ascaris,ncert_en|medmcqa,148
+ascending colon,medmcqa,80
+ascending limb,ncert_en,55
+ascites,medmcqa,295
+ascorbic acid,medmcqa,69
+asha,medmcqa,69
+aspartate,medmcqa,69
+aspergillus,ncert_en|medmcqa,270
+asphyxia,medmcqa,147
+aspiration,medmcqa,593
+aspirin,medmcqa,554
+asthma,ncert_en|medmcqa,780
+asthmatic,medmcqa,68
+astigmatism,medmcqa,105
+astrocytoma,medmcqa,218
+asymmetrical,ncert_en,50
+asymptomatic,medmcqa,355
+ataxia,medmcqa,408
+atelectasis,medmcqa,91
+atherosclerosis,ncert_en|medmcqa,248
+athlete,ncert_en,63
+atopic dermatitis,medmcqa,139
+atp,ncert_en|medmcqa,393
+atpase,ncert_en,123
+atracurium,medmcqa,231
+atria,ncert_en,47
+atrial fibrillation,medmcqa,232
+atrial flutter,medmcqa,79
+atrium,ncert_en,283
+atrophic rhinitis,medmcqa,76
+atrophy,medmcqa,594
+atropine,medmcqa,603
+att,medmcqa,87
+auriculotemporal,medmcqa,113
+auriculotemporal nerve,medmcqa,94
+auscultation,medmcqa,174
+autism,medmcqa,114
+autoclaving,ncert_en,103
+autoimmune disease,medmcqa,68
+autonomic,medmcqa,203
+autopsy,medmcqa,257
+autosomal dominant,medmcqa,449
+autosomal recessive,medmcqa,391
+av node,medmcqa,76
+avascular necrosis,medmcqa,105
+axillary,ncert_en|medmcqa,584
+axillary nerve,medmcqa,165
+axis,ncert_en,291
+axon,ncert_en,129
+azathioprine,medmcqa,129
+b cell,medmcqa,350
+b lymphocyte,ncert_en,78
+b-cell,ncert_en|medmcqa,133
+bacilli,ncert_en,238
+bacillus,ncert_en|medmcqa,326
+bacillus anthracis,medmcqa,81
+bacteria,ncert_en|medmcqa,826
+bacterial,ncert_en|medmcqa,912
+bacterial endocarditis,medmcqa,85
+bacterial infection,ncert_en|medmcqa,121
+bacterial vaginosis,medmcqa,118
+bactericidal,medmcqa,80
+bacteriophage,ncert_en|medmcqa,76
+bacterium,ncert_en,62
+barbiturate,ncert_en|medmcqa,262
+barium,medmcqa,459
+barium enema,medmcqa,127
+barium swallow,medmcqa,126
+basal body,ncert_en,32
+basal cell carcinoma,medmcqa,178
+base,ncert_en|medmcqa,862
+base pair,ncert_en,38
+basement membrane,ncert_en,247
+basilar artery,medmcqa,79
+basophil,ncert_en,91
+bcg,medmcqa,252
+beak,ncert_en,30
+benign tumor,ncert_en|medmcqa,74
+benzodiazepine,ncert_en|medmcqa,199
+berry,ncert_en,97
+berry aneurysm,medmcqa,82
+beta blocker,medmcqa,312
+betamethasone,medmcqa,100
+bicarbonate,ncert_en|medmcqa,334
+biceps,medmcqa,187
+bifurcation,medmcqa,99
+bilayer,ncert_en,29
+bile,ncert_en|medmcqa,736
+bile acid,medmcqa,99
+bile duct,ncert_en|medmcqa,307
+bile salt,ncert_en,81
+biliary atresia,medmcqa,74
+biliary cirrhosis,medmcqa,120
+bilirubin,ncert_en|medmcqa,486
+bioavailability,medmcqa,127
+biochemical,ncert_en,176
+biological,ncert_en,179
+biopsy,ncert_en|medmcqa,1865
+biosynthesis,ncert_en,71
+biotin,medmcqa,161
+bipolar,ncert_en,243
+bipolar disorder,medmcqa,89
+bird,ncert_en,69
+birth,ncert_en,648
+birth rate,ncert_en,42
+birth weight,medmcqa,172
+bladder,medmcqa,1174
+blast,medmcqa,133
+bleed,ncert_en,298
+bleeding,medmcqa,1705
+bleeding disorder,medmcqa,74
+blind,ncert_en,128
+blindness,ncert_en|medmcqa,356
+blister,medmcqa,137
+blood,ncert_en|medmcqa,6093
+blood brain barrier,medmcqa,71
+blood cell,ncert_en,223
+blood culture,medmcqa,174
+blood flow,ncert_en|medmcqa,383
+blood glucose,ncert_en|medmcqa,224
+blood group,ncert_en,160
+blood grouping,ncert_en,30
+blood loss,medmcqa,143
+blood pressure,ncert_en|medmcqa,845
+blood smear,medmcqa,152
+blood sugar,ncert_en|medmcqa,127
+blood supply,ncert_en|medmcqa,262
+blood transfusion,ncert_en|medmcqa,292
+blood urea,medmcqa,81
+blood vessel,ncert_en|medmcqa,305
+blood volume,ncert_en|medmcqa,97
+blue,medmcqa,651
+blurring of vision,medmcqa,74
+bmi,medmcqa,113
+body,ncert_en,3712
+body fluid,ncert_en|medmcqa,33
+body surface,ncert_en,69
+body temperature,ncert_en|medmcqa,108
+body weight,ncert_en|medmcqa,144
+bone,ncert_en|medmcqa,3336
+bone formation,medmcqa,65
+bone marrow,ncert_en|medmcqa,628
+bone marrow transplantation,ncert_en,30
+bone resorption,ncert_en,71
+bone tumor,medmcqa,63
+bony,ncert_en,238
+botulism,medmcqa,88
+brachial,medmcqa,321
+brachioradialis,medmcqa,63
+bradycardia,medmcqa,312
+brain,ncert_en|medmcqa,1773
+brain abscess,medmcqa,63
+brain stem,ncert_en,70
+brain tumor,medmcqa,95
+branch,ncert_en,1023
+branchial cyst,medmcqa,68
+breast,ncert_en|medmcqa,1996
+breast ca,medmcqa,67
+breast cancer,ncert_en|medmcqa,378
+breast carcinoma,medmcqa,216
+breast feeding,ncert_en|medmcqa,136
+breast milk,ncert_en|medmcqa,210
+breastfeeding,ncert_en|medmcqa,53
+breath sound,medmcqa,105
+breathing,ncert_en,467
+breathlessness,medmcqa,157
+breech presentation,medmcqa,110
+brimonidine,medmcqa,73
+broad ligament,medmcqa,73
+bromocriptine,medmcqa,109
+bronchi,ncert_en,63
+bronchial asthma,medmcqa,317
+bronchiectasis,medmcqa,255
+bronchiole,ncert_en,73
+bronchiolitis,medmcqa,112
+bronchitis,ncert_en,193
+bronchodilator,medmcqa,65
+bronchoscopy,medmcqa,115
+bronchospasm,medmcqa,67
+bronchus,medmcqa,213
+brucella,medmcqa,130
+bruise,medmcqa,116
+buccal,medmcqa,290
+bud,ncert_en,113
+budding,ncert_en,54
+bullous pemphigoid,medmcqa,155
+bun,medmcqa,82
+bundle of his,ncert_en,38
+bupivacaine,medmcqa,203
+buprenorphine,medmcqa,86
+burkitt's lymphoma,medmcqa,112
+burn,ncert_en|medmcqa,645
+ca breast,medmcqa,119
+ca cervix,medmcqa,118
+cad,ncert_en,34
+caesarean section,medmcqa,74
+caffeine,ncert_en,37
+calcification,medmcqa,695
+calcitonin,medmcqa,220
+calcium,ncert_en|medmcqa,1548
+calcium carbonate,ncert_en|medmcqa,31
+calcium channel blocker,medmcqa,175
+calcium ion,ncert_en,33
+calcium phosphate,ncert_en|medmcqa,35
+calculus,medmcqa,128
+calory,ncert_en|medmcqa,68
+camp,medmcqa,226
+cancer,ncert_en|medmcqa,2137
+cancer cell,ncert_en,43
+candida,medmcqa,548
+candida albican,medmcqa,175
+candidiasis,medmcqa,252
+canine,medmcqa,242
+cannabis,medmcqa,185
+capillary,ncert_en|medmcqa,440
+capping,ncert_en,52
+capsule,ncert_en,434
+captopril,medmcqa,91
+carbamazepine,medmcqa,294
+carbohydrate,ncert_en|medmcqa,361
+carbon dioxide,ncert_en|medmcqa,107
+carbon monoxide,ncert_en|medmcqa,167
+carbonic anhydrase,ncert_en|medmcqa,114
+carboxylation,medmcqa,67
+carcinoid syndrome,medmcqa,82
+carcinoid tumor,medmcqa,81
+carcinoma,medmcqa,4807
+carcinoma breast,medmcqa,168
+carcinoma cervix,medmcqa,183
+carcinoma colon,medmcqa,98
+carcinoma esophagus,medmcqa,77
+carcinoma in situ,medmcqa,70
+carcinoma stomach,medmcqa,78
+cardiac arrest,ncert_en,101
+cardiac cycle,ncert_en|medmcqa,29
+cardiac muscle,ncert_en,119
+cardiac output,ncert_en|medmcqa,314
+cardiac tamponade,medmcqa,170
+cardiomegaly,medmcqa,80
+cardiomyopathy,medmcqa,390
+carditis,medmcqa,100
+caries,medmcqa,365
+carotene,ncert_en|medmcqa,37
+carotid artery,ncert_en|medmcqa,162
+carotid body,medmcqa,65
+carpal,ncert_en,191
+carpal tunnel syndrome,medmcqa,87
+cartilage,ncert_en|medmcqa,203
+carvedilol,medmcqa,65
+case control study,medmcqa,159
+case fatality rate,medmcqa,101
+catabolism,ncert_en|medmcqa,54
+catalase,ncert_en|medmcqa,237
+cataract,ncert_en|medmcqa,864
+cataract surgery,ncert_en|medmcqa,87
+catecholamine,ncert_en|medmcqa,132
+catheter,medmcqa,218
+cation,ncert_en,39
+caudal,medmcqa,99
+cavernous sinus,medmcqa,180
+cbc,medmcqa,87
+cck,ncert_en,76
+cd4 count,medmcqa,74
+cect,medmcqa,182
+ceftazidime,medmcqa,65
+ceftriaxone,medmcqa,197
+celiac disease,medmcqa,110
+cell,ncert_en|medmcqa,9734
+cell body,ncert_en,36
+cell count,ncert_en,96
+cell cycle,ncert_en,136
+cell death,ncert_en,43
+cell division,ncert_en,29
+cell membrane,ncert_en|medmcqa,264
+cell type,ncert_en,91
+cell wall,ncert_en|medmcqa,239
+cellular,ncert_en,351
+cellularity,medmcqa,74
+cellulitis,medmcqa,173
+cellulose,ncert_en,44
+central incisor,medmcqa,156
+central nervous system,ncert_en|medmcqa,76
+centromere,ncert_en|medmcqa,35
+cephalosporin,medmcqa,164
+cereal,ncert_en|medmcqa,35
+cerebellum,ncert_en|medmcqa,268
+cerebral cortex,ncert_en|medmcqa,97
+cerebral hemisphere,ncert_en,29
+cerebrum,ncert_en|medmcqa,45
+ceruloplasmin,medmcqa,119
+cervical,medmcqa,1555
+cervical mucus,ncert_en,63
+cervix,ncert_en|medmcqa,794
+cesarean section,medmcqa,188
+cgmp,medmcqa,79
+cheek,medmcqa,190
+chemoprophylaxis,medmcqa,109
+chemotherapy,ncert_en|medmcqa,711
+chest,ncert_en,2074
+chest pain,ncert_en|medmcqa,378
+chest x ray,medmcqa,97
+chest x-ray,medmcqa,527
+chicken pox,medmcqa,149
+chickenpox,medmcqa,77
+chikungunya,ncert_en,45
+chill,ncert_en|medmcqa,130
+chlamydia,medmcqa,399
+chlamydia trachomatis,medmcqa,137
+chloramphenicol,ncert_en|medmcqa,217
+chlorine,ncert_en|medmcqa,190
+chloroform,ncert_en|medmcqa,42
+chloroquine,medmcqa,288
+chlorpromazine,medmcqa,176
+chlorpropamide,medmcqa,64
+chocolate agar,medmcqa,75
+choking,medmcqa,74
+cholangiocarcinoma,medmcqa,119
+cholecystitis,medmcqa,213
+cholecystokinin,ncert_en|medmcqa,50
+choledochal cyst,medmcqa,80
+cholera,ncert_en|medmcqa,437
+cholestasis,medmcqa,80
+cholesteatoma,medmcqa,110
+cholesterol,ncert_en|medmcqa,586
+chondrosarcoma,medmcqa,113
+chorda tympani,medmcqa,93
+chorea,medmcqa,159
+choroid plexus,medmcqa,66
+chromatin,ncert_en,93
+chromium,medmcqa,72
+chromosomal anomaly,ncert_en,36
+chromosome,ncert_en|medmcqa,598
+chronic bronchitis,medmcqa,122
+chronic inflammation,ncert_en,45
+chronic myeloid leukemia,medmcqa,97
+chronic osteomyelitis,medmcqa,77
+chronic renal failure,medmcqa,194
+cigarette smoking,ncert_en,47
+ciliary muscle,ncert_en,40
+cimetidine,medmcqa,131
+ciprofloxacin,medmcqa,293
+circulation,ncert_en|medmcqa,269
+circulatory,ncert_en,66
+cirrhosis,ncert_en|medmcqa,593
+cisplatin,medmcqa,220
+citrate,ncert_en,286
+citric acid,ncert_en,96
+citric acid cycle,ncert_en,66
+cl-,medmcqa,124
+class,ncert_en,614
+class ii,medmcqa,187
+clavicle,ncert_en|medmcqa,151
+cleft lip,medmcqa,127
+cleft palate,medmcqa,101
+clinical diagnosis,ncert_en,117
+clinical trial,ncert_en,110
+clitoris,ncert_en,42
+cll,medmcqa,116
+cloaca,ncert_en|medmcqa,33
+clomiphene,medmcqa,112
+clonidine,medmcqa,223
+clostridium,medmcqa,476
+clostridium botulinum,medmcqa,87
+clostridium difficile,medmcqa,87
+clostridium perfringen,medmcqa,137
+clostridium tetani,medmcqa,120
+clot,ncert_en|medmcqa,148
+clotting,ncert_en,218
+clotting factor,ncert_en,129
+clozapine,medmcqa,185
+clubbing,medmcqa,115
+cml,medmcqa,214
+cmv,medmcqa,409
+cns,ncert_en,416
+co2,ncert_en,407
+coagulation,ncert_en|medmcqa,347
+coagulopathy,medmcqa,66
+cobalt,medmcqa,63
+cobra,medmcqa,76
+cocaine,ncert_en|medmcqa,401
+cocci,ncert_en,134
+coccyx,ncert_en,30
+cochlea,ncert_en,79
+cochlear implant,ncert_en|medmcqa,48
+coconut,ncert_en,35
+codeine,ncert_en,41
+codon,ncert_en|medmcqa,102
+coenzyme,ncert_en,113
+coenzyme a,ncert_en,29
+coffee,ncert_en,34
+cohort study,medmcqa,67
+coicosteroid,medmcqa,208
+coitus,ncert_en,54
+colchicine,medmcqa,87
+cold,ncert_en,508
+collagen,ncert_en|medmcqa,536
+collar,ncert_en,57
+collecting duct,ncert_en,177
+colloid,medmcqa,162
+colon,medmcqa,981
+colon cancer,medmcqa,95
+colonoscopy,medmcqa,96
+colostrum,ncert_en,31
+colposcopy,medmcqa,90
+columnar,ncert_en,241
+coma,ncert_en,209
+communicable disease,ncert_en,44
+community,ncert_en,377
+competitive inhibitor,ncert_en,29
+complement,medmcqa,427
+computed tomography,ncert_en,99
+conception,ncert_en,54
+condensation,medmcqa,103
+condom,ncert_en|medmcqa,101
+conduction,medmcqa,289
+cone,ncert_en,203
+confusion,medmcqa,180
+congenital,ncert_en,1764
+congenital adrenal hyperplasia,medmcqa,131
+congenital cataract,medmcqa,73
+congenital malformation,medmcqa,68
+congestive cardiac failure,medmcqa,89
+congestive heart failure,ncert_en|medmcqa,218
+conjugation,medmcqa,164
+conjunctivitis,medmcqa,412
+connective,ncert_en,190
+connective tissue,ncert_en|medmcqa,187
+consciousness,medmcqa,198
+conservative management,medmcqa,84
+constipation,ncert_en|medmcqa,279
+constrictive pericarditis,medmcqa,132
+contact lens,medmcqa,88
+contraception,ncert_en,192
+contraceptive,ncert_en|medmcqa,512
+contraceptive method,ncert_en,32
+contractility,ncert_en,81
+contraction,ncert_en,664
+contraindication,medmcqa,336
+contrast,medmcqa,412
+contusion,medmcqa,141
+conversion disorder,medmcqa,101
+convulsion,medmcqa,202
+copper,ncert_en|medmcqa,578
+cord,medmcqa,1105
+cornea,ncert_en|medmcqa,465
+corneal,medmcqa,663
+corneal ulcer,medmcqa,137
+coronary artery disease,ncert_en,48
+corpus callosum,ncert_en|medmcqa,68
+corpus luteum,ncert_en|medmcqa,84
+corrosive,ncert_en,45
+cortex,ncert_en,185
+corticosteroid,medmcqa,182
+cortisol,ncert_en|medmcqa,253
+cotrimoxazole,medmcqa,110
+cough,ncert_en|medmcqa,747
+coughing,medmcqa,71
+cow,ncert_en,100
+crackle,medmcqa,64
+cramp,ncert_en,104
+cranial,ncert_en,730
+cranial nerve,ncert_en|medmcqa,457
+craniopharyngioma,medmcqa,143
+crao,medmcqa,70
+creatinine,medmcqa,461
+cretinism,ncert_en|medmcqa,45
+crf,medmcqa,85
+cricoarytenoid,medmcqa,100
+cricothyroid,medmcqa,144
+crohn's disease,medmcqa,310
+crossing,ncert_en,59
+cryptococcus,medmcqa,250
+crystalline lens,ncert_en,43
+csf,medmcqa,598
+ct scan,medmcqa,1025
+cuboidal,ncert_en,121
+culex,medmcqa,115
+culture,ncert_en,1005
+culture media,medmcqa,72
+cushing syndrome,medmcqa,108
+cushing's syndrome,medmcqa,118
+cxr,medmcqa,180
+cyanide,medmcqa,237
+cyanide poisoning,medmcqa,92
+cyanosis,medmcqa,264
+cyclic amp,ncert_en|medmcqa,57
+cyclophosphamide,medmcqa,242
+cyclosporine,medmcqa,202
+cyst,medmcqa,1621
+cysteine,ncert_en|medmcqa,192
+cystic fibrosis,ncert_en|medmcqa,299
+cystine,medmcqa,94
+cystitis,medmcqa,92
+cytochrome c,ncert_en|medmcqa,68
+cytokine,medmcqa,166
+cytology,medmcqa,139
+cytomegalovirus,medmcqa,173
+cytoplasm,ncert_en|medmcqa,183
+cytoplasmic,ncert_en,149
+cytosine,ncert_en,73
+cytosol,ncert_en,85
+cytotoxic,medmcqa,146
+danazol,medmcqa,107
+dantrolene,medmcqa,86
+dapsone,medmcqa,207
+datura,ncert_en,36
+dct,ncert_en|medmcqa,119
+dead body,medmcqa,79
+dead space,medmcqa,73
+deafness,medmcqa,351
+deamination,ncert_en,41
+death,ncert_en|medmcqa,1435
+death rate,ncert_en,128
+debridement,medmcqa,85
+decarboxylation,ncert_en,54
+deep tendon reflex,medmcqa,77
+deep vein,medmcqa,145
+deep vein thrombosis,medmcqa,118
+defense,ncert_en,56
+defense mechanism,ncert_en,36
+deficiency,ncert_en,3049
+deformity,ncert_en,442
+degeneration,ncert_en,430
+dehydration,ncert_en|medmcqa,223
+dehydrogenase,ncert_en,538
+deletion,ncert_en,156
+delirium,medmcqa,347
+delirium tremen,medmcqa,101
+delivery,ncert_en|medmcqa,829
+deltoid,medmcqa,175
+delusion,medmcqa,376
+denaturation,ncert_en|medmcqa,50
+dendrite,ncert_en|medmcqa,38
+dengue,ncert_en,245
+dental caries,ncert_en|medmcqa,75
+dentigerous cyst,medmcqa,70
+dentist,ncert_en,85
+denture,medmcqa,247
+dependence,ncert_en|medmcqa,146
+depression,ncert_en|medmcqa,1097
+dermatitis,medmcqa,582
+dermatitis herpetiformis,medmcqa,173
+dermatophyte,medmcqa,69
+dermis,medmcqa,114
+dermoid,medmcqa,189
+dermoid cyst,medmcqa,132
+descending limb,ncert_en|medmcqa,29
+desflurane,medmcqa,138
+development,ncert_en,1019
+deviation,ncert_en,177
+dexamethasone,medmcqa,220
+dextrose,medmcqa,176
+diabetes,ncert_en|medmcqa,1697
+diabetes insipidus,ncert_en|medmcqa,180
+diabetes mellitus,ncert_en|medmcqa,765
+diabetic,ncert_en|medmcqa,977
+diabetic ketoacidosis,medmcqa,91
+diabetic retinopathy,medmcqa,188
+dialysis,ncert_en|medmcqa,143
+diaphragm,ncert_en|medmcqa,394
+diaphysis,medmcqa,79
+diarrhea,medmcqa,820
+diarrhoea,ncert_en|medmcqa,470
+diastole,ncert_en|medmcqa,51
+diazepam,medmcqa,392
+dic,medmcqa,179
+diet,ncert_en|medmcqa,357
+differential diagnosis,medmcqa,114
+differentiated,ncert_en,230
+differentiation,ncert_en,122
+difficulty in breathing,medmcqa,68
+diffusion,ncert_en,310
+digestion,ncert_en,74
+digit,ncert_en,64
+digoxin,medmcqa,381
+dilated pupil,medmcqa,82
+diltiazem,medmcqa,88
+dip,medmcqa,71
+diphtheria,ncert_en|medmcqa,385
+diplopia,medmcqa,230
+disc,medmcqa,434
+discoloration,medmcqa,153
+disease,ncert_en|medmcqa,11053
+diseased,ncert_en,72
+disinfection,ncert_en|medmcqa,90
+dislocation,medmcqa,612
+disorder,ncert_en,2400
+dispersion,ncert_en,34
+distal convoluted tubule,ncert_en,59
+distal tubule,ncert_en,56
+distribution,medmcqa,432
+diuresis,ncert_en,79
+diuretics,ncert_en|medmcqa,245
+division,ncert_en,301
+dizziness,medmcqa,110
+dna,ncert_en|medmcqa,1577
+dna ligase,ncert_en,44
+dna polymerase,ncert_en,177
+dna replication,ncert_en|medmcqa,55
+dna synthesis,ncert_en,82
+dna virus,medmcqa,63
+dobutamine,medmcqa,111
+dopamine,ncert_en|medmcqa,497
+dorsal,ncert_en,540
+dot,medmcqa,171
+double stranded dna,ncert_en,46
+down syndrome,ncert_en|medmcqa,218
+down's syndrome,medmcqa,293
+doxycycline,medmcqa,262
+drainage,medmcqa,423
+drowsiness,ncert_en,44
+drug,ncert_en|medmcqa,8022
+drug abuse,ncert_en|medmcqa,58
+drug of choice,medmcqa,1184
+drug resistance,medmcqa,72
+dub,ncert_en|medmcqa,33
+duct,ncert_en,1442
+ductus arteriosus,medmcqa,207
+duodenal atresia,medmcqa,118
+duodenal ulcer,medmcqa,191
+duodenum,ncert_en|medmcqa,512
+dust,ncert_en,94
+dvt,medmcqa,103
+dwarfism,ncert_en|medmcqa,40
+dysentery,ncert_en,40
+dysgerminoma,medmcqa,195
+dysmenorrhea,medmcqa,76
+dysphagia,medmcqa,275
+dyspnea,medmcqa,249
+dystrophin,ncert_en|medmcqa,47
+ear,ncert_en|medmcqa,918
+ebv,medmcqa,237
+ecg,ncert_en|medmcqa,647
+echinococcus,medmcqa,104
+echo,medmcqa,80
+echocardiogram,medmcqa,65
+eclampsia,medmcqa,101
+ectoderm,ncert_en,167
+ectopic pregnancy,ncert_en|medmcqa,325
+edema,medmcqa,1067
+edrophonium,medmcqa,77
+edta,medmcqa,125
+eeg,medmcqa,216
+egg,ncert_en|medmcqa,355
+ejaculation,ncert_en,60
+elasticity,ncert_en,44
+elbow,ncert_en|medmcqa,411
+electrocardiogram,ncert_en|medmcqa,33
+electrolyte,ncert_en,207
+electron,ncert_en,347
+electrophoresis,ncert_en,188
+elimination,ncert_en|medmcqa,223
+elisa,ncert_en|medmcqa,201
+embolism,medmcqa,614
+embryo,ncert_en,89
+embryonic,ncert_en,104
+emphysema,ncert_en|medmcqa,303
+enalapril,medmcqa,204
+enamel,ncert_en|medmcqa,341
+encephalitis,ncert_en|medmcqa,396
+encephalopathy,medmcqa,364
+endocytosis,ncert_en,38
+endoderm,ncert_en,131
+endometrial cancer,medmcqa,78
+endometriosis,medmcqa,258
+endometrium,medmcqa,279
+endonuclease,ncert_en,77
+endoplasmic reticulum,ncert_en|medmcqa,164
+endoscopy,medmcqa,313
+endothelial cell,ncert_en,178
+endothelium,ncert_en|medmcqa,193
+endotoxin,medmcqa,105
+endotracheal intubation,medmcqa,67
+endotracheal tube,medmcqa,84
+energy,ncert_en,396
+enflurane,medmcqa,119
+entamoeba,ncert_en,124
+entamoeba histolytica,ncert_en|medmcqa,84
+enterococcus,medmcqa,110
+enterovirus,medmcqa,92
+enzyme,ncert_en|medmcqa,2043
+enzyme deficiency,medmcqa,79
+eosinophil,ncert_en|medmcqa,242
+eosinophilia,medmcqa,114
+epidermis,ncert_en,114
+epidermophyton,ncert_en|medmcqa,66
+epididymis,ncert_en,106
+epidural,medmcqa,224
+epiglottis,ncert_en,125
+epinephrine,ncert_en|medmcqa,358
+epiphysis,medmcqa,170
+epistaxis,medmcqa,185
+epithelial,ncert_en,492
+epithelial cell,medmcqa,219
+epithelium,ncert_en,686
+equilibrium,ncert_en,89
+erect,ncert_en,58
+erosion,medmcqa,222
+erythema,medmcqa,501
+erythema multiforme,medmcqa,67
+erythrocyte,ncert_en,130
+erythromycin,medmcqa,456
+erythropoiesis,ncert_en,41
+erythropoietin,ncert_en|medmcqa,151
+escherichia coli,ncert_en|medmcqa,119
+esmolol,medmcqa,85
+esophageal varice,medmcqa,92
+esophagus,medmcqa,685
+esr,medmcqa,230
+essential amino acid,ncert_en,44
+ester,ncert_en,73
+estradiol,ncert_en|medmcqa,145
+estrogen,ncert_en|medmcqa,604
+etc,medmcqa,73
+ethambutol,medmcqa,299
+ethanol,ncert_en|medmcqa,106
+ether,ncert_en|medmcqa,212
+ethmoid,medmcqa,223
+ethosuximide,medmcqa,77
+ethylene oxide,medmcqa,72
+eukaryote,ncert_en|medmcqa,41
+eukaryotic,ncert_en,44
+ewing's sarcoma,medmcqa,168
+excision,medmcqa,526
+excretion,ncert_en,348
+excretory,ncert_en,47
+exercise,ncert_en,390
+exophthalmo,medmcqa,67
+exotoxin,medmcqa,86
+expiration,ncert_en,102
+extension,medmcqa,406
+external ear,ncert_en|medmcqa,32
+external rotation,medmcqa,91
+extraction,medmcqa,314
+eye,ncert_en|medmcqa,1766
+eyeball,ncert_en,104
+eyelid,ncert_en|medmcqa,208
+face,ncert_en|medmcqa,841
+facial,medmcqa,1294
+facial nerve,medmcqa,539
+factor ix,medmcqa,89
+factor v,medmcqa,73
+factor viii,medmcqa,166
+fadh2,ncert_en,32
+faeces,ncert_en,55
+failure to thrive,medmcqa,88
+fallopian tube,ncert_en|medmcqa,204
+false negative,medmcqa,82
+false positive,medmcqa,116
+family,ncert_en,781
+fascia,ncert_en|medmcqa,344
+fasting,medmcqa,229
+fat,ncert_en|medmcqa,772
+fat embolism,medmcqa,101
+fatigue,ncert_en|medmcqa,372
+fatty acid,ncert_en|medmcqa,556
+febrile,medmcqa,167
+feet,ncert_en,235
+feilization,medmcqa,75
+femoral,medmcqa,683
+femoral artery,medmcqa,65
+femoral hernia,medmcqa,69
+femoral nerve,medmcqa,113
+femur,ncert_en|medmcqa,715
+fentanyl,medmcqa,124
+fermentation,ncert_en,55
+fetal heart,medmcqa,117
+fetus,medmcqa,505
+fev1,medmcqa,73
+fever,ncert_en|medmcqa,3143
+fibrin,ncert_en|medmcqa,128
+fibrinogen,ncert_en|medmcqa,226
+fibrinoid necrosis,medmcqa,96
+fibroblast,medmcqa,197
+fibroid,medmcqa,281
+fibrosis,ncert_en|medmcqa,870
+fibrous,ncert_en,386
+fibrous tissue,ncert_en|medmcqa,31
+fibula,ncert_en|medmcqa,100
+filament,ncert_en,99
+filamentous,ncert_en,30
+filaria,medmcqa,75
+filariasis,ncert_en|medmcqa,137
+fimbriae,ncert_en,31
+finger,ncert_en|medmcqa,617
+fire,ncert_en,69
+first trimester,ncert_en,168
+fish,ncert_en|medmcqa,251
+fissure,medmcqa,301
+fistula,medmcqa,604
+fit,medmcqa,76
+fixation,medmcqa,281
+flaccid,ncert_en,105
+flagella,ncert_en,65
+flare,medmcqa,71
+flexion,medmcqa,445
+flexor digitorum profundus,medmcqa,64
+flora,ncert_en,68
+flower,ncert_en,29
+flu,ncert_en,54
+fluconazole,medmcqa,103
+flumazenil,medmcqa,100
+fluoride,medmcqa,297
+fluorosis,medmcqa,71
+fluoxetine,medmcqa,175
+fly,ncert_en,78
+fnac,medmcqa,177
+foam,ncert_en,62
+foetal,medmcqa,116
+foetus,ncert_en|medmcqa,80
+folic acid,medmcqa,412
+follicular,medmcqa,556
+food,ncert_en,683
+foot,ncert_en|medmcqa,574
+foramen magnum,ncert_en|medmcqa,45
+foramen ovale,medmcqa,91
+forcep,medmcqa,141
+forearm,medmcqa,251
+foreign body,medmcqa,339
+formaldehyde,medmcqa,89
+fracture,ncert_en|medmcqa,2480
+fracture neck of femur,medmcqa,69
+fragmentation,ncert_en,36
+friction,ncert_en,41
+frontal,medmcqa,541
+frontal bone,ncert_en,33
+frontal lobe,medmcqa,143
+fructose,ncert_en|medmcqa,271
+fruit,ncert_en,51
+fsh,ncert_en|medmcqa,432
+functional residual capacity,ncert_en,41
+fundus,medmcqa,273
+fundus examination,medmcqa,68
+fungal,ncert_en|medmcqa,408
+fungal infection,ncert_en|medmcqa,180
+fungi,ncert_en|medmcqa,159
+fungus,ncert_en|medmcqa,183
+furosemide,medmcqa,231
+fusion,ncert_en,257
+g1 phase,ncert_en,29
+g2 phase,ncert_en,32
+g6pd deficiency,medmcqa,106
+gaba,medmcqa,203
+galactose,ncert_en,91
+galactosemia,medmcqa,117
+gall bladder,ncert_en|medmcqa,289
+gall stone,medmcqa,202
+gallamine,medmcqa,64
+gallbladder,medmcqa,238
+gallstone,medmcqa,168
+gamma ray,ncert_en|medmcqa,51
+ganglia,ncert_en,231
+gas gangrene,medmcqa,91
+gase,ncert_en,69
+gastric carcinoma,medmcqa,117
+gastric secretion,ncert_en,50
+gastric ulcer,ncert_en|medmcqa,150
+gastrin,ncert_en|medmcqa,164
+gastritis,medmcqa,154
+gastroenteritis,medmcqa,81
+gastrointestinal tract,ncert_en,59
+gaucher's disease,medmcqa,89
+gdp,ncert_en,39
+gel,ncert_en,150
+gel electrophoresis,ncert_en,33
+gene,ncert_en|medmcqa,1322
+gene expression,ncert_en|medmcqa,42
+general anaesthesia,medmcqa,67
+generation,ncert_en,335
+generation time,medmcqa,70
+genetic disorder,ncert_en,38
+genital,medmcqa,465
+genital herpes,ncert_en|medmcqa,29
+genital tract,ncert_en,53
+genitalia,medmcqa,151
+genome,ncert_en,109
+gentamicin,medmcqa,130
+gerd,medmcqa,93
+germ,ncert_en|medmcqa,294
+germ cell,ncert_en,211
+germ cell tumor,medmcqa,75
+gestation,medmcqa,469
+gestational age,medmcqa,148
+gestational diabetes,medmcqa,84
+gfr,ncert_en|medmcqa,168
+giant,ncert_en,516
+giant cell,medmcqa,427
+gingiva,medmcqa,129
+gingivitis,medmcqa,103
+girdle,ncert_en,31
+git,medmcqa,146
+gland,ncert_en|medmcqa,1517
+glasgow coma scale,medmcqa,71
+glaucoma,medmcqa,974
+globulin,ncert_en,175
+glomerular filtration,ncert_en,64
+glomerular filtration rate,ncert_en,43
+glomeruli,ncert_en,39
+glomerulonephritis,ncert_en|medmcqa,620
+glomerulus,ncert_en|medmcqa,79
+glomus tumor,medmcqa,67
+glossopharyngeal,medmcqa,267
+glossopharyngeal nerve,medmcqa,164
+glottis,ncert_en|medmcqa,57
+glucagon,ncert_en|medmcqa,252
+glucocorticoid,ncert_en|medmcqa,210
+glucokinase,medmcqa,114
+gluconeogenesis,ncert_en|medmcqa,220
+glucose,ncert_en|medmcqa,1488
+glucose-6-phosphatase,medmcqa,91
+glucose-6-phosphate,ncert_en,61
+glutamate,ncert_en|medmcqa,270
+glutamic acid,ncert_en|medmcqa,68
+glutaraldehyde,medmcqa,105
+glutathione peroxidase,medmcqa,68
+gluteus,medmcqa,128
+glycerol,ncert_en|medmcqa,135
+glycine,ncert_en|medmcqa,374
+glycogen,ncert_en|medmcqa,421
+glycogenesis,ncert_en,48
+glycogenolysis,ncert_en|medmcqa,93
+glycolysis,ncert_en|medmcqa,285
+glycoprotein,ncert_en|medmcqa,177
+glycosuria,ncert_en,32
+gnrh,ncert_en|medmcqa,162
+goat,ncert_en,33
+goblet cell,medmcqa,69
+goiter,medmcqa,117
+goitre,ncert_en|medmcqa,90
+gold,medmcqa,358
+golgi apparatus,ncert_en,82
+golgi body,ncert_en,43
+gonad,ncert_en,61
+gonadal dysgenesis,medmcqa,67
+gonadotropin,medmcqa,102
+gonococcus,medmcqa,92
+gonorrhoea,ncert_en|medmcqa,94
+gout,ncert_en|medmcqa,279
+graft,ncert_en,385
+graft rejection,ncert_en,59
+grafting,ncert_en,81
+grain,ncert_en,55
+gram negative,medmcqa,215
+gram negative bacteria,ncert_en,58
+gram positive,ncert_en|medmcqa,231
+gram positive cocci,medmcqa,66
+gram stain,ncert_en,131
+granulation,medmcqa,126
+granulocyte,ncert_en,30
+granulosa cell tumor,medmcqa,77
+grape,ncert_en,29
+gray,medmcqa,104
+great toe,medmcqa,64
+griseofulvin,medmcqa,106
+groin,ncert_en,128
+growth,ncert_en,1253
+growth factor,ncert_en,101
+growth hormone,ncert_en|medmcqa,243
+gtp,ncert_en,67
+guanine,ncert_en,60
+gum,ncert_en,141
+gut,ncert_en,156
+gynaecomastia,medmcqa,86
+h2o,ncert_en,51
+haemoglobin,ncert_en,148
+haemophilus influenzae,ncert_en|medmcqa,87
+haemorrhage,medmcqa,431
+hair,ncert_en|medmcqa,686
+hair cell,ncert_en,59
+hair loss,ncert_en,42
+hairy,ncert_en,154
+half life,medmcqa,194
+hallucination,ncert_en|medmcqa,497
+halo,medmcqa,80
+haloperidol,medmcqa,280
+halothane,medmcqa,450
+hamaoma,medmcqa,70
+hamartoma,medmcqa,73
+hand,ncert_en|medmcqa,1022
+hanging,medmcqa,224
+hard palate,medmcqa,63
+hav,medmcqa,75
+hbeag,medmcqa,120
+hbs ag,medmcqa,69
+hbsag,medmcqa,192
+hbv,medmcqa,258
+hcc,medmcqa,73
+hcg,medmcqa,370
+hcl,ncert_en|medmcqa,45
+hco3-,ncert_en,58
+hcv,medmcqa,122
+hdl,medmcqa,268
+head,ncert_en,1863
+head and neck,medmcqa,109
+head circumference,medmcqa,70
+head injury,medmcqa,286
+head of pancreas,medmcqa,88
+headach,medmcqa,107
+headache,ncert_en|medmcqa,769
+healing,medmcqa,238
+health,ncert_en|medmcqa,1061
+health care,ncert_en,135
+health education,medmcqa,92
+health problem,ncert_en,41
+hearing,ncert_en|medmcqa,490
+hearing loss,ncert_en|medmcqa,282
+heart,ncert_en|medmcqa,3095
+heart block,medmcqa,129
+heart disease,ncert_en|medmcqa,568
+heart failure,ncert_en|medmcqa,165
+heart rate,ncert_en|medmcqa,539
+heart sound,ncert_en|medmcqa,144
+heavy chain,ncert_en,53
+heel,ncert_en,36
+height,medmcqa,537
+hemangioma,medmcqa,284
+hematemesis,medmcqa,94
+hematocrit,medmcqa,123
+hematogenous,medmcqa,101
+hematuria,medmcqa,461
+hemiparesis,medmcqa,79
+hemiplegia,medmcqa,76
+hemochromatosis,medmcqa,178
+hemodialysis,ncert_en|medmcqa,117
+hemoglobin,medmcqa,689
+hemolysis,medmcqa,250
+hemolytic anemia,medmcqa,294
+hemolytic uremic syndrome,medmcqa,96
+hemophilia,medmcqa,211
+hemoptysis,medmcqa,192
+hemorrhage,medmcqa,1047
+hemosiderin,medmcqa,92
+henoch schonlein purpura,medmcqa,98
+heparin,ncert_en|medmcqa,414
+hepatic artery,medmcqa,185
+hepatic duct,medmcqa,70
+hepatic failure,medmcqa,71
+hepatitis,medmcqa,1478
+hepatitis a,medmcqa,231
+hepatitis b,ncert_en|medmcqa,669
+hepatitis b vaccine,ncert_en,49
+hepatitis b virus,medmcqa,130
+hepatitis c,ncert_en,221
+hepatitis e,medmcqa,109
+hepatocellular carcinoma,medmcqa,214
+hepatocyte,ncert_en|medmcqa,138
+hepatomegaly,medmcqa,209
+hepatosplenomegaly,medmcqa,162
+herd immunity,medmcqa,64
+hereditary spherocytosis,medmcqa,227
+hernia,medmcqa,714
+heroin,ncert_en|medmcqa,123
+herpes,ncert_en,953
+herpes simplex,medmcqa,378
+herpes simplex virus,medmcqa,91
+herpes virus,medmcqa,108
+hexokinase,ncert_en|medmcqa,126
+high blood pressure,ncert_en,30
+hilum,ncert_en,82
+hip,ncert_en|medmcqa,574
+hip joint,medmcqa,115
+hippocampus,ncert_en|medmcqa,118
+hirsutism,medmcqa,148
+histamine,ncert_en|medmcqa,306
+histidine,medmcqa,242
+histology,medmcqa,153
+histone,ncert_en,95
+histopathology,medmcqa,130
+histoplasma,medmcqa,178
+hiv,ncert_en|medmcqa,1240
+hiv infection,medmcqa,199
+hiv positive,medmcqa,81
+hoarseness,ncert_en|medmcqa,136
+hoarseness of voice,medmcqa,78
+hodgkin's disease,medmcqa,101
+homocystinuria,medmcqa,90
+homologous,ncert_en,38
+honey,ncert_en,31
+hook,ncert_en,50
+hormonal,ncert_en|medmcqa,180
+hormone,ncert_en|medmcqa,1095
+horner's syndrome,medmcqa,78
+horse,ncert_en,52
+hospital,ncert_en,848
+host,ncert_en|medmcqa,379
+hpv,medmcqa,287
+hsv,medmcqa,204
+htn,medmcqa,63
+human,ncert_en|medmcqa,1257
+human being,ncert_en,46
+human body,ncert_en,50
+human immunodeficiency virus,ncert_en|medmcqa,36
+humerus,ncert_en|medmcqa,483
+humor,ncert_en,75
+humoral immunity,ncert_en,29
+hump,ncert_en,30
+hydatid cyst,medmcqa,147
+hydrocele,medmcqa,98
+hydrocephalus,medmcqa,254
+hydrochloric acid,ncert_en,51
+hydrocoisone,medmcqa,114
+hydrocolloid,ncert_en,31
+hydrocortisone,medmcqa,75
+hydrogen,ncert_en,215
+hydrogen bond,ncert_en,48
+hydrogen peroxide,ncert_en,56
+hydrolase,ncert_en,76
+hydrolysis,ncert_en,94
+hydronephrosis,medmcqa,144
+hydrophilic,ncert_en,37
+hydrophobic,ncert_en,52
+hydroxylation,medmcqa,64
+hygiene,ncert_en,73
+hymen,medmcqa,94
+hyoid,ncert_en,150
+hyoid bone,medmcqa,94
+hypehermia,medmcqa,117
+hypercalcemia,medmcqa,432
+hypercholesterolemia,medmcqa,83
+hyperglycemia,ncert_en|medmcqa,245
+hyperkalemia,medmcqa,568
+hyperlipidemia,medmcqa,105
+hypermetropia,ncert_en|medmcqa,101
+hypernatremia,medmcqa,153
+hyperparathyroidism,medmcqa,415
+hyperphosphatemia,medmcqa,93
+hyperplasia,medmcqa,759
+hyperprolactinemia,medmcqa,66
+hypertension,ncert_en|medmcqa,2076
+hyperthermia,medmcqa,95
+hyperthyroidism,ncert_en|medmcqa,288
+hypertrophy,medmcqa,213
+hyperuricemia,medmcqa,113
+hyperventilation,medmcqa,123
+hyphae,ncert_en,107
+hypocalcemia,medmcqa,312
+hypochlorite,medmcqa,109
+hypoglossal,medmcqa,218
+hypoglossal nerve,medmcqa,142
+hypoglycemia,ncert_en|medmcqa,420
+hypokalemia,medmcqa,502
+hyponatremia,medmcqa,266
+hypoparathyroidism,medmcqa,149
+hypotension,medmcqa,624
+hypothalamus,ncert_en|medmcqa,227
+hypothermia,medmcqa,227
+hypothyroidism,ncert_en|medmcqa,629
+hypotonic,ncert_en,47
+hypovolemic shock,medmcqa,84
+hypoxia,ncert_en|medmcqa,332
+hysterectomy,medmcqa,327
+hysteroscopy,medmcqa,80
+ibuprofen,medmcqa,100
+icu,medmcqa,117
+idiopathic,medmcqa,386
+idiopathic thrombocytopenic purpura,medmcqa,71
+iga,ncert_en|medmcqa,719
+iga nephropathy,medmcqa,142
+ige,ncert_en|medmcqa,312
+igg,ncert_en|medmcqa,647
+igm,ncert_en,543
+il-1,medmcqa,87
+il-6,medmcqa,73
+ileum,medmcqa,330
+ilioinguinal,medmcqa,95
+imipramine,medmcqa,139
+immune response,ncert_en|medmcqa,73
+immune system,ncert_en,39
+immunisation,ncert_en|medmcqa,45
+immunity,ncert_en|medmcqa,372
+immunocompromised,medmcqa,94
+immunofluorescence,medmcqa,100
+immunoglobulin,medmcqa,478
+immunosuppressant,ncert_en|medmcqa,31
+implant,medmcqa,195
+implantation,ncert_en,132
+impression material,medmcqa,65
+imr,ncert_en,68
+in vitro,ncert_en,47
+incidence,medmcqa,811
+incineration,medmcqa,71
+incision,ncert_en,295
+incisor,medmcqa,414
+inclusion,ncert_en,218
+inclusion body,ncert_en,107
+incubation period,medmcqa,372
+incus,ncert_en,54
+index finger,ncert_en,69
+infant,medmcqa,1275
+infant mortality,ncert_en|medmcqa,86
+infarction,medmcqa,697
+infected,ncert_en,386
+infection,ncert_en|medmcqa,4553
+infectious agent,ncert_en,59
+infectious disease,ncert_en|medmcqa,50
+infectious mononucleosis,medmcqa,146
+infectivity,medmcqa,108
+inferior mesenteric artery,medmcqa,66
+inferior vena cava,medmcqa,135
+infertility,ncert_en|medmcqa,129
+infestation,ncert_en,93
+inflammation,ncert_en|medmcqa,652
+influenza,ncert_en,551
+influenza virus,medmcqa,113
+infraspinatus,medmcqa,81
+ingestion,ncert_en,236
+inguinal canal,medmcqa,72
+inhalation,medmcqa,188
+inheritance,ncert_en,348
+inheritance pattern,ncert_en,44
+inhibition,ncert_en,606
+inhibitor,ncert_en,1244
+injection,ncert_en|medmcqa,532
+injury,ncert_en|medmcqa,2901
+innate immunity,ncert_en|medmcqa,41
+inner ear,ncert_en,51
+insect,ncert_en,55
+insecticide,ncert_en|medmcqa,68
+insemination,ncert_en,34
+insomnia,ncert_en,99
+inspiration,ncert_en,129
+insulin,ncert_en|medmcqa,1078
+insulin resistance,ncert_en|medmcqa,72
+integrin,medmcqa,64
+intercostal,ncert_en,327
+intercourse,medmcqa,153
+interferon,ncert_en|medmcqa,159
+interleukin,medmcqa,109
+intermediate filament,ncert_en,30
+intermediate host,ncert_en,63
+internal carotid artery,medmcqa,180
+internal iliac artery,medmcqa,91
+internal oblique,medmcqa,68
+internal rotation,medmcqa,111
+interstitial cell,ncert_en,33
+intervertebral disc,ncert_en|medmcqa,62
+intestinal obstruction,medmcqa,180
+intestine,ncert_en|medmcqa,597
+intracranial pressure,medmcqa,124
+intramuscular,medmcqa,138
+intravenous,ncert_en,683
+intron,ncert_en,37
+intubation,medmcqa,284
+intussusception,medmcqa,174
+inulin,ncert_en,73
+invasive,ncert_en,226
+inversion,medmcqa,203
+iodide,medmcqa,75
+iodine,ncert_en|medmcqa,437
+ion,ncert_en,426
+ion channel,ncert_en|medmcqa,39
+ip3,ncert_en|medmcqa,29
+iris,ncert_en|medmcqa,247
+iron,ncert_en|medmcqa,1312
+iron deficiency,medmcqa,415
+iron deficiency anemia,medmcqa,247
+irritability,medmcqa,104
+irritation,ncert_en,80
+isocitrate,ncert_en,69
+isoflurane,medmcqa,234
+isoleucine,medmcqa,67
+isomerase,ncert_en,47
+isoniazid,medmcqa,230
+isthmus,ncert_en|medmcqa,114
+itching,ncert_en|medmcqa,154
+itp,medmcqa,110
+itraconazole,medmcqa,70
+iucd,medmcqa,226
+iud,ncert_en,127
+iugr,medmcqa,104
+iv fluid,medmcqa,118
+ivc,medmcqa,174
+ivermectin,medmcqa,65
+ivf,ncert_en|medmcqa,36
+ivp,medmcqa,115
+japanese encephalitis,medmcqa,158
+jaundice,ncert_en|medmcqa,717
+jaw,ncert_en,262
+jejunum,medmcqa,268
+jelly,ncert_en,66
+joint,ncert_en,1452
+junction,ncert_en,575
+jvp,medmcqa,161
+kala azar,medmcqa,85
+kala-azar,ncert_en,51
+kanamycin,ncert_en,40
+kaposi sarcoma,medmcqa,107
+karyotype,medmcqa,132
+karyotyping,medmcqa,101
+keratoconus,medmcqa,111
+ketamine,medmcqa,456
+ketoacidosis,medmcqa,123
+ketoconazole,medmcqa,175
+ketone body,ncert_en|medmcqa,153
+ketonuria,ncert_en,30
+kidney,ncert_en|medmcqa,1927
+kidney stone,ncert_en,29
+klebsiella,medmcqa,341
+klinefelter syndrome,medmcqa,88
+klinefelter's syndrome,medmcqa,102
+knee,ncert_en|medmcqa,712
+knee joint,ncert_en|medmcqa,182
+kyasanur forest disease,ncert_en,38
+labetalol,medmcqa,78
+labor,medmcqa,249
+labour,medmcqa,488
+laceration,medmcqa,196
+lacrimal gland,medmcqa,85
+lacrimation,medmcqa,89
+lactate,medmcqa,305
+lactate dehydrogenase,ncert_en|medmcqa,52
+lactation,ncert_en,100
+lactic acid,ncert_en|medmcqa,41
+lactobacillus,ncert_en|medmcqa,47
+lactose,ncert_en|medmcqa,165
+lamina,ncert_en,203
+lamivudine,medmcqa,134
+lamotrigine,medmcqa,110
+laparoscopic cholecystectomy,medmcqa,81
+laparoscopy,medmcqa,156
+laparotomy,medmcqa,238
+large intestine,ncert_en|medmcqa,60
+larva,ncert_en,65
+larvae,ncert_en,46
+laryngomalacia,medmcqa,86
+larynx,ncert_en|medmcqa,292
+laser,medmcqa,364
+latanoprost,medmcqa,88
+lateral incisor,medmcqa,104
+lateral pterygoid,medmcqa,98
+lateral view,medmcqa,63
+latex,ncert_en,41
+latissimus dorsi,medmcqa,86
+ldh,medmcqa,218
+lead,ncert_en|medmcqa,1784
+lead poisoning,medmcqa,181
+leaf,ncert_en,51
+leaflet,ncert_en,34
+leave,ncert_en,107
+lecithin,ncert_en,47
+left atrium,ncert_en|medmcqa,152
+left ear,medmcqa,66
+left ventricle,ncert_en|medmcqa,161
+leg,ncert_en|medmcqa,770
+leiomyoma,medmcqa,97
+leishmania,ncert_en,49
+lens,ncert_en|medmcqa,657
+lense,ncert_en,30
+lepromatous leprosy,medmcqa,77
+leprosy,medmcqa,681
+leptospirosis,medmcqa,106
+lesion,ncert_en|medmcqa,3329
+lethargy,medmcqa,114
+leucine,medmcqa,190
+leucocyte,ncert_en,150
+leucocytosis,medmcqa,63
+leukemia,ncert_en|medmcqa,716
+leukocyte,ncert_en|medmcqa,245
+levodopa,medmcqa,103
+lewy body,medmcqa,72
+leydig cell,ncert_en,85
+lgv,medmcqa,113
+libido,ncert_en|medmcqa,36
+lichen,ncert_en,515
+lichen planus,medmcqa,449
+lidocaine,medmcqa,164
+life,ncert_en,1087
+life cycle,ncert_en|medmcqa,45
+life expectancy,medmcqa,104
+life span,ncert_en,51
+ligament,ncert_en,974
+ligand,medmcqa,63
+ligase,ncert_en,91
+light,ncert_en,715
+light chain,ncert_en,87
+lignocaine,medmcqa,325
+limb,ncert_en,927
+limbic system,ncert_en,33
+lingual nerve,medmcqa,115
+lip,ncert_en|medmcqa,477
+lipase,ncert_en|medmcqa,233
+lipid,ncert_en|medmcqa,490
+lipolysis,ncert_en,55
+lipoprotein,ncert_en,241
+listeria,medmcqa,176
+lithium,medmcqa,398
+live attenuated,medmcqa,68
+liver,ncert_en|medmcqa,3320
+liver biopsy,medmcqa,114
+liver disease,medmcqa,279
+liver failure,medmcqa,97
+liver function,medmcqa,108
+local anaesthetic,medmcqa,142
+local anesthetic,medmcqa,96
+locus,ncert_en,35
+long bone,ncert_en|medmcqa,133
+loop,ncert_en,476
+loss of appetite,ncert_en|medmcqa,62
+loss of sensation,medmcqa,104
+loss of vision,ncert_en,152
+lower extremity,medmcqa,96
+lower limb,ncert_en|medmcqa,301
+lsc,medmcqa,114
+lsd,medmcqa,104
+lumbar puncture,medmcqa,90
+lumbrical,medmcqa,74
+lumen,ncert_en,108
+lump,medmcqa,186
+lunate,medmcqa,87
+lung,ncert_en|medmcqa,3020
+lung abscess,medmcqa,95
+lung cancer,ncert_en|medmcqa,202
+lung carcinoma,medmcqa,129
+lung field,medmcqa,91
+lupus vulgaris,medmcqa,137
+lyase,ncert_en,78
+lymph,ncert_en|medmcqa,1085
+lymph node,ncert_en|medmcqa,1005
+lymphadenopathy,medmcqa,476
+lymphatics,medmcqa,174
+lymphocyte,ncert_en|medmcqa,705
+lymphoma,medmcqa,1315
+lysine,ncert_en|medmcqa,292
+lysis,ncert_en,136
+lysosome,ncert_en|medmcqa,138
+lysozyme,ncert_en,60
+lytic lesion,medmcqa,91
+m phase,ncert_en,41
+macrophage,ncert_en|medmcqa,614
+macula,medmcqa,129
+macular edema,medmcqa,80
+macule,medmcqa,159
+magnesium,ncert_en,334
+magnetic resonance imaging,ncert_en|medmcqa,50
+malabsorption,medmcqa,150
+malaria,ncert_en|medmcqa,724
+malarial parasite,ncert_en,30
+malate,medmcqa,71
+malignancy,medmcqa,882
+malignant hypehermia,medmcqa,72
+malignant melanoma,medmcqa,191
+malignant tumor,ncert_en|medmcqa,94
+malleus,ncert_en,66
+malnutrition,medmcqa,258
+malonate,ncert_en,34
+malt,ncert_en|medmcqa,31
+mammary gland,ncert_en,30
+mammography,medmcqa,139
+mandible,ncert_en|medmcqa,411
+mania,medmcqa,312
+mannitol,ncert_en|medmcqa,186
+manometry,medmcqa,92
+mantle,ncert_en,95
+mantle cell lymphoma,medmcqa,68
+mao,medmcqa,80
+maple syrup urine disease,medmcqa,77
+marfan syndrome,medmcqa,125
+marrow,medmcqa,699
+masseter,medmcqa,118
+mast cell,ncert_en,160
+mastoidectomy,medmcqa,91
+maternal,ncert_en,570
+maternal mortality,ncert_en,37
+matrix,ncert_en,137
+maxilla,ncert_en|medmcqa,242
+maxillary,medmcqa,1082
+maxillary sinus,medmcqa,165
+mcv,medmcqa,113
+measles,medmcqa,786
+meat,ncert_en,82
+mechanical ventilation,medmcqa,64
+meckel's diveiculum,medmcqa,63
+meconium,medmcqa,181
+media,medmcqa,707
+medial wall,medmcqa,97
+median,medmcqa,841
+median nerve,medmcqa,392
+mediastinum,medmcqa,170
+medical termination of pregnancy,ncert_en,33
+medical treatment,ncert_en,69
+medicine,ncert_en,183
+medulla,ncert_en|medmcqa,308
+medulla oblongata,ncert_en,41
+medullary,medmcqa,703
+medulloblastoma,medmcqa,179
+mefloquine,medmcqa,71
+megakaryocyte,ncert_en,44
+megaloblastic anemia,medmcqa,212
+meiosis,ncert_en,47
+melanin,ncert_en,103
+melanocyte,ncert_en,95
+melanoma,medmcqa,446
+melatonin,ncert_en|medmcqa,63
+membrane,ncert_en,2039
+membrane protein,ncert_en,34
+membranous glomerulonephritis,medmcqa,87
+memory,ncert_en|medmcqa,319
+men,medmcqa,269
+menarche,medmcqa,84
+meniere's disease,medmcqa,124
+meningeal artery,medmcqa,143
+meningioma,medmcqa,314
+meningitis,ncert_en|medmcqa,756
+meningococcal,medmcqa,112
+menopause,ncert_en|medmcqa,93
+menorrhagia,medmcqa,178
+menstrual cycle,ncert_en|medmcqa,122
+menstruation,ncert_en,134
+mental retardation,ncert_en|medmcqa,325
+mercury,ncert_en|medmcqa,371
+mesial,medmcqa,89
+mesoderm,ncert_en,201
+mesonephric duct,medmcqa,77
+mesothelioma,medmcqa,117
+metabolic,ncert_en,874
+metabolic acidosis,medmcqa,408
+metabolic alkalosis,medmcqa,274
+metabolism,ncert_en|medmcqa,571
+metabolite,ncert_en|medmcqa,194
+metabolized,medmcqa,112
+metacarpal,ncert_en,83
+metaphase,ncert_en|medmcqa,44
+metaphysis,medmcqa,101
+metaplasia,medmcqa,213
+metastase,medmcqa,135
+metastasis,ncert_en|medmcqa,671
+metatarsal,ncert_en,75
+metformin,medmcqa,175
+methadone,medmcqa,98
+methanol,medmcqa,101
+methionine,ncert_en|medmcqa,260
+methotrexate,medmcqa,485
+methylation,medmcqa,80
+methyldopa,medmcqa,109
+methylene blue,medmcqa,104
+metoclopramide,medmcqa,115
+metoprolol,medmcqa,111
+metronidazole,medmcqa,289
+mhc,medmcqa,132
+microbe,ncert_en|medmcqa,34
+microbial,ncert_en,53
+microcephaly,medmcqa,98
+microorganism,ncert_en|medmcqa,115
+microscope,ncert_en,85
+microscopic,ncert_en,381
+microsporum,ncert_en|medmcqa,70
+microtubule,ncert_en,40
+micturition,ncert_en,46
+midbrain,ncert_en|medmcqa,94
+middle cerebral,medmcqa,177
+middle cerebral artery,medmcqa,142
+middle ear,ncert_en|medmcqa,231
+middle meningeal artery,medmcqa,127
+migraine,medmcqa,275
+milk,ncert_en|medmcqa,662
+mineral,ncert_en,118
+minimal change disease,medmcqa,128
+minor salivary gland,medmcqa,75
+miosis,medmcqa,128
+misoprostol,medmcqa,134
+mite,ncert_en,106
+mitochondria,ncert_en|medmcqa,413
+mitochondrial,medmcqa,320
+mitosis,ncert_en,33
+mitral regurgitation,medmcqa,172
+mitral stenosis,medmcqa,303
+mitral valve,ncert_en,185
+mmr,ncert_en,132
+molecular,ncert_en,247
+molecule,ncert_en,377
+molluscum,medmcqa,122
+molluscum contagiosum,medmcqa,95
+monitoring,medmcqa,411
+monkey,ncert_en,36
+monocyte,ncert_en|medmcqa,201
+morbidity,ncert_en,81
+morphine,ncert_en|medmcqa,413
+morphological,ncert_en,37
+morphology,ncert_en|medmcqa,90
+mortality,ncert_en|medmcqa,574
+mosaicism,medmcqa,65
+mosquito,ncert_en,206
+mosquitoe,ncert_en,54
+motile,ncert_en,81
+motility,ncert_en,251
+motor neuron,ncert_en,128
+mouth,ncert_en|medmcqa,631
+movement,ncert_en,956
+mri,ncert_en|medmcqa,1149
+mri scan,medmcqa,71
+mrna,ncert_en|medmcqa,164
+mrsa,medmcqa,75
+mtp,ncert_en|medmcqa,103
+mucin,medmcqa,76
+mucor,ncert_en,77
+mucosa,medmcqa,662
+mucous,ncert_en,191
+mucous membrane,ncert_en,88
+mucus,ncert_en|medmcqa,186
+mullerian duct,medmcqa,85
+multiple myeloma,medmcqa,502
+multiple pregnancy,medmcqa,64
+mumps,ncert_en|medmcqa,291
+murmur,medmcqa,419
+muscle,ncert_en|medmcqa,4291
+muscle cell,ncert_en|medmcqa,82
+muscle contraction,ncert_en,83
+muscle fibre,ncert_en,71
+muscle relaxant,medmcqa,243
+muscle tone,medmcqa,70
+muscle weakness,medmcqa,157
+muscular,ncert_en,432
+muscular dystrophy,ncert_en,209
+musculature,ncert_en,43
+musculocutaneous,medmcqa,128
+mushroom,ncert_en,38
+mutation,ncert_en|medmcqa,1003
+myasthenia gravis,ncert_en|medmcqa,254
+mycobacterium,ncert_en|medmcqa,265
+mycobacterium tuberculosis,medmcqa,134
+mycoplasma,ncert_en|medmcqa,307
+myelin sheath,ncert_en,31
+myelinated,ncert_en,42
+myelofibrosis,medmcqa,77
+myeloperoxidase,medmcqa,116
+myocardial infarction,medmcqa,482
+myocardium,medmcqa,99
+myoglobin,ncert_en,95
+myopia,ncert_en|medmcqa,236
+myopic,ncert_en,45
+myosin,ncert_en|medmcqa,121
+n2o,medmcqa,97
+nacl,ncert_en,57
+nad,ncert_en|medmcqa,85
+nadh,ncert_en|medmcqa,106
+nadp,ncert_en,40
+nadph,medmcqa,171
+nail,ncert_en,381
+naloxone,medmcqa,120
+naltrexone,medmcqa,142
+narcolepsy,medmcqa,82
+nasal bone,ncert_en,63
+nasal cavity,ncert_en|medmcqa,72
+nasal polyp,medmcqa,68
+nasal septum,medmcqa,108
+nasopharyngeal carcinoma,medmcqa,161
+nasopharynx,medmcqa,142
+natural killer,ncert_en,47
+nausea,ncert_en|medmcqa,395
+neck,ncert_en|medmcqa,1646
+neck of femur,medmcqa,117
+necrosis,medmcqa,1044
+needle aspiration,medmcqa,72
+negri body,medmcqa,65
+neisseria,medmcqa,273
+neisseria meningitidis,medmcqa,71
+neonatal,medmcqa,551
+neonate,medmcqa,499
+neoplasm,medmcqa,217
+neostigmine,medmcqa,183
+nephritis,medmcqa,203
+nephron,ncert_en,62
+nephrotic syndrome,medmcqa,304
+nerve,ncert_en|medmcqa,5544
+nerve cell,ncert_en|medmcqa,29
+nerve ending,ncert_en,57
+nerve fiber,medmcqa,80
+nerve fibre,ncert_en,79
+nerve root,medmcqa,84
+nerve supply,medmcqa,311
+nervous,ncert_en,203
+nervous system,ncert_en,159
+neural,ncert_en,447
+neural tube defect,medmcqa,169
+neuroblastoma,medmcqa,338
+neurofibroma,medmcqa,135
+neurofibromatosis,medmcqa,281
+neuromuscular junction,ncert_en|medmcqa,58
+neuron,ncert_en|medmcqa,405
+neuropathy,medmcqa,461
+neurosis,medmcqa,71
+neurotransmitter,ncert_en|medmcqa,173
+neutropenia,medmcqa,150
+neutrophil,ncert_en|medmcqa,579
+nevirapine,medmcqa,79
+newborn,medmcqa,667
+niacin,ncert_en|medmcqa,290
+nicotine,ncert_en|medmcqa,80
+nicotinic acid,medmcqa,68
+nifedipine,medmcqa,193
+night blindness,ncert_en,59
+nipple,ncert_en|medmcqa,186
+nitrate,ncert_en|medmcqa,265
+nitrite,ncert_en|medmcqa,87
+nitrogen,ncert_en,222
+nitroglycerine,medmcqa,87
+nitrous oxide,medmcqa,191
+nk cell,medmcqa,160
+node,ncert_en|medmcqa,1418
+nodular sclerosis,medmcqa,76
+nodule,ncert_en|medmcqa,732
+non-motile,ncert_en,30
+noradrenaline,ncert_en,101
+norepinephrine,ncert_en|medmcqa,155
+normal saline,medmcqa,196
+nose,ncert_en|medmcqa,454
+nostril,ncert_en,36
+notochord,ncert_en|medmcqa,50
+nrem,medmcqa,69
+nsaid,medmcqa,215
+nucleated,ncert_en,39
+nuclei,ncert_en|medmcqa,255
+nucleic acid,ncert_en|medmcqa,100
+nucleoside,ncert_en,46
+nucleotide,ncert_en|medmcqa,172
+nucleus,ncert_en,657
+nurse,medmcqa,120
+nutrient,ncert_en|medmcqa,133
+nutrition,ncert_en,227
+nutritional,ncert_en,174
+obese,ncert_en|medmcqa,180
+obesity,medmcqa,424
+obsessive compulsive disorder,medmcqa,109
+obstructive jaundice,medmcqa,109
+obturator nerve,medmcqa,70
+occipital lobe,medmcqa,82
+occlusal,medmcqa,240
+occlusion,medmcqa,420
+occulomotor,medmcqa,88
+ocular,medmcqa,397
+oculomotor nerve,medmcqa,97
+oesophagus,ncert_en|medmcqa,211
+oestrogen,ncert_en|medmcqa,104
+offspring,ncert_en,54
+oil,ncert_en,231
+olanzapine,medmcqa,98
+olfactory,medmcqa,99
+omeprazole,medmcqa,90
+oncogene,medmcqa,78
+ondansetron,medmcqa,82
+onion,ncert_en,69
+oocyte,ncert_en,73
+open angle glaucoma,medmcqa,126
+open reduction,medmcqa,67
+operator,ncert_en,36
+ophthalmoplegia,medmcqa,95
+opioid,ncert_en,301
+opioid receptor,ncert_en,38
+opium,ncert_en|medmcqa,137
+optic nerve,ncert_en|medmcqa,333
+opv,medmcqa,124
+oral cancer,ncert_en,32
+oral cavity,medmcqa,169
+oral contraceptive,ncert_en|medmcqa,268
+oral contraceptive pill,ncert_en,122
+oral pill,ncert_en|medmcqa,35
+oral ulcer,medmcqa,69
+orange,ncert_en,85
+orbit,ncert_en|medmcqa,230
+orbital cellulitis,medmcqa,69
+orchitis,medmcqa,81
+order,ncert_en,438
+organ,ncert_en|medmcqa,816
+organ transplantation,ncert_en,32
+organelle,ncert_en,69
+organism,ncert_en,1468
+ornithine,medmcqa,113
+ors,medmcqa,128
+osmolarity,ncert_en,73
+osmosis,ncert_en,40
+osmotic pressure,ncert_en,46
+osteoahritis,medmcqa,145
+osteochondroma,medmcqa,65
+osteoclastoma,medmcqa,108
+osteogenesis imperfecta,medmcqa,161
+osteogenic sarcoma,medmcqa,77
+osteoid osteoma,medmcqa,96
+osteomalacia,medmcqa,191
+osteopetrosis,medmcqa,134
+osteoporosis,ncert_en|medmcqa,461
+osteosarcoma,medmcqa,382
+otitis media,medmcqa,309
+otosclerosis,medmcqa,234
+ova,ncert_en,44
+ovarian cancer,medmcqa,119
+ovarian cyst,medmcqa,76
+ovarian tumor,medmcqa,118
+ovarian tumour,medmcqa,78
+ovary,ncert_en|medmcqa,693
+ovulation,ncert_en|medmcqa,289
+ovum,ncert_en,61
+oxalate,ncert_en,177
+oxalic acid,ncert_en,47
+oxaloacetate,medmcqa,73
+oxidase,medmcqa,430
+oxidation,ncert_en|medmcqa,256
+oxidative phosphorylation,ncert_en|medmcqa,49
+oxygen,ncert_en|medmcqa,844
+oxygen demand,ncert_en,31
+oxygen dissociation curve,ncert_en,52
+oxygen saturation,medmcqa,86
+oxygenation,ncert_en|medmcqa,52
+oxytocin,ncert_en|medmcqa,233
+pacemaker,ncert_en|medmcqa,104
+paget's disease,medmcqa,204
+pain,ncert_en|medmcqa,4370
+painful,medmcqa,578
+palate,medmcqa,414
+palatoglossus,medmcqa,72
+pallor,medmcqa,187
+palm,ncert_en|medmcqa,200
+palmitic,medmcqa,69
+palmitic acid,ncert_en,64
+palpitation,medmcqa,206
+palsy,medmcqa,895
+pan,medmcqa,167
+pancreas,ncert_en|medmcqa,801
+pancreatic juice,ncert_en,30
+pancreatitis,medmcqa,722
+pancuronium,medmcqa,201
+pancytopenia,medmcqa,97
+pao2,medmcqa,78
+pap,medmcqa,157
+pap smear,medmcqa,142
+papilla,medmcqa,72
+papillary,medmcqa,630
+papilledema,medmcqa,107
+papilloedema,medmcqa,111
+papilloma,medmcqa,294
+paracetamol,medmcqa,156
+paralysis,ncert_en|medmcqa,663
+paranoid schizophrenia,medmcqa,68
+parasite,ncert_en|medmcqa,249
+parasitic,ncert_en,64
+parasympathetic,ncert_en,236
+parathyroid,ncert_en|medmcqa,322
+parathyroid adenoma,medmcqa,81
+parathyroid gland,ncert_en,58
+parathyroid hormone,ncert_en|medmcqa,52
+parenchyma,ncert_en|medmcqa,57
+parenteral,medmcqa,163
+paresthesia,medmcqa,71
+parietal bone,ncert_en,29
+parietal lobe,medmcqa,80
+parkinson's disease,medmcqa,77
+parkinsonism,medmcqa,220
+parotid gland,medmcqa,217
+paroxysmal nocturnal hemoglobinuria,medmcqa,90
+passive,ncert_en,235
+patella,ncert_en|medmcqa,118
+paternal,ncert_en,32
+pathogen,ncert_en,140
+pathogenic,ncert_en,91
+pathology,medmcqa,268
+pco2,ncert_en|medmcqa,199
+pcod,medmcqa,83
+pcr,ncert_en|medmcqa,179
+pct,ncert_en|medmcqa,150
+pectoralis major,medmcqa,119
+pectoralis minor,medmcqa,74
+pellagra,medmcqa,102
+pelvic examination,medmcqa,74
+pelvic inflammatory disease,ncert_en,73
+pelvis,medmcqa,506
+pemphigus,medmcqa,444
+pemphigus vulgaris,medmcqa,217
+penicillin,ncert_en|medmcqa,680
+penicillium,ncert_en,46
+penis,ncert_en|medmcqa,268
+pentose,ncert_en,52
+pepsin,ncert_en,42
+peptic ulcer,medmcqa,288
+peptide,ncert_en,241
+peptide bond,ncert_en,33
+perception,medmcqa,154
+perforation,medmcqa,493
+pericardial effusion,medmcqa,102
+pericarditis,medmcqa,278
+pericardium,ncert_en|medmcqa,41
+period,ncert_en,1325
+periodontal ligament,medmcqa,67
+periosteal,medmcqa,85
+peripheral blood smear,medmcqa,118
+peripheral nerve,medmcqa,75
+peripheral neuropathy,medmcqa,175
+peripheral smear,medmcqa,214
+peristalsis,medmcqa,92
+peritoneum,ncert_en,94
+pernicious anemia,medmcqa,82
+peroxidase,ncert_en,137
+peroxisome,ncert_en,63
+pertussis,medmcqa,65
+pet scan,medmcqa,89
+petechiae,medmcqa,82
+pethidine,medmcqa,96
+pge2,medmcqa,69
+phagocytosis,ncert_en|medmcqa,158
+phalange,ncert_en,31
+pharyngeal arch,medmcqa,86
+pharynx,ncert_en,112
+phenobarbitone,medmcqa,235
+phenol,medmcqa,140
+phenotype,ncert_en,39
+phenylalanine,ncert_en|medmcqa,199
+phenylephrine,medmcqa,90
+phenylketonuria,ncert_en|medmcqa,201
+phenytoin,medmcqa,595
+pheochromocytoma,medmcqa,328
+phosphate,ncert_en,672
+phosphofructokinase,medmcqa,89
+phospholipid,ncert_en,117
+phosphorous,ncert_en|medmcqa,46
+phosphorus,ncert_en|medmcqa,173
+phrenic nerve,medmcqa,90
+physical examination,medmcqa,1163
+physostigmine,medmcqa,126
+pid,ncert_en,93
+pigment,ncert_en|medmcqa,221
+pigmentation,ncert_en|medmcqa,262
+pili,ncert_en,35
+pill,ncert_en,352
+pilocarpine,medmcqa,213
+pineal,ncert_en,82
+pineal gland,ncert_en,51
+pituitary,ncert_en|medmcqa,587
+pituitary adenoma,medmcqa,129
+pituitary gland,ncert_en|medmcqa,54
+pityriasis rosea,medmcqa,92
+placenta,ncert_en|medmcqa,608
+placenta pre,medmcqa,138
+placenta previa,medmcqa,72
+plague,ncert_en|medmcqa,237
+plain x-ray,medmcqa,73
+plane,medmcqa,229
+plant,ncert_en,95
+plaque,medmcqa,403
+plasma,ncert_en|medmcqa,1423
+plasma cell,medmcqa,238
+plasma concentration,medmcqa,101
+plasma membrane,ncert_en,78
+plasma protein,ncert_en,116
+plasmid,ncert_en|medmcqa,130
+plasminogen,medmcqa,85
+plasmodium,ncert_en,182
+plasmodium falciparum,ncert_en|medmcqa,106
+plasmodium vivax,ncert_en,62
+plaster,ncert_en,68
+platelet,ncert_en|medmcqa,889
+platelet aggregation,medmcqa,84
+platelet count,medmcqa,273
+pleomorphic,medmcqa,206
+pleura,ncert_en|medmcqa,69
+pleural effusion,medmcqa,329
+pleural fluid,ncert_en|medmcqa,43
+pneumococcus,ncert_en|medmcqa,223
+pneumoconiosis,medmcqa,79
+pneumonia,ncert_en|medmcqa,1017
+pneumothorax,medmcqa,318
+pnh,medmcqa,91
+pns,ncert_en,30
+po2,ncert_en|medmcqa,155
+podocyte,ncert_en,42
+point mutation,ncert_en|medmcqa,65
+poison,ncert_en|medmcqa,161
+poisoning,medmcqa,1597
+polio,ncert_en|medmcqa,362
+polio vaccine,ncert_en,58
+poliomyelitis,medmcqa,117
+polyaeritis nodosa,medmcqa,119
+polycystic kidney,medmcqa,218
+polycystic kidney disease,medmcqa,124
+polycythemia,medmcqa,238
+polycythemia vera,medmcqa,86
+polyhydramnio,medmcqa,79
+polymer,ncert_en,38
+polymerase chain reaction,ncert_en|medmcqa,49
+polymorphism,ncert_en,42
+polymyositis,medmcqa,79
+polyneuropathy,medmcqa,72
+polyp,ncert_en|medmcqa,521
+polypeptide,ncert_en|medmcqa,105
+polysaccharide,ncert_en|medmcqa,163
+polyuria,medmcqa,119
+pon,ncert_en|medmcqa,177
+popliteal,medmcqa,153
+population,ncert_en,894
+porphyria,medmcqa,190
+portal vein,medmcqa,277
+posterior cerebral artery,medmcqa,102
+posterior communicating,medmcqa,67
+posterior pituitary,ncert_en|medmcqa,35
+postpaum,medmcqa,93
+posture,ncert_en,102
+potassium,ncert_en|medmcqa,683
+potato,ncert_en,41
+power,ncert_en,266
+pph,medmcqa,114
+pr interval,medmcqa,90
+prazosin,medmcqa,134
+prednisolone,medmcqa,220
+pregnancy,ncert_en|medmcqa,2860
+pregnant,ncert_en|medmcqa,708
+pregnant women,medmcqa,120
+premalignant,medmcqa,137
+prematurity,medmcqa,134
+presbyopia,ncert_en,52
+preservative,ncert_en|medmcqa,66
+prevalence,medmcqa,371
+prilocaine,medmcqa,100
+primaquine,medmcqa,106
+primary,ncert_en|medmcqa,2702
+primary amenorrhea,medmcqa,107
+primary biliary cirrhosis,medmcqa,90
+primary hyperparathyroidism,medmcqa,76
+primary prevention,medmcqa,94
+primary sclerosing cholangitis,medmcqa,91
+primer,ncert_en,72
+primigravida,medmcqa,162
+primordial prevention,medmcqa,92
+prion,ncert_en|medmcqa,119
+probe,ncert_en,88
+procaine,medmcqa,170
+product,ncert_en,460
+progesterone,ncert_en|medmcqa,592
+prognosis,medmcqa,680
+prognostic factor,medmcqa,160
+prokaryote,ncert_en|medmcqa,34
+prolactin,ncert_en|medmcqa,256
+prolapse,medmcqa,277
+proliferating,ncert_en,34
+proline,ncert_en|medmcqa,130
+promoter,ncert_en,43
+propanolol,medmcqa,126
+prophase,ncert_en|medmcqa,31
+prophylaxis,medmcqa,428
+propofol,medmcqa,363
+propranolol,medmcqa,379
+proprioception,medmcqa,100
+proptosis,medmcqa,194
+propylthiouracil,medmcqa,87
+prostacyclin,medmcqa,72
+prostaglandin,medmcqa,311
+prostate,ncert_en,575
+prostate cancer,medmcqa,122
+protease,ncert_en,121
+protein,ncert_en|medmcqa,3334
+protein c,medmcqa,109
+protein synthesis,ncert_en|medmcqa,231
+proteinuria,medmcqa,323
+proteus,medmcqa,227
+prothrombin,ncert_en|medmcqa,239
+prothrombin time,medmcqa,154
+protozoa,ncert_en|medmcqa,77
+proximal convoluted tubule,ncert_en,83
+pruritus,medmcqa,92
+pseudomembranous colitis,medmcqa,68
+pseudomona,medmcqa,639
+pseudomonas aeruginosa,medmcqa,144
+psoriasis,medmcqa,584
+psoriatic arthritis,medmcqa,113
+psychiatrist,ncert_en,33
+psychosis,medmcqa,321
+pth,ncert_en,110
+ptosis,medmcqa,237
+puberty,ncert_en|medmcqa,341
+pubic,medmcqa,196
+pubic hair,ncert_en,75
+pubic symphysis,ncert_en,37
+pubis,ncert_en,62
+pudendal nerve,medmcqa,126
+pulmonary artery,ncert_en|medmcqa,89
+pulmonary capillary,ncert_en,36
+pulmonary disease,ncert_en,54
+pulmonary edema,medmcqa,205
+pulmonary embolism,medmcqa,338
+pulmonary fibrosis,medmcqa,132
+pulmonary function,ncert_en,79
+pulmonary stenosis,medmcqa,118
+pulmonary vein,ncert_en|medmcqa,80
+pulp,ncert_en|medmcqa,393
+pulse,ncert_en|medmcqa,814
+pulsus paradoxus,medmcqa,65
+pupil,ncert_en|medmcqa,473
+purine,ncert_en,167
+purpura,medmcqa,433
+pus,ncert_en|medmcqa,215
+pustule,medmcqa,92
+putamen,medmcqa,68
+putrefaction,medmcqa,93
+pyelonephritis,medmcqa,225
+pyrazinamide,medmcqa,190
+pyridoxine,medmcqa,223
+pyriform,ncert_en,47
+pyrimethamine,medmcqa,65
+pyrimidine,ncert_en,96
+pyruvate,ncert_en|medmcqa,422
+pyruvate kinase,medmcqa,130
+qrs complex,ncert_en,85
+qt interval,medmcqa,90
+quaternary,ncert_en,46
+quinine,ncert_en|medmcqa,166
+rabies,ncert_en|medmcqa,383
+race,ncert_en,103
+radial,ncert_en|medmcqa,799
+radial nerve,medmcqa,374
+radiation,ncert_en|medmcqa,817
+radiation therapy,ncert_en|medmcqa,68
+radio,ncert_en,143
+radioactivity,ncert_en,35
+radiograph,medmcqa,433
+radiographic examination,medmcqa,76
+radiography,ncert_en,112
+radiosensitive,medmcqa,114
+radiotherapy,ncert_en|medmcqa,664
+radius,ncert_en|medmcqa,239
+rash,medmcqa,751
+rbc,ncert_en|medmcqa,601
+reabsorption,ncert_en,140
+receptor,ncert_en,1891
+rectum,ncert_en|medmcqa,346
+recurrent laryngeal nerve,medmcqa,168
+red blood,ncert_en,174
+red blood cell,ncert_en|medmcqa,145
+red cell,medmcqa,213
+reflection,ncert_en,31
+reflex,ncert_en,1013
+refraction,ncert_en|medmcqa,72
+refractive error,medmcqa,90
+refractive index,ncert_en,32
+regeneration,ncert_en,69
+relapsing fever,medmcqa,81
+relaxation,ncert_en,227
+rem,medmcqa,136
+renal artery,ncert_en,85
+renal biopsy,medmcqa,119
+renal calculi,ncert_en,57
+renal cell carcinoma,medmcqa,236
+renal disease,medmcqa,165
+renal failure,ncert_en|medmcqa,725
+renal function,medmcqa,89
+renal pelvis,ncert_en,56
+renal stone,medmcqa,109
+renal transplant,medmcqa,77
+renal tubular acidosis,medmcqa,91
+renal tubule,ncert_en|medmcqa,43
+renin,ncert_en|medmcqa,172
+replication,ncert_en,167
+reproduction,ncert_en,52
+resection,medmcqa,486
+reserpine,ncert_en|medmcqa,38
+residual volume,ncert_en|medmcqa,90
+resin,ncert_en,201
+respiration,ncert_en|medmcqa,286
+respiratory,medmcqa,1813
+respiratory acidosis,medmcqa,180
+respiratory alkalosis,medmcqa,155
+respiratory distress,medmcqa,368
+respiratory failure,ncert_en,109
+respiratory infection,medmcqa,79
+respiratory rate,ncert_en|medmcqa,194
+respiratory tract,ncert_en,178
+respiratory tract infection,medmcqa,122
+restriction endonuclease,ncert_en|medmcqa,50
+restrictive cardiomyopathy,medmcqa,90
+resuscitation,medmcqa,205
+reticulocyte count,medmcqa,83
+retina,ncert_en|medmcqa,320
+retinal,medmcqa,666
+retinitis pigmentosa,medmcqa,165
+retinoblastoma,medmcqa,406
+retrovirus,ncert_en,56
+reverse transcriptase,ncert_en,138
+rh incompatibility,ncert_en,48
+rh negative,ncert_en,29
+rhabdomyosarcoma,medmcqa,207
+rheumatic fever,medmcqa,289
+rheumatic heart disease,medmcqa,107
+rheumatoid arthritis,ncert_en|medmcqa,742
+rheumatoid factor,medmcqa,69
+rhinosporidiosis,medmcqa,112
+rhizopus,ncert_en,58
+rib,ncert_en|medmcqa,422
+riboflavin,medmcqa,206
+ribose,ncert_en,33
+ribosome,ncert_en|medmcqa,190
+rice,ncert_en|medmcqa,93
+rickets,ncert_en|medmcqa,358
+rifampicin,medmcqa,571
+right atrium,ncert_en|medmcqa,190
+right iliac fossa,medmcqa,64
+right ventricle,ncert_en|medmcqa,171
+rigidity,medmcqa,272
+rigor mois,medmcqa,81
+ringer lactate,medmcqa,67
+risperidone,medmcqa,80
+rituximab,medmcqa,70
+rna,ncert_en|medmcqa,639
+rna polymerase,ncert_en,132
+root,ncert_en|medmcqa,852
+root canal,medmcqa,129
+rose,ncert_en,43
+rotation,medmcqa,390
+rotavirus,medmcqa,102
+rough endoplasmic reticulum,ncert_en,38
+round ligament,medmcqa,72
+rpgn,medmcqa,71
+rrna,ncert_en,48
+rubella,medmcqa,501
+rupture,medmcqa,740
+s phase,ncert_en,57
+sa node,medmcqa,80
+sacral,ncert_en|medmcqa,178
+sacrum,ncert_en,45
+salbutamol,medmcqa,187
+salicylate,medmcqa,105
+saliva,ncert_en|medmcqa,218
+salivary gland,ncert_en|medmcqa,301
+salivation,ncert_en|medmcqa,86
+salmonella,medmcqa,354
+salmonella typhi,ncert_en,81
+salt,ncert_en,409
+sarcoidosis,medmcqa,541
+sarcoplasmic reticulum,ncert_en|medmcqa,51
+satellite,ncert_en,65
+saturation,ncert_en,229
+scabies,medmcqa,189
+scale,ncert_en,318
+scalp,ncert_en|medmcqa,239
+scaphoid,medmcqa,169
+scapula,ncert_en|medmcqa,201
+scar,medmcqa,210
+schistosomiasis,medmcqa,84
+schizophrenia,medmcqa,864
+schwann cell,ncert_en,63
+schwannoma,medmcqa,105
+sciatic nerve,medmcqa,86
+sclera,medmcqa,152
+scleritis,medmcqa,69
+scleroderma,medmcqa,247
+scoliosis,medmcqa,65
+scratch,medmcqa,65
+screening,medmcqa,611
+screening test,medmcqa,203
+scrotum,ncert_en,144
+scurvy,ncert_en|medmcqa,213
+seal,ncert_en,69
+sebaceous gland,ncert_en|medmcqa,112
+second messenger,ncert_en|medmcqa,64
+second trimester,ncert_en,70
+secondary,ncert_en|medmcqa,1648
+secondary attack rate,medmcqa,81
+secondary prevention,medmcqa,87
+secondary structure,ncert_en|medmcqa,31
+secreted,ncert_en,400
+secretin,ncert_en,124
+secretion,ncert_en|medmcqa,983
+secretory,ncert_en,174
+sedation,medmcqa,160
+sedative,ncert_en,63
+seed,ncert_en,58
+seizure,medmcqa,849
+selenium,medmcqa,190
+semen,ncert_en|medmcqa,162
+semicircular canal,ncert_en,90
+seminal vesicle,ncert_en,82
+seminiferous tubule,ncert_en,35
+seminoma,medmcqa,204
+sensation,medmcqa,588
+sensorineural hearing loss,medmcqa,65
+sensory,ncert_en,548
+sepsis,medmcqa,285
+septicemia,medmcqa,134
+septum,ncert_en,331
+sequencing,ncert_en,37
+serial interval,medmcqa,66
+serine,ncert_en,130
+serotonin,ncert_en|medmcqa,268
+serous otitis media,medmcqa,69
+serum,ncert_en|medmcqa,2356
+serum albumin,medmcqa,67
+serum amylase,medmcqa,79
+serum creatinine,medmcqa,154
+serum iron,medmcqa,124
+sevoflurane,medmcqa,179
+sex,ncert_en,465
+sexual,ncert_en,511
+sexual intercourse,ncert_en|medmcqa,77
+sexually transmitted,ncert_en,45
+sheath,ncert_en,192
+shell,ncert_en,39
+shock,medmcqa,818
+shortness of breath,ncert_en|medmcqa,91
+shoulder,ncert_en,635
+shoulder joint,ncert_en|medmcqa,83
+siadh,medmcqa,103
+sickle cell,medmcqa,608
+sickle cell anemia,ncert_en|medmcqa,336
+sickle cell disease,medmcqa,149
+side effect,medmcqa,677
+side-effect,ncert_en,32
+sideroblastic anemia,medmcqa,68
+sight,ncert_en,32
+sigmoid colon,medmcqa,122
+silica,ncert_en,75
+silicosis,medmcqa,148
+simple diffusion,ncert_en,47
+sinus,medmcqa,1260
+sinuse,ncert_en|medmcqa,176
+skeletal muscle,ncert_en|medmcqa,280
+skeleton,ncert_en,49
+skin,ncert_en|medmcqa,2441
+skin cancer,ncert_en,32
+skin lesion,medmcqa,216
+skull,ncert_en|medmcqa,614
+sle,medmcqa,649
+sleep,ncert_en|medmcqa,521
+small bowel,medmcqa,129
+small cell carcinoma,medmcqa,143
+small intestine,ncert_en|medmcqa,232
+small pox,ncert_en|medmcqa,82
+smallpox,ncert_en|medmcqa,35
+smell,ncert_en,107
+smoke,ncert_en,76
+smoker,medmcqa,270
+smoking,medmcqa,499
+smooth muscle,ncert_en,249
+snake,ncert_en,142
+sodium,ncert_en|medmcqa,1417
+sodium bicarbonate,medmcqa,114
+soft palate,medmcqa,91
+soil,ncert_en,75
+sole,medmcqa,184
+solubility,medmcqa,170
+somatostatin,ncert_en,136
+sore throat,ncert_en|medmcqa,121
+spasm,ncert_en,282
+species,ncert_en,251
+specificity,medmcqa,261
+spectacle,ncert_en,30
+spectrum,ncert_en,155
+speech,ncert_en|medmcqa,212
+sperm,ncert_en|medmcqa,222
+sperm count,ncert_en|medmcqa,47
+spermatogenesis,ncert_en,59
+spermatozoa,ncert_en,37
+sphenoid,medmcqa,258
+sphenoid sinus,medmcqa,86
+sphincter,medmcqa,274
+spider,ncert_en,75
+spinal cord,ncert_en|medmcqa,322
+spinal nerve,ncert_en,58
+spine,ncert_en|medmcqa,545
+spinosum,medmcqa,93
+spironolactone,medmcqa,218
+spleen,ncert_en|medmcqa,730
+splenectomy,medmcqa,190
+splenic artery,medmcqa,129
+splenomegaly,medmcqa,307
+splicing,ncert_en,61
+sponge,ncert_en,68
+spore,ncert_en|medmcqa,165
+sporothrix,medmcqa,84
+sporozoite,ncert_en,31
+sputum,medmcqa,504
+squamous cell carcinoma,medmcqa,444
+squamous epithelium,ncert_en|medmcqa,119
+sspe,medmcqa,81
+ssri,medmcqa,77
+st segment,medmcqa,80
+staging,medmcqa,175
+stape,ncert_en,94
+staph aureus,medmcqa,181
+staphylococcus,medmcqa,844
+staphylococcus aureus,medmcqa,455
+staphylococcus epidermidis,medmcqa,68
+starch,ncert_en|medmcqa,57
+starvation,medmcqa,149
+statin,medmcqa,72
+std,ncert_en,63
+stem,ncert_en,217
+stem cell,ncert_en|medmcqa,111
+sterilization,medmcqa,215
+sternum,ncert_en|medmcqa,99
+steroid,ncert_en|medmcqa,1035
+stimuli,ncert_en,81
+stimulus,medmcqa,192
+sting,ncert_en,34
+stomach,ncert_en|medmcqa,1105
+stool,ncert_en|medmcqa,642
+strain,ncert_en,272
+streptococci,medmcqa,246
+streptococcus,medmcqa,872
+streptococcus pneumoniae,ncert_en|medmcqa,181
+streptococcus pyogene,medmcqa,145
+streptococcus viridan,medmcqa,72
+streptokinase,medmcqa,85
+streptomycin,medmcqa,291
+stress,ncert_en,500
+striated,ncert_en,43
+stricture,medmcqa,265
+stridor,medmcqa,173
+stroke,ncert_en,368
+stroke volume,ncert_en|medmcqa,88
+stroma,ncert_en,151
+strychnine,ncert_en,84
+stupor,ncert_en|medmcqa,31
+sturge weber syndrome,medmcqa,113
+style,ncert_en,61
+subarachnoid hemorrhage,medmcqa,112
+subclan artery,medmcqa,106
+subclavian artery,medmcqa,67
+subcutaneous,medmcqa,364
+submandibular gland,medmcqa,108
+substrate,ncert_en|medmcqa,180
+substrate level phosphorylation,ncert_en|medmcqa,32
+succinate,ncert_en|medmcqa,135
+succinylcholine,medmcqa,172
+sucrose,ncert_en|medmcqa,121
+sugar,ncert_en|medmcqa,370
+sulfasalazine,medmcqa,65
+sulfonamide,medmcqa,105
+sulphate,ncert_en,214
+sulphur,ncert_en,95
+sunlight,ncert_en|medmcqa,64
+superoxide dismutase,medmcqa,70
+supraclavicular,medmcqa,106
+supraspinatus,medmcqa,106
+surfactant,medmcqa,169
+surgery,ncert_en,2187
+surveillance,medmcqa,215
+suture,ncert_en,277
+suxamethonium,medmcqa,73
+svc,medmcqa,71
+swallowing,ncert_en|medmcqa,150
+sweat,ncert_en|medmcqa,268
+sweat gland,ncert_en,114
+sweating,ncert_en|medmcqa,282
+swelling,medmcqa,1045
+sympathetic,ncert_en|medmcqa,518
+sympathetic nerve,ncert_en,43
+sympathetic ophthalmitis,medmcqa,64
+symptom,ncert_en,2049
+synapse,ncert_en|medmcqa,40
+syncope,medmcqa,92
+syndrome,ncert_en|medmcqa,9161
+syphilis,ncert_en|medmcqa,759
+systemic circulation,ncert_en|medmcqa,31
+systemic sclerosis,medmcqa,95
+systole,ncert_en|medmcqa,86
+t cell,medmcqa,419
+t lymphocyte,ncert_en,85
+t-cell,ncert_en|medmcqa,184
+t-lymphocyte,ncert_en,33
+tachycardia,medmcqa,606
+tacrolimus,medmcqa,76
+tail,ncert_en,182
+talus,medmcqa,118
+tamoxifen,medmcqa,141
+tardive dyskinesia,medmcqa,71
+target cell,ncert_en,59
+tarsal,ncert_en,69
+taste,ncert_en,196
+tear,ncert_en|medmcqa,390
+teeth,ncert_en|medmcqa,976
+telophase,ncert_en|medmcqa,29
+temperature,ncert_en|medmcqa,943
+template,ncert_en,44
+temporal bone,ncert_en,81
+temporal lobe,medmcqa,178
+temporalis,medmcqa,101
+tenderness,medmcqa,358
+tendon,ncert_en|medmcqa,542
+teratoma,medmcqa,322
+teres major,medmcqa,96
+teres minor,medmcqa,94
+tertiary,medmcqa,148
+tertiary structure,ncert_en|medmcqa,35
+testes,ncert_en|medmcqa,184
+testis,ncert_en|medmcqa,366
+testosterone,ncert_en|medmcqa,316
+tetanus,ncert_en|medmcqa,357
+tetany,ncert_en,60
+tetracycline,ncert_en|medmcqa,506
+tetralogy of fallot',medmcqa,149
+thalamus,ncert_en|medmcqa,170
+thalassemia,ncert_en|medmcqa,426
+thalidomide,medmcqa,120
+theophylline,medmcqa,155
+therapeutic drug,ncert_en,33
+thiamine deficiency,medmcqa,72
+thiazide,medmcqa,230
+thigh,medmcqa,312
+thiopentone,medmcqa,362
+thoracic,ncert_en|medmcqa,532
+thoracic duct,medmcqa,108
+thorax,ncert_en,86
+thought,medmcqa,272
+threatened,ncert_en,56
+threonine,medmcqa,94
+throat,ncert_en,260
+thrombin,ncert_en|medmcqa,163
+thrombocytopenia,medmcqa,468
+thrombocytopenic purpura,medmcqa,151
+thrombophlebitis,medmcqa,101
+thrombosis,medmcqa,744
+thromboxane,medmcqa,105
+thrombus,medmcqa,68
+thumb,ncert_en|medmcqa,276
+thymine,ncert_en,61
+thymus,ncert_en|medmcqa,128
+thyroid,ncert_en|medmcqa,1703
+thyroid cancer,ncert_en,86
+thyroid cartilage,medmcqa,67
+thyroid gland,ncert_en|medmcqa,113
+thyroid hormone,ncert_en|medmcqa,79
+thyroidectomy,medmcqa,152
+thyrotoxicosis,medmcqa,189
+thyroxin,ncert_en|medmcqa,35
+thyroxine,ncert_en|medmcqa,260
+tibia,ncert_en|medmcqa,335
+tick,ncert_en,192
+tidal volume,ncert_en,99
+timolol,medmcqa,182
+tinnitus,medmcqa,135
+tissue,ncert_en|medmcqa,2134
+tissue culture,ncert_en,41
+tlc,medmcqa,98
+tobacco,ncert_en,104
+toe,ncert_en|medmcqa,184
+tongue,ncert_en|medmcqa,795
+tonic,medmcqa,105
+tonsil,ncert_en,237
+tonsillectomy,medmcqa,93
+tooth,medmcqa,1049
+topiramate,medmcqa,77
+torsion,medmcqa,139
+total lung capacity,ncert_en,45
+total thyroidectomy,medmcqa,71
+touch,ncert_en|medmcqa,212
+toxic,ncert_en,437
+toxicity,ncert_en|medmcqa,691
+toxin,ncert_en|medmcqa,460
+toxoplasma,ncert_en|medmcqa,165
+toxoplasmosis,medmcqa,236
+trachea,ncert_en|medmcqa,182
+tracheostomy,medmcqa,166
+trachoma,medmcqa,308
+traction,medmcqa,172
+trait,ncert_en,126
+transcription,ncert_en|medmcqa,165
+transduction,medmcqa,133
+transferase,ncert_en,245
+transformation,ncert_en|medmcqa,208
+translation,ncert_en,94
+translocation,ncert_en|medmcqa,237
+transplant,medmcqa,302
+transplantation,ncert_en,302
+transverse colon,medmcqa,95
+trapezius,medmcqa,97
+trauma,ncert_en|medmcqa,1083
+treatment,ncert_en,6509
+tree,ncert_en,119
+tremor,medmcqa,354
+treponema,medmcqa,173
+treponema pallidum,medmcqa,124
+triceps,medmcqa,85
+trichomoniasis,ncert_en|medmcqa,44
+trichophyton,ncert_en|medmcqa,112
+tricuspid valve,ncert_en,104
+trigeminal,medmcqa,393
+trigeminal nerve,medmcqa,201
+trigeminal neuralgia,medmcqa,68
+triglyceride,ncert_en|medmcqa,160
+trimester,medmcqa,427
+trna,ncert_en,102
+trochlear nerve,medmcqa,97
+tropicamide,medmcqa,70
+tropomyosin,ncert_en|medmcqa,50
+troponin,ncert_en|medmcqa,146
+true positive,medmcqa,65
+trunk,ncert_en|medmcqa,550
+trypanosoma,ncert_en,36
+trypsin,ncert_en|medmcqa,86
+tryptophan,ncert_en|medmcqa,274
+tsh,ncert_en|medmcqa,298
+tube,medmcqa,1097
+tubectomy,ncert_en,29
+tuberculin test,medmcqa,71
+tuberculosis,medmcqa,1503
+tuberous sclerosis,medmcqa,211
+tubular necrosis,medmcqa,85
+tubule,ncert_en|medmcqa,376
+tumor,ncert_en|medmcqa,3116
+tumor cell,ncert_en|medmcqa,63
+tumor marker,medmcqa,113
+tumour,ncert_en|medmcqa,1518
+turner syndrome,medmcqa,162
+turner's syndrome,medmcqa,146
+typhoid,ncert_en|medmcqa,381
+typhoid fever,ncert_en|medmcqa,53
+tyrosine,ncert_en|medmcqa,375
+tyrosinemia,medmcqa,86
+ulcer,medmcqa,1697
+ulceration,medmcqa,182
+ulcerative colitis,medmcqa,447
+ulna,ncert_en|medmcqa,93
+ulnar,medmcqa,698
+ulnar nerve,medmcqa,426
+ultrasonography,ncert_en|medmcqa,165
+ultrasound,ncert_en|medmcqa,688
+umbilical artery,medmcqa,111
+umbilical cord,medmcqa,81
+umbilicus,medmcqa,100
+undifferentiated,ncert_en,49
+unipolar,ncert_en,33
+upper lip,ncert_en,49
+uracil,ncert_en,57
+urea,ncert_en,448
+uremia,ncert_en|medmcqa,79
+ureter,ncert_en|medmcqa,316
+urethra,ncert_en|medmcqa,280
+urethritis,medmcqa,88
+uric acid,ncert_en|medmcqa,244
+urinalysis,medmcqa,141
+urinary bladder,ncert_en|medmcqa,218
+urinary incontinence,medmcqa,84
+urinary tract,ncert_en|medmcqa,162
+urinary tract infection,medmcqa,120
+urine,ncert_en|medmcqa,1894
+usg,medmcqa,1033
+uterine artery,medmcqa,84
+uterine bleeding,medmcqa,77
+uterus,ncert_en|medmcqa,946
+uti,medmcqa,175
+uv light,ncert_en,33
+uveitis,medmcqa,396
+vaccination,ncert_en|medmcqa,264
+vaccine,ncert_en|medmcqa,974
+vagina,ncert_en|medmcqa,445
+vaginal bleeding,medmcqa,116
+vaginal delivery,medmcqa,134
+vaginal discharge,medmcqa,101
+vagus nerve,medmcqa,218
+valine,ncert_en|medmcqa,151
+valproate,medmcqa,325
+valve,ncert_en|medmcqa,811
+vancomycin,medmcqa,286
+variation,ncert_en,175
+varicella,medmcqa,210
+varicose vein,medmcqa,105
+vas deferen,ncert_en,59
+vasculitis,medmcqa,246
+vasectomy,ncert_en|medmcqa,48
+vasoconstriction,medmcqa,213
+vasoconstrictor,ncert_en,55
+vasodilatation,medmcqa,102
+vasodilation,ncert_en|medmcqa,132
+vasodilator,medmcqa,77
+vasopressin,ncert_en,171
+vault,ncert_en,66
+vdrl,medmcqa,148
+vector,ncert_en|medmcqa,210
+vegetable,ncert_en,66
+veigo,medmcqa,69
+vein,ncert_en|medmcqa,2184
+velocity,ncert_en,200
+vena cava,ncert_en,209
+venous pressure,medmcqa,101
+ventilation,medmcqa,422
+ventral,ncert_en,198
+ventricle,ncert_en,509
+ventricular fibrillation,medmcqa,79
+venule,ncert_en|medmcqa,66
+verapamil,medmcqa,205
+vertebra,medmcqa,94
+vertebrae,ncert_en|medmcqa,70
+vertebral artery,medmcqa,148
+vesicle,ncert_en,278
+vesicular,medmcqa,88
+vessel,ncert_en|medmcqa,1101
+via,medmcqa,130
+vibration,medmcqa,109
+vibrio,ncert_en,245
+villi,ncert_en,107
+vincristine,medmcqa,165
+viper,medmcqa,65
+viral,medmcqa,785
+viral infection,ncert_en|medmcqa,139
+virulent,ncert_en,35
+virus,ncert_en|medmcqa,1789
+viruse,ncert_en|medmcqa,263
+viscera,ncert_en,31
+vision,ncert_en,766
+visual acuity,medmcqa,107
+visual field,medmcqa,83
+visual hallucination,medmcqa,85
+vit a,medmcqa,71
+vit d,medmcqa,71
+vital,medmcqa,326
+vital capacity,ncert_en|medmcqa,98
+vital sign,medmcqa,73
+vitamin,ncert_en|medmcqa,1952
+vitamin a,ncert_en|medmcqa,533
+vitamin a deficiency,medmcqa,108
+vitamin b,medmcqa,99
+vitamin b1,ncert_en|medmcqa,109
+vitamin b6,medmcqa,95
+vitamin c,ncert_en|medmcqa,311
+vitamin d,ncert_en|medmcqa,424
+vitamin e,medmcqa,179
+vitamin k,medmcqa,351
+vitiligo,medmcqa,135
+vitreous,medmcqa,355
+vitreous hemorrhage,medmcqa,78
+vldl,medmcqa,191
+vmax,ncert_en,47
+vocal cord,ncert_en,302
+volume of distribution,medmcqa,71
+vomiting,ncert_en|medmcqa,1019
+vsd,medmcqa,287
+wall,ncert_en,1415
+warfarin,medmcqa,299
+wart,ncert_en|medmcqa,40
+water,ncert_en,1563
+wavelength,ncert_en,68
+wax,ncert_en,130
+wbc,ncert_en|medmcqa,299
+wbc count,medmcqa,137
+weakness,ncert_en|medmcqa,761
+wegener's granulomatosis,medmcqa,165
+weight gain,medmcqa,177
+weight loss,ncert_en|medmcqa,439
+western blot,medmcqa,85
+wheat,ncert_en,54
+wheezing,ncert_en|medmcqa,104
+white blood cell,ncert_en,49
+white matter,ncert_en,66
+whorl,ncert_en,32
+widal test,ncert_en,65
+wilm's tumor,medmcqa,115
+wilson's disease,medmcqa,234
+wing,ncert_en,58
+withdrawal,medmcqa,291
+withdrawal symptom,ncert_en,39
+wound,ncert_en|medmcqa,830
+wound healing,medmcqa,88
+wrist,ncert_en|medmcqa,338
+wuchereria,ncert_en,38
+wuchereria bancrofti,ncert_en,34
+x chromosome,ncert_en|medmcqa,41
+x ray,medmcqa,383
+x-linked,medmcqa,241
+x-linked dominant,medmcqa,97
+x-linked recessive,medmcqa,133
+x-ray,ncert_en|medmcqa,2123
+x-ray abdomen,medmcqa,83
+xenograft,medmcqa,68
+xxy,medmcqa,68
+y chromosome,ncert_en,37
+yeast,ncert_en|medmcqa,122
+yellow fever,medmcqa,243
+yolk,ncert_en,182
+yolk sac,medmcqa,162
+zidovudine,medmcqa,169
+zinc,ncert_en|medmcqa,469
+zygomatic bone,ncert_en,30
