@@ -56,8 +56,13 @@ def build_report(terms_path, probe_raw, baseline_raw, glossed_raw, glossed_items
     probe = {}
     for g in GROUPS:
         rows = [r for r in scored_probe if r["group"] == g]
-        probe[g] = {"n": len(rows), "correct": sum(r["correct"] for r in rows)}
-        probe[g]["acc"] = probe[g]["correct"] / probe[g]["n"] if rows else float("nan")
+        n_expected = sum(t["group"] == g for t in terms.values())
+        if len(rows) != n_expected:
+            raise ValueError(f"probe CSV has {len(rows)} {g!r} rows, expected {n_expected} (24 per group); "
+                             "is the probe run complete?")
+        probe[g] = {"n": len(rows), "correct": sum(r["correct"] for r in rows),
+                    "no_response": sum(not _split_thinking(r["model_answer"])[0] for r in rows)}
+        probe[g]["acc"] = probe[g]["correct"] / probe[g]["n"]
     e, c = probe["error"], probe["comparison"]
     _, fisher_p = fisher_exact([[e["correct"], e["n"] - e["correct"]], [c["correct"], c["n"] - c["correct"]]])
     reading = probe_reading(e["acc"], c["acc"], fisher_p)
@@ -68,7 +73,14 @@ def build_report(terms_path, probe_raw, baseline_raw, glossed_raw, glossed_items
             if r["item_id"] not in failed]
     gl = [r for r in score_raw_csv(Path(glossed_raw), "first_letter", work_dir / "b0_glossed_scored.csv")
           if r["item_id"] not in failed]
+    gl_ids = {r["item_id"] for r in gl}
+    expected_ids = {r["item_id"] for r in recs} - failed
+    if gl_ids != expected_ids:
+        raise ValueError(f"glossed run has {len(gl_ids)} scored items, expected {len(expected_ids)} "
+                         f"(the glossed-items JSONL minus gloss failures); is the run complete?")
     cmp_ = compare_conditions(base, gl)
+    if cmp_["n_paired"] != len(expected_ids):
+        raise ValueError(f"only {cmp_['n_paired']} of {len(expected_ids)} glossed run items are in the baseline")
     ids = {r["item_id"] for r in base} & {r["item_id"] for r in gl}
     acc_base = sum(bool(r["is_correct"]) for r in base if r["item_id"] in ids) / max(len(ids), 1)
     acc_gl = sum(bool(r["is_correct"]) for r in gl if r["item_id"] in ids) / max(len(ids), 1)
@@ -83,9 +95,10 @@ def build_report(terms_path, probe_raw, baseline_raw, glossed_raw, glossed_items
         "",
         "## B0.1 Term probe",
         "",
-        "| group | n | correct | % |",
-        "|---|---|---|---|",
-        *[f"| {g} | {probe[g]['n']} | {probe[g]['correct']} | {_pct(probe[g]['acc'])} |" for g in GROUPS],
+        "| group | n | correct | % | no Response (cut off while thinking; scored wrong) |",
+        "|---|---|---|---|---|",
+        *[f"| {g} | {probe[g]['n']} | {probe[g]['correct']} | {_pct(probe[g]['acc'])} | {probe[g]['no_response']} |"
+          for g in GROUPS],
         "",
         f"Fisher's exact test p = {fisher_p:.4g}. **Reading: {reading}.**",
         "",
