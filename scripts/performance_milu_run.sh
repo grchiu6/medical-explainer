@@ -80,15 +80,19 @@ set -euo pipefail
 
 if [ "$#" -lt 2 ]; then
     echo "ERROR: usage: sbatch $0 <model> <condition> [extra run.py flags...]"
-    echo "       model:     himed | nanda"
+    echo "       model:     himed | nanda | himed_lora (needs HIMED_ADAPTER=<checkpoint dir>)"
     echo "       condition: label used in the output filename, e.g. c0_baseline"
     exit 1
 fi
 
 MODEL="$1"
 CONDITION="$2"
-if [[ "$MODEL" != "himed" && "$MODEL" != "nanda" ]]; then
-    echo "ERROR: model must be 'himed' or 'nanda', got '$MODEL'"
+if [[ "$MODEL" != "himed" && "$MODEL" != "nanda" && "$MODEL" != "himed_lora" ]]; then
+    echo "ERROR: model must be 'himed', 'nanda' or 'himed_lora', got '$MODEL'"
+    exit 1
+fi
+if [[ "$MODEL" == "himed_lora" && ! -d "${HIMED_ADAPTER:-/nonexistent}" ]]; then
+    echo "ERROR: himed_lora needs HIMED_ADAPTER set to an existing LoRA checkpoint dir (sbatch --export=ALL,HIMED_ADAPTER=...)"
     exit 1
 fi
 if [[ "$CONDITION" == --* ]]; then

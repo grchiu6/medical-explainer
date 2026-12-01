@@ -619,3 +619,18 @@ def test_run_rejects_overrides_with_shuffle(tmp_path, fakes):
     with pytest.raises(SystemExit):
         run_mod.main(["--model", "himed", "--condition", "x", "--shuffle-options",
                       "--item-overrides", str(ov), "--output-dir", str(tmp_path)])
+
+
+# ---- Phase B6: himed_lora records its adapter ----
+
+def test_himed_lora_run_records_adapter_in_config(tmp_path, fakes, monkeypatch):
+    monkeypatch.setenv("HIMED_ADAPTER", "/scratch/x/checkpoint-100")
+    run_mod.main(["--model", "himed_lora", "--condition", "c0_baseline", "--output-dir", str(tmp_path)])
+    cfg = json.loads((tmp_path / "himed_lora_c0_baseline_raw.csv.config.json").read_text())
+    assert cfg["himed_adapter"] == "/scratch/x/checkpoint-100"
+
+
+def test_himed_lora_run_requires_adapter(tmp_path, fakes, monkeypatch):
+    monkeypatch.delenv("HIMED_ADAPTER", raising=False)
+    with pytest.raises(SystemExit):
+        run_mod.main(["--model", "himed_lora", "--condition", "c0", "--output-dir", str(tmp_path)])

@@ -223,7 +223,7 @@ def run_condition(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run a model on a MILU MCQ condition")
-    parser.add_argument("--model", required=True, choices=["himed", "nanda", "gemini_flash"])
+    parser.add_argument("--model", required=True, choices=["himed", "himed_lora", "nanda", "gemini_flash"])
     parser.add_argument("--condition", required=True, help="label used in the output filename, e.g. c0_baseline")
     parser.add_argument("--use-cot", action="store_true")
     parser.add_argument("--use-fewshot", action="store_true")
@@ -269,8 +269,10 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("--item-overrides requires --language hi")
     if args.item_overrides is not None and args.shuffle_options:
         parser.error("--item-overrides is not supported with --shuffle-options (overrides keep native option order)")
-    if args.system_prompt != "default" and args.model != "himed":
-        parser.error("--system-prompt is only supported for --model himed")
+    if args.system_prompt != "default" and args.model not in ("himed", "himed_lora"):
+        parser.error("--system-prompt is only supported for --model himed / himed_lora")
+    if args.model == "himed_lora" and not os.environ.get("HIMED_ADAPTER"):
+        parser.error("--model himed_lora needs HIMED_ADAPTER=<LoRA checkpoint dir> in the environment")
     if args.reasoning_language is not None and not args.use_cot:
         parser.error("--reasoning-language requires --use-cot")
     if args.language != "hi" and args.translations is None:
@@ -342,6 +344,7 @@ def main(argv: list[str] | None = None) -> None:
         # Only when set, so sidecars written before this flag existed still match on resume.
         **({"reasoning_language": args.reasoning_language} if args.reasoning_language is not None else {}),
         **({"system_prompt": args.system_prompt} if args.system_prompt != "default" else {}),
+        **({"himed_adapter": os.environ["HIMED_ADAPTER"]} if args.model == "himed_lora" else {}),
         **({"item_overrides_sha256": hashlib.sha256(args.item_overrides.read_bytes()).hexdigest()}
            if args.item_overrides is not None else {}),
     })
