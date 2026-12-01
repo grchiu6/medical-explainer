@@ -1,6 +1,6 @@
 # Phase B: Term-Pair SFT for HiMed — Design
 
-Status: draft for approval (2026-11-30). Branch `perf/step1-diagnostic`, worktree `.worktrees/step1`.
+Status: approved 2026-11-30. B1–B6 built 2026-12-01 (plan `2026-11-30-phase-b1-b6-term-sft-plan.md`) **before** the B0 verdict, by the user's choice, to save queue time; the B0 stop rule now gates B7 scoring on the 388, not building. Builder rulings (selection 1,500 NCERT + 1,500 MedMCQA, max_len 1,792, mixture 51/15/14/20, parallel 95%/100% runs) are in the plan's ledger and the B4 data card. Branch `perf/step1-diagnostic`, worktree `.worktrees/step1`.
 Context: `analysis_outputs/phase_a/phase_a_summary.md` (why), `analysis_outputs/phase_b/cstt_*.md` (CSTT glossary work).
 
 ## Why
