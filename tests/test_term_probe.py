@@ -70,3 +70,42 @@ def test_load_terms_splits_accepted(tmp_path):
     assert len(rows) == 48
     assert rows[0]["accepted"] == ["cyst", "cystic sac"]
     assert rows[0]["group"] == "error"
+
+
+def _terms48(tmp_path):
+    p = tmp_path / "t.csv"
+    _write_terms(p)
+    return load_terms(p)
+
+
+def test_run_probe_writes_one_row_per_term(tmp_path):
+    from performance_eval.term_probe import run_probe
+
+    terms = _terms48(tmp_path)
+    prompts = []
+
+    def fake(prompt, gen_kwargs=None):
+        prompts.append(prompt)
+        return "## Thinking\nx\n## Response\nfoo"
+
+    out = tmp_path / "raw.csv"
+    run_probe(terms, fake, {"do_sample": False}, out)
+    with open(out, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 48
+    assert set(rows[0]) == {"group", "term_hi", "item_id", "prompt", "model_answer"}
+    assert prompts == [build_probe_prompt(t["term_hi"]) for t in terms]
+    assert rows[0]["model_answer"].endswith("foo")
+
+
+def test_run_probe_resumes(tmp_path):
+    from performance_eval.term_probe import run_probe
+
+    terms = _terms48(tmp_path)
+    out = tmp_path / "raw.csv"
+    calls = []
+    run_probe(terms[:10], lambda p, gen_kwargs=None: "a", {}, out)
+    run_probe(terms, lambda p, gen_kwargs=None: calls.append(p) or "b", {}, out)
+    assert len(calls) == 38
+    with open(out, newline="", encoding="utf-8") as f:
+        assert len(list(csv.DictReader(f))) == 48

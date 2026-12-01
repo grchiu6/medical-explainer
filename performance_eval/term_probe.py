@@ -69,3 +69,49 @@ def score_response(raw: str, accepted: list[str]) -> bool:
         if re.search(pat, text):
             return True
     return False
+
+
+RAW_FIELDS = ["group", "term_hi", "item_id", "prompt", "model_answer"]
+
+
+def run_probe(terms: list[dict], get_answer_fn, gen_kwargs: dict, out_path: Path) -> None:
+    """One HiMed call per term; appends rows and resumes on term_hi already in out_path."""
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    has_content = out_path.exists() and out_path.stat().st_size > 0
+    done = set()
+    if has_content:
+        with open(out_path, newline="", encoding="utf-8") as f:
+            done = {r["term_hi"] for r in csv.DictReader(f)}
+    with open(out_path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=RAW_FIELDS)
+        if not has_content:
+            w.writeheader()
+        for t in terms:
+            if t["term_hi"] in done:
+                continue
+            prompt = build_probe_prompt(t["term_hi"])
+            answer = get_answer_fn(prompt, gen_kwargs=gen_kwargs)
+            w.writerow({"group": t["group"], "term_hi": t["term_hi"], "item_id": t["item_id"],
+                        "prompt": prompt, "model_answer": answer})
+            f.flush()
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--terms", type=Path, required=True)
+    r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--max-new-tokens", type=int, default=512)
+    args = ap.parse_args(argv)
+    from models import himed  # lazy: imports torch
+    from performance_eval.run import build_gen_kwargs
+
+    terms = load_terms(args.terms)
+    run_probe(terms, himed.get_answer, build_gen_kwargs(False, max_new_tokens=args.max_new_tokens), args.out)
+    print(f"wrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()
