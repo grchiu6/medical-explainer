@@ -1,0 +1,221 @@
+"""Phase B attempt 2: format check that picks the replay variant WITHOUT touching the 388 MILU items.
+
+  python -m performance_eval.term_sft.format_check devsets                       # no GPU; writes the two dev sets
+  python -m performance_eval.term_sft.format_check run --label base --out-dir D  # GPU: base HiMed on both dev sets
+  python -m performance_eval.term_sft.format_check run --label selfreplay --adapter-run <term_sft_95_selfreplay dir> ...
+  python -m performance_eval.term_sft.format_check compare --dir D               # no GPU; applies the pass rules
+
+Dev sets (300 each, seed 42, rendered with performance_eval.prompts.build_prompt, the builder run.py uses):
+  Hindi:   HiMed-West_Corpus prompts with a clean "A. .. B. .. C. .. D. .." layout, 8-gram-decontaminated against the
+           388 items and disjoint from every training file. The corpus has no answer letter, so Hindi has NO accuracy;
+           only format metrics.
+  English: MedMCQA validation items (4 options, with answer key), language="en" prompt.
+"""
+
+import argparse
+import json
+import random
+import re
+import statistics
+from pathlib import Path
+
+from performance_eval.term_sft.english_terms import DATA
+
+SEED = 42
+N_DEV = 300
+DEV = {"hi": DATA / "format_dev_hi.jsonl", "en": DATA / "format_dev_en.jsonl"}
+REPORT = Path("performance_eval/analysis_outputs/phase_b/b8_format_check.md")
+VARIANTS = ("selfreplay", "noreplay")  # preference order when both pass
+
+_LAYOUT = re.compile(
+    r"^(?P<q>.+?)\s*[-–:]?\s*(?<![A-Za-z])A[.)]\s*(?P<A>.+?)\s+(?<![A-Za-z])B[.)]\s*(?P<B>.+?)\s+"
+    r"(?<![A-Za-z])C[.)]\s*(?P<C>.+?)\s+(?<![A-Za-z])D[.)]\s*(?P<D>.+)$", re.S)
+
+
+def parse_corpus_mcq(prompt: str) -> dict | None:
+    """{"question", "options": {A..D}} from a corpus prompt ending in 'A. x B. y C. z D. w'; None if it does not fit."""
+    m = _LAYOUT.match(" ".join(prompt.split()))
+    if not m or len(m["q"]) < 15:
+        return None
+    options = {k: m[k].strip() for k in "ABCD"}
+    if any(not v or len(v) > 200 for v in options.values()):
+        return None
+    return {"question": m["q"].strip(), "options": options}
+
+
+def _item(item_id: str, question: str, options: dict, answer: str | None, language: str, raw: str | None = None) -> dict:
+    from performance_eval.data_milu import _format_qwo
+    from performance_eval.prompts import build_prompt
+
+    qwo = _format_qwo(question, options)
+    return {"id": item_id, "language": language, "question_with_options": qwo, "answer_letter": answer,
+            "n_options": len(options), "raw_prompt": raw, "user": build_prompt(qwo, len(options), language=language)}
+
+
+def build_hi(recs: list[dict], grams: set, training_users: set, n: int, rng: random.Random) -> list[dict]:
+    from performance_eval.term_sft.build_sft import ngram_overlap
+
+    idx = list(range(len(recs)))
+    rng.shuffle(idx)
+    out = []
+    for i in idx:
+        prompt = recs[i].get("prompt")
+        if not isinstance(prompt, str) or prompt.strip() in training_users or ngram_overlap(prompt, grams):
+            continue
+        parsed = parse_corpus_mcq(prompt)
+        if parsed:
+            out.append(_item(f"fdhi:{i}", parsed["question"], parsed["options"], None, "hi", raw=prompt.strip()))
+            if len(out) >= n:
+                break
+    return out
+
+
+def build_en(rows: list[dict], n: int, rng: random.Random) -> list[dict]:
+    from performance_eval.data_milu import _clean
+
+    ok = [r for r in rows if all(isinstance(r.get(k), str) and r[k].strip() for k in ("question", "opa", "opb", "opc", "opd"))
+          and r.get("cop") in (0, 1, 2, 3)]
+    rng.shuffle(ok)
+    return [_item(f"fden:{r['id']}", _clean(r["question"]), {l: _clean(r[f"op{l.lower()}"]) for l in "ABCD"},
+                  "ABCD"[r["cop"]], "en") for r in ok[:n]]
+
+
+def cmd_devsets(args) -> None:
+    from datasets import load_dataset
+    from huggingface_hub import hf_hub_download
+
+    from performance_eval.term_sft.build_sft import HIMED_CORPUS, test_ngrams
+    from performance_eval.gloss_items import _test_items
+
+    grams = test_ngrams(_test_items([Path("performance_eval/data/excluded_items.csv"),
+                                     Path("performance_eval/data/bad_translation_items.csv")], None))
+    training_users = {json.loads(l)["user"].strip() for p in DATA.glob("sft_*.jsonl")
+                      for l in p.read_text(encoding="utf-8").splitlines() if l.strip()}
+    recs = json.loads(Path(hf_hub_download(HIMED_CORPUS[0], HIMED_CORPUS[1], repo_type="dataset")).read_text(encoding="utf-8"))
+    hi = build_hi(recs, grams, training_users, N_DEV, random.Random(SEED))
+    en = build_en(list(load_dataset("openlifescienceai/medmcqa", split="validation")), N_DEV, random.Random(SEED))
+    for lang, rows in (("hi", hi), ("en", en)):
+        DEV[lang].write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        print(f"{lang}: {len(rows)} items -> {DEV[lang]}")
+
+
+# ---------- metrics and pass rules (pure) ----------
+
+def summarize(rows: list[dict], has_key: bool) -> dict:
+    """rows: generation rows (text, n_new_tokens, hit_limit, answer_letter, n_options)."""
+    from performance_eval.score import score_rows
+
+    scored = score_rows([{"item_id": r["id"], "reference_answer": r["answer_letter"] or "A", "n_options": r["n_options"],
+                          "model_answer": r["text"]} for r in rows], "first_letter")
+    n = len(rows)
+    share = lambda f: sum(map(f, rows)) / n  # noqa: E731
+    return {"n": n,
+            "unparseable": sum(s["parsed_letter"] is None for s in scored) / n,
+            "response_share": share(lambda r: "## Response" in r["text"]),
+            "thinking_share": share(lambda r: "## Thinking" in r["text"]),
+            "hit_limit_share": share(lambda r: r["hit_limit"]),
+            "median_chars": statistics.median(len(r["text"]) for r in rows),
+            "accuracy": (sum(s["is_correct"] for s in scored) / n) if has_key else None}
+
+
+def check(base: dict, cand: dict) -> dict:
+    """Pass rules vs base HiMed on the same dev items. base/cand = {"hi": summary, "en": summary}.
+    Returns {rule: (passed, value)}; all values are fractions (pp = value * 100) except the length ratio."""
+    eps = 1e-9
+    res = {}
+    for lang in ("hi", "en"):
+        b, c = base[lang], cand[lang]
+        res[f"{lang} unparseable rise <= 2 pp"] = (c["unparseable"] - b["unparseable"] <= 0.02 + eps,
+                                                   c["unparseable"] - b["unparseable"])
+        res[f"{lang} thinking-share drop <= 5 pp"] = (b["thinking_share"] - c["thinking_share"] <= 0.05 + eps,
+                                                      c["thinking_share"] - b["thinking_share"])
+        ratio = c["median_chars"] / b["median_chars"] if b["median_chars"] else float("inf")
+        res[f"{lang} median length 0.5x-2x of base"] = (0.5 - eps <= ratio <= 2 + eps, ratio)
+    res["en dev accuracy drop <= 3 pp"] = (base["en"]["accuracy"] - cand["en"]["accuracy"] <= 0.03 + eps,
+                                           cand["en"]["accuracy"] - base["en"]["accuracy"])
+    return res
+
+
+def choose(results: dict[str, dict]) -> str | None:
+    """results: variant -> check() output. selfreplay if it passes every rule, else noreplay if it does, else None."""
+    for v in VARIANTS:
+        if v in results and all(ok for ok, _ in results[v].values()):
+            return v
+    return None
+
+
+# ---------- GPU run ----------
+
+def resolve_adapter(run_dir: Path) -> Path:
+    sel = json.loads((run_dir / "selection.json").read_text())
+    return run_dir / sel["best"]["checkpoint"]
+
+
+def cmd_run(args) -> None:
+    from performance_eval.term_sft import gen
+
+    adapter = resolve_adapter(args.adapter_run) if args.adapter_run else None
+    print(f"label={args.label} adapter={adapter}", flush=True)
+    model, tok = gen.load(str(adapter) if adapter else None)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    summary = {"label": args.label, "adapter": str(adapter) if adapter else None}
+    for lang in ("hi", "en"):
+        items = [json.loads(l) for l in DEV[lang].read_text(encoding="utf-8").splitlines() if l.strip()][: args.limit]
+        out = args.out_dir / f"{args.label}_{lang}.jsonl"
+        gen.generate_resumable(items, out, model, tok, args.batch_size)
+        rows = [r for r in gen.read_jsonl(out) if r["id"] in {i["id"] for i in items}]
+        summary[lang] = summarize(rows, has_key=lang == "en")
+    (args.out_dir / f"{args.label}_summary.json").write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2))
+
+
+def cmd_compare(args) -> None:
+    load = lambda label: json.loads((args.dir / f"{label}_summary.json").read_text())  # noqa: E731
+    base = load("base")
+    cands = {v: load(v) for v in VARIANTS if (args.dir / f"{v}_summary.json").exists()}
+    results = {v: check(base, c) for v, c in cands.items()}
+    pick = choose(results)
+    pct = lambda x: "n/a" if x is None else f"{x:.1%}"  # noqa: E731
+    lines = ["# B8 format check (Phase B attempt 2; no 388 items)", "",
+             "Dev sets: 300 Hindi corpus MCQs (no answer key: no Hindi accuracy), 300 English MedMCQA validation items.",
+             "Checkpoint per variant = its own `selection.json` best; greedy, 1,024 new tokens.", "",
+             "| model | set | unparseable | has `## Response` | hit token limit | has `## Thinking` | median chars | accuracy |",
+             "|---|---|---|---|---|---|---|---|"]
+    for label, s in {"base HiMed": base, **cands}.items():
+        for lang in ("hi", "en"):
+            m = s[lang]
+            lines.append(f"| {label} | {lang} | {pct(m['unparseable'])} | {pct(m['response_share'])} | {pct(m['hit_limit_share'])} "
+                         f"| {pct(m['thinking_share'])} | {m['median_chars']:.0f} | {pct(m['accuracy'])} |")
+    lines += ["", "## Pass rules (vs base HiMed on the same dev items)", ""]
+    for v, res in results.items():
+        lines.append(f"**{v}**: {'PASS' if all(ok for ok, _ in res.values()) else 'FAIL'}")
+        lines += [f"- {'pass' if ok else 'FAIL'}: {rule} (change {val:+.1%})" if "length" not in rule
+                  else f"- {'pass' if ok else 'FAIL'}: {rule} (ratio {val:.2f})" for rule, (ok, val) in res.items()]
+        lines.append("")
+    lines.append(f"**Chosen variant: {pick or 'NONE: stop and report to the user; do not run on the 388'}**"
+                 " (selfreplay if both pass).")
+    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("devsets")
+    r = sub.add_parser("run")
+    r.add_argument("--label", required=True, choices=["base", *VARIANTS])
+    r.add_argument("--adapter-run", type=Path, default=None, help="the 95-percent training dir (has selection.json); omit for base")
+    r.add_argument("--out-dir", type=Path, required=True)
+    r.add_argument("--batch-size", type=int, default=32)
+    r.add_argument("--limit", type=int, default=None, help="smoke test: first N items per set")
+    c = sub.add_parser("compare")
+    c.add_argument("--dir", type=Path, required=True)
+    c.add_argument("--report", type=Path, default=REPORT)
+    args = ap.parse_args(argv)
+    if args.cmd == "run" and (args.label == "base") == (args.adapter_run is not None):
+        ap.error("--label base takes no --adapter-run; a variant label needs --adapter-run")
+    {"devsets": cmd_devsets, "run": cmd_run, "compare": cmd_compare}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

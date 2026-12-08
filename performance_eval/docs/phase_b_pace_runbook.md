@@ -80,3 +80,93 @@ sbatch scripts/performance_milu_run.sh himed_lora c0_en_google --language en $EX
 ```
 
 (`sbatch` passes the exported `HIMED_ADAPTER` to the job; the run config records it as `himed_adapter`.)
+
+---
+
+# Attempt 2 (replay revision) — plan `2026-12-08-phase-b-revision-replay-plan.md`
+
+Order matters: nothing here touches the 388 items until step 7, which needs the user's go.
+`S=/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b` below. Run every `sbatch` from the repo root on PACE after `git pull`.
+The prompts (`selfreplay_prompts.jsonl`) and the two dev sets (`format_dev_{hi,en}.jsonl`) are already committed.
+
+## 1. Smoke tests (≈10–15 min each; submit together)
+
+```bash
+sbatch scripts/phase_b_selfreplay_gen.sh --smoke
+sbatch scripts/phase_b_format_check.sh --smoke base
+```
+Check:
+- `$S/selfreplay/smoke_gens.jsonl`: 16 rows; the job's last line prints `hit token limit` / `has ## Response` counts (most rows should have `## Response`).
+- `$S/format_check_smoke/base_summary.json` exists with `hi` and `en` blocks (n = 8 each); the `.err` log has no CUDA OOM.
+Then `rm -r $S/selfreplay/smoke_gens.jsonl $S/format_check_smoke`.
+
+## 2. Generation + base format check (submit together; independent)
+
+```bash
+sbatch scripts/phase_b_selfreplay_gen.sh        # 5,200 prompts, resumable (re-run the same command if killed)
+sbatch scripts/phase_b_format_check.sh base
+```
+
+## 3. Copy back, build the training files (laptop, worktree root)
+
+```bash
+scp '<pace-login>:/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/selfreplay/gens.jsonl' performance_eval/data/phase_b/raw/selfreplay_gens.jsonl
+PYTHONPATH=. venv/bin/python -m performance_eval.term_sft.selfreplay build
+```
+Read `analysis_outputs/phase_b/b8_selfreplay_data_card.md` (kept count, drop reasons, median length should be near base HiMed's ~315 characters,
+not attempt 1's 2,077). If it stops with `replay pool N < needed M` (the 100% mix needs ≈4,058): build more prompts and generate only the new ones, then rebuild:
+```bash
+PYTHONPATH=. venv/bin/python -m performance_eval.term_sft.selfreplay prompts --n 7000   # same seed: the first 5,200 are unchanged
+# commit + push the prompts file (ask first), git pull on PACE, then re-run: sbatch scripts/phase_b_selfreplay_gen.sh
+```
+Commit the four `sft_*_{selfreplay,noreplay}.jsonl` files and the card, push (ask first), `git pull` on PACE.
+
+## 4. Train both 95% variants (smoke first)
+
+```bash
+D=performance_eval/data/phase_b
+sbatch scripts/phase_b_train.sh --smoke $D/sft_train_selfreplay.jsonl term_sft_95_selfreplay --val $D/sft_val.jsonl
+```
+Check as in section 1 (`$S/train/smoke_term_sft_95_selfreplay/`: `checkpoint-2`, `checkpoint-4`, `recall.csv`, `selection.json`). Then:
+```bash
+sbatch scripts/phase_b_train.sh $D/sft_train_selfreplay.jsonl term_sft_95_selfreplay --val $D/sft_val.jsonl
+sbatch scripts/phase_b_train.sh $D/sft_train_noreplay.jsonl   term_sft_95_noreplay   --val $D/sft_val.jsonl
+```
+Same LoRA settings, `max_len`, lr, epochs and seed as attempt 1 (they come from `train_lora.CFG`; nothing to pass). ~2.5 h each, parallel.
+Optional while waiting: `sbatch scripts/phase_b_format_check.sh --smoke selfreplay $S/train/smoke_term_sft_95_selfreplay` checks the adapter path end to end.
+
+## 5. Format check of both variants (after both trainings finish)
+
+```bash
+sbatch scripts/phase_b_format_check.sh selfreplay $S/train/term_sft_95_selfreplay
+sbatch scripts/phase_b_format_check.sh noreplay   $S/train/term_sft_95_noreplay
+```
+Each uses the checkpoint named in its own `selection.json`. Copy back and compare (laptop):
+```bash
+mkdir -p performance_eval/outputs/phase_b/format_check
+scp '<pace-login>:/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/format_check/*_summary.json' performance_eval/outputs/phase_b/format_check/
+PYTHONPATH=. venv/bin/python -m performance_eval.term_sft.format_check compare --dir performance_eval/outputs/phase_b/format_check
+```
+Writes `analysis_outputs/phase_b/b8_format_check.md` and prints the chosen variant. If it prints NONE: stop and report; do not go on.
+
+## 6. Train the chosen variant at 100% (`<v>` = `selfreplay` or `noreplay`)
+
+```bash
+sbatch scripts/phase_b_train.sh performance_eval/data/phase_b/sft_train_full_<v>.jsonl term_sft_100_<v>
+```
+Then pick the scored checkpoint (laptop or PACE; same rule as section 4 above):
+```bash
+python -m performance_eval.term_sft.pick_checkpoint --selection $S/train/term_sft_95_<v>/selection.json --run $S/train/term_sft_100_<v>
+```
+
+## 7. B7 attempt 2 scoring — DO NOT RUN until the user says go
+
+Exactly the section-4 commands with the new checkpoint, under NEW condition labels (`himed_lora_c0_baseline_raw.csv` and
+`himed_lora_c0_en_google_raw.csv` hold attempt 1 and run.py refuses to resume under a different adapter):
+```bash
+EX="--exclude-file performance_eval/data/excluded_items.csv --exclude-file performance_eval/data/bad_translation_items.csv"
+export HIMED_ADAPTER=<path printed by pick_checkpoint>
+sbatch scripts/performance_milu_run.sh himed_lora c0_baseline_attempt2 $EX
+sbatch scripts/performance_milu_run.sh himed_lora c0_en_google_attempt2 --language en $EX --translations performance_eval/data/milu_en/translations_google.jsonl
+```
+No `--limit` smoke on the 388 is needed: the adapter loading path was already exercised by the format check.
