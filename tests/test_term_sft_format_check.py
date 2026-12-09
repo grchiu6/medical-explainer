@@ -1,19 +1,33 @@
 import json
+import random
 
+from performance_eval.term_sft.build_sft import test_ngrams
 from performance_eval.term_sft.format_check import (
-    check, choose, parse_corpus_mcq, resolve_adapter, summarize)
+    build_hi, check, choose, hi_comparable, resolve_adapter, summarize)
 from performance_eval.term_sft.pick_checkpoint import pick
 
 
-def test_parse_corpus_mcq_clean_layout():
-    p = parse_corpus_mcq("विटामिन B12 की कमी से कौन सा रोग होता है? A. रक्ताल्पता B. रतौंधी C. स्कर्वी D. बेरीबेरी")
-    assert p["options"] == {"A": "रक्ताल्पता", "B": "रतौंधी", "C": "स्कर्वी", "D": "बेरीबेरी"}
-    assert p["question"].endswith("होता है?")
+def _mmmlu(i, subject="anatomy", q="निम्नलिखित में से कौन सा एनाफाइलैक्सिस का लक्षण नहीं है?", ans="B"):
+    return {"": str(i), "Question": q, "A": "स्ट्रिडोर।", "B": "मंदनाड़ी।", "C": "गंभीर घरघराहट।", "D": "खरोंच।",
+            "Answer": ans, "Subject": subject}
 
 
-def test_parse_corpus_mcq_rejects_mangled_or_missing_options():
-    assert parse_corpus_mcq("100 बच्चों का औसत वजन 12 किलोग्राम था - A. 25% बी 35% C. 45% D. 55%") is None
-    assert parse_corpus_mcq("ताप के कारण और उपचार के बारे में विस्तार से समझाइए") is None
+def test_build_hi_filters_subject_key_and_overlap():
+    leak = "एक दो तीन चार पाँच छह सात आठ नौ"
+    grams = test_ngrams([{"question": leak, "options": {}}])
+    rows = [_mmmlu(0), _mmmlu(1, subject="professional_medicine"), _mmmlu(2, ans=""), _mmmlu(3, q=leak + " दस"),
+            _mmmlu(4, subject="virology")]
+    out = build_hi(rows, grams, 10, random.Random(42))
+    assert sorted(o["id"] for o in out) == ["mmmlu_hi:anatomy:0", "mmmlu_hi:virology:4"]
+    o = out[0]
+    assert o["answer_letter"] == "B" and o["n_options"] == 4 and o["language"] == "hi"
+    assert o["question_with_options"].endswith("D. खरोंच।") and "in Hindi" in o["user"]
+    assert build_hi(rows, grams, 1, random.Random(42)) == build_hi(rows, grams, 1, random.Random(42))
+
+
+def test_hi_comparable_gate():
+    assert hi_comparable({"hi": {"accuracy": 0.534}}) and hi_comparable({"hi": {"accuracy": 0.734}})
+    assert not hi_comparable({"hi": {"accuracy": 0.52}}) and not hi_comparable({"hi": {"accuracy": None}})
 
 
 def _rows(texts, key="A"):

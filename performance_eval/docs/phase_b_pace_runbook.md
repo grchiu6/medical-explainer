@@ -107,6 +107,20 @@ sbatch scripts/phase_b_selfreplay_gen.sh        # 5,200 prompts, resumable (re-r
 sbatch scripts/phase_b_format_check.sh base
 ```
 
+## 2b. Base re-run on the new Hindi dev set (MMMLU; replaced 2026-12-09)
+
+The first base run used the old Hindi set (HiMed-West corpus). Keep its files for the record, then re-run; the English
+half resumes from `base_en.jsonl` (all 300 done, only the model load is repeated):
+```bash
+git pull
+F=/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/format_check
+mv $F/base_hi.jsonl $F/old_himedwest_base_hi.jsonl && mv $F/base_summary.json $F/old_himedwest_base_summary.json
+rm -r /home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/format_check_smoke
+sbatch --time=01:00:00 scripts/phase_b_format_check.sh base
+```
+Read `hi.accuracy` in the printed summary: the Hindi set counts as MILU-like only if it is between 53.4% and 73.4%
+(base HiMed scores 63.4% on the 388). Report the summary before anything else is decided.
+
 ## 3. Copy back, build the training files (laptop, worktree root)
 
 ```bash

@@ -6,16 +6,15 @@
   python -m performance_eval.term_sft.format_check compare --dir D               # no GPU; applies the pass rules
 
 Dev sets (300 each, seed 42, rendered with performance_eval.prompts.build_prompt, the builder run.py uses):
-  Hindi:   HiMed-West_Corpus prompts with a clean "A. .. B. .. C. .. D. .." layout, 8-gram-decontaminated against the
-           388 items and disjoint from every training file. The corpus has no answer letter, so Hindi has NO accuracy;
-           only format metrics.
+  Hindi:   OpenAI MMMLU Hindi (human-translated MMLU, with answer key), subjects HI_SUBJECTS, 8-gram-decontaminated
+           against the 388 items. (Until 2026-12-09 this was HiMed-West_Corpus MCQs: no answer key, gloss-heavy machine
+           Hindi on which base HiMed was 37% unparseable vs 1.5% on the 388, so it was replaced.)
   English: MedMCQA validation items (4 options, with answer key), language="en" prompt.
 """
 
 import argparse
 import json
 import random
-import re
 import statistics
 from pathlib import Path
 
@@ -26,22 +25,14 @@ N_DEV = 300
 DEV = {"hi": DATA / "format_dev_hi.jsonl", "en": DATA / "format_dev_en.jsonl"}
 REPORT = Path("performance_eval/analysis_outputs/phase_b/b8_format_check.md")
 VARIANTS = ("selfreplay", "noreplay")  # preference order when both pass
-
-_LAYOUT = re.compile(
-    r"^(?P<q>.+?)\s*[-–:]?\s*(?<![A-Za-z])A[.)]\s*(?P<A>.+?)\s+(?<![A-Za-z])B[.)]\s*(?P<B>.+?)\s+"
-    r"(?<![A-Za-z])C[.)]\s*(?P<C>.+?)\s+(?<![A-Za-z])D[.)]\s*(?P<D>.+)$", re.S)
-
-
-def parse_corpus_mcq(prompt: str) -> dict | None:
-    """{"question", "options": {A..D}} from a corpus prompt ending in 'A. x B. y C. z D. w'; None if it does not fit."""
-    m = _LAYOUT.match(" ".join(prompt.split()))
-    if not m or len(m["q"]) < 15:
-        return None
-    options = {k: m[k].strip() for k in "ABCD"}
-    if any(not v or len(v) > 200 for v in options.values()):
-        return None
-    return {"question": m["q"].strip(), "options": options}
-
+# Hindi dev source (2026-12-09): OpenAI MMMLU, human-translated MMLU, MIT; pinned revision.
+MMMLU = ("openai/MMMLU", "test/mmlu_HI-IN.csv", "325a01dc3e173cac1578df94120499aaca2e2504")
+# Medical subjects whose question length matches MILU's (median 64-76 vs 60 chars). Left out: professional_medicine
+# (long vignettes, median 580), college_medicine (long passages), the biology subjects.
+HI_SUBJECTS = ("anatomy", "clinical_knowledge", "medical_genetics", "nutrition", "virology")
+# Comparability gate (set before any run): base HiMed's Hindi dev accuracy must be within this many pp of its
+# 63.4% on the 388 for the Hindi set to count as MILU-like; otherwise stop and report.
+BASE_HI_ACC_388, COMPARABLE_PP = 0.634, 0.10
 
 def _item(item_id: str, question: str, options: dict, answer: str | None, language: str, raw: str | None = None) -> dict:
     from performance_eval.data_milu import _format_qwo
@@ -52,22 +43,17 @@ def _item(item_id: str, question: str, options: dict, answer: str | None, langua
             "n_options": len(options), "raw_prompt": raw, "user": build_prompt(qwo, len(options), language=language)}
 
 
-def build_hi(recs: list[dict], grams: set, training_users: set, n: int, rng: random.Random) -> list[dict]:
+def build_hi(rows: list[dict], grams: set, n: int, rng: random.Random) -> list[dict]:
+    """MMMLU Hindi rows (columns '', Question, A-D, Answer, Subject) in HI_SUBJECTS, 8-gram-decontaminated vs the 388."""
+    from performance_eval.data_milu import _clean
     from performance_eval.term_sft.build_sft import ngram_overlap
 
-    idx = list(range(len(recs)))
-    rng.shuffle(idx)
-    out = []
-    for i in idx:
-        prompt = recs[i].get("prompt")
-        if not isinstance(prompt, str) or prompt.strip() in training_users or ngram_overlap(prompt, grams):
-            continue
-        parsed = parse_corpus_mcq(prompt)
-        if parsed:
-            out.append(_item(f"fdhi:{i}", parsed["question"], parsed["options"], None, "hi", raw=prompt.strip()))
-            if len(out) >= n:
-                break
-    return out
+    ok = [r for r in rows if r.get("Subject") in HI_SUBJECTS and r.get("Answer") in ("A", "B", "C", "D")
+          and all(isinstance(r.get(k), str) and r[k].strip() for k in ("Question", "A", "B", "C", "D"))
+          and not ngram_overlap(" ".join(r[k] for k in ("Question", "A", "B", "C", "D")), grams)]
+    rng.shuffle(ok)
+    return [_item(f"mmmlu_hi:{r['Subject']}:{r['']}", _clean(r["Question"]), {l: _clean(r[l]) for l in "ABCD"},
+                  r["Answer"], "hi") for r in ok[:n]]
 
 
 def build_en(rows: list[dict], n: int, rng: random.Random) -> list[dict]:
@@ -81,18 +67,19 @@ def build_en(rows: list[dict], n: int, rng: random.Random) -> list[dict]:
 
 
 def cmd_devsets(args) -> None:
+    import csv
+
     from datasets import load_dataset
     from huggingface_hub import hf_hub_download
 
-    from performance_eval.term_sft.build_sft import HIMED_CORPUS, test_ngrams
     from performance_eval.gloss_items import _test_items
+    from performance_eval.term_sft.build_sft import test_ngrams
 
     grams = test_ngrams(_test_items([Path("performance_eval/data/excluded_items.csv"),
                                      Path("performance_eval/data/bad_translation_items.csv")], None))
-    training_users = {json.loads(l)["user"].strip() for p in DATA.glob("sft_*.jsonl")
-                      for l in p.read_text(encoding="utf-8").splitlines() if l.strip()}
-    recs = json.loads(Path(hf_hub_download(HIMED_CORPUS[0], HIMED_CORPUS[1], repo_type="dataset")).read_text(encoding="utf-8"))
-    hi = build_hi(recs, grams, training_users, N_DEV, random.Random(SEED))
+    path = hf_hub_download(MMMLU[0], MMMLU[1], repo_type="dataset", revision=MMMLU[2])
+    with open(path, encoding="utf-8", newline="") as f:
+        hi = build_hi(list(csv.DictReader(f)), grams, N_DEV, random.Random(SEED))
     en = build_en(list(load_dataset("openlifescienceai/medmcqa", split="validation")), N_DEV, random.Random(SEED))
     for lang, rows in (("hi", hi), ("en", en)):
         DEV[lang].write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
@@ -136,6 +123,12 @@ def check(base: dict, cand: dict) -> dict:
     return res
 
 
+def hi_comparable(base: dict) -> bool:
+    """Base HiMed's Hindi dev accuracy within COMPARABLE_PP of its accuracy on the 388 (pre-set gate)."""
+    acc = base["hi"]["accuracy"]
+    return acc is not None and abs(acc - BASE_HI_ACC_388) <= COMPARABLE_PP + 1e-9
+
+
 def choose(results: dict[str, dict]) -> str | None:
     """results: variant -> check() output. selfreplay if it passes every rule, else noreplay if it does, else None."""
     for v in VARIANTS:
@@ -164,7 +157,7 @@ def cmd_run(args) -> None:
         out = args.out_dir / f"{args.label}_{lang}.jsonl"
         gen.generate_resumable(items, out, model, tok, args.batch_size)
         rows = [r for r in gen.read_jsonl(out) if r["id"] in {i["id"] for i in items}]
-        summary[lang] = summarize(rows, has_key=lang == "en")
+        summary[lang] = summarize(rows, has_key=True)
     (args.out_dir / f"{args.label}_summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
@@ -174,10 +167,13 @@ def cmd_compare(args) -> None:
     base = load("base")
     cands = {v: load(v) for v in VARIANTS if (args.dir / f"{v}_summary.json").exists()}
     results = {v: check(base, c) for v, c in cands.items()}
-    pick = choose(results)
+    pick = choose(results) if hi_comparable(base) else None
     pct = lambda x: "n/a" if x is None else f"{x:.1%}"  # noqa: E731
     lines = ["# B8 format check (Phase B attempt 2; no 388 items)", "",
-             "Dev sets: 300 Hindi corpus MCQs (no answer key: no Hindi accuracy), 300 English MedMCQA validation items.",
+             "Dev sets: 300 Hindi MMMLU items (anatomy, clinical knowledge, medical genetics, nutrition, virology), "
+             "300 English MedMCQA validation items.",
+             f"Hindi comparability gate: base HiMed Hindi dev accuracy {pct(base['hi']['accuracy'])} vs {BASE_HI_ACC_388:.1%} "
+             f"on the 388 -> {'MILU-like' if hi_comparable(base) else 'NOT comparable: stop and report'}.",
              "Checkpoint per variant = its own `selection.json` best; greedy, 1,024 new tokens.", "",
              "| model | set | unparseable | has `## Response` | hit token limit | has `## Thinking` | median chars | accuracy |",
              "|---|---|---|---|---|---|---|---|"]

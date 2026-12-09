@@ -59,10 +59,16 @@ Both use `--val performance_eval/data/phase_b/sft_val.jsonl`.
 ## Format check (choose the variant; no 388 items involved)
 
 Run each variant's **selected checkpoint** (from its own `selection.json`) and **base HiMed** on:
-1. **Hindi dev set:** 300 Hindi MCQs from the MCQ part of HiMed-West_Corpus (seed 42), decontaminated against the
-   388 by 8-gram, none used in any training file. Before building it, confirm the prompt format lets
-   `performance_eval.analyze.score_rows(..., "first_letter")` read a letter; if not, render the items with the same
-   prompt builder `performance_eval/run.py` uses for `c0_baseline`.
+1. **Hindi dev set:** 300 items from OpenAI MMMLU Hindi (`openai/MMMLU`, `test/mmlu_HI-IN.csv`, revision pinned in
+   `format_check.MMMLU`; human-translated MMLU, MIT, answer key), subjects anatomy, clinical knowledge, medical
+   genetics, nutrition, virology (question length close to MILU's: median 64–76 vs 60 characters; professional/college
+   medicine and biology left out), seed 42, decontaminated against the 388 by 8-gram, rendered with `build_prompt`.
+   *Changed 2026-12-09 (user decision), before any tuned model was checked:* the original source, HiMed-West_Corpus
+   MCQs, had no answer key and gloss-heavy machine-translated Hindi; base HiMed was 37% unparseable / 31% cut off on it
+   vs 1.5% on the 388, so it did not stand in for MILU.
+   **Comparability gate (set before the base re-run):** base HiMed's Hindi dev accuracy must be within ±10 pp of its
+   63.4% on the 388 (53.4–73.4%). If not, stop and report; do not choose a variant from this set. The Hindi unparseable
+   rule (≤ 2 pp) is revisited only after the base re-run and before any variant is checked.
 2. **English dev set:** 300 English MedMCQA validation items (not train; seed 42), rendered with the same prompt builder
    `run.py` uses for `c0_en_google` (`--language en`).
 
