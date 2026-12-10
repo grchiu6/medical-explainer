@@ -75,5 +75,54 @@ revision, informed only by the failed guards.
 On items where both models gave a letter: Hindi 66.2% → 72.2% (n = 284), English 84.7% → 87.7% (n = 308).
 Selection-biased (looping items may be the harder ones); not used for the revision decision.
 
+## B8. Attempt 2 (replay revision): stopped at the format check, not scored
+
+Plan: `performance_eval/docs/2026-12-08-phase-b-revision-replay-plan.md`. Only the replay content may change; the
+variant is chosen on non-388 dev sets (`b8_format_check.md`) before any second run on the 388.
+**Outcome: no variant passed, so there is no attempt-2 score on the 388 and stage 1 has no valid result.**
+
+### Decisions made before any tuned model was checked (user, 2026-12-09)
+- **Hindi dev set.** The HiMed-West MCQs first planned had no answer key, and base HiMed was 37% unparseable on them, so
+  they were replaced by 300 MMMLU Hindi items (anatomy, clinical knowledge, medical genetics, nutrition, virology).
+  Base HiMed scored 46.0% there, outside the pre-set comparability range (53.4–73.4%), so the set is harder than MILU.
+  Its answer format matches the 388, though (1.0% unparseable, median 380 chars), and the Hindi set feeds only format
+  rules, so it was kept for format only. Hindi accuracy is descriptive.
+- **Self-replay dropped.** Base HiMed's greedy answers to 5,200 open-ended HiMed-West prompts: 842 kept,
+  3,879 cut off at 1,024 tokens, 479 loops (`b8_selfreplay_data_card.md`). That is far short of the 3,904 / 4,058
+  needed for the 20% share. The kept answers had a median of 1,849 chars, as long as attempt 1's replay. Base HiMed
+  itself rambles on open-ended prompts, so self-replay would not have removed the cause. Only `term_sft_95_noreplay`
+  was trained.
+
+### Format check: `term_sft_95_noreplay/checkpoint-488` (0.5 epoch; best held-out recall, 65.6%)
+
+| model | set | unparseable | has `## Response` | hit token limit | median chars | accuracy |
+|---|---|---|---|---|---|---|
+| base HiMed | hi | 1.0% | 99.3% | 0.3% | 380 | 46.0% |
+| no-replay | hi | **9.3%** | 92.0% | 0.0% | **176** | 44.0% |
+| base HiMed | en | 3.3% | 97.7% | 2.3% | 1,375 | 56.0% |
+| no-replay | en | 4.0% | 96.3% | 0.0% | **196** | 58.3% |
+
+Fails three rules: Hindi unparseable +8.3 pp (limit 2), Hindi median length 0.46× and English 0.14× (limit 0.5–2×).
+Passes English unparseable (+0.7 pp), English accuracy (+2.3 pp) and the `## Thinking` share.
+
+### What failed: the opposite of attempt 1
+- The model copied the term examples' one-line reasoning template. 268 of 300 Hindi answers open with
+  "‘<question>’ के लिए एक ही संक्षिप्त उत्तर है; इसलिए उसे संक्षेप में बताता हूँ"; English answers say
+  "'<question>' is a question that requires a single, brief answer. The response is: B." The reasoning section
+  shrank from 350 to 125 chars (Hindi) and from 1,347 to 161 (English).
+- 24 of the 28 unparseable Hindi answers drop the `## Response` heading. 20 of those still write a clear "C. …"
+  line, but only 9 of those 20 are correct; the scorer is fixed by the pre-registered rules and is not relaxed.
+  11 of the 12 unparseable English answers put the answer inside `## Thinking`.
+- Checkpoint-488 is the first saved checkpoint (0.5 epoch), so there is no earlier, less-drifted one to try.
+
+### Stage-1 conclusion
+Term SFT teaches the terms: held-out term recall roughly doubles, from about 33% to 63–66% in both attempts. But both
+replay settings also change the answer format in ways the pre-set guards catch. Long gloss-heavy replay makes answers
+long and looping; no replay makes the model copy the term examples' fixed short template. Under the one-revision rule
+there is no valid stage-1 score: the result is **inconclusive**, not negative. Accuracy barely moved on the dev sets
+even when the reasoning collapsed, which suggests base HiMed's long reasoning adds little on these MCQs. Any further
+attempt has to change the training data's format, not just the replay, and would be a new pre-registered design.
+
 ## Attempts scored on the 388 items
 1. `term_sft_100/checkpoint-631`: guards fail (English −12.9 pp, unparseable +24.5 pp). Hindi 53.4%.
+2. Attempt 2 (`term_sft_95_noreplay`): not scored; failed the format check (B8).
