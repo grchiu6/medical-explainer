@@ -81,6 +81,18 @@ share with `## Response`, share that hit the token limit, median answer length, 
 **Choose:** the variant that passes. If both pass, choose `selfreplay` (safer for the English guard).
 If neither passes, stop and report to the user; do not run on the 388.
 
+## Decisions after the base re-run and generation (2026-12-09, user; before any tuned model was checked)
+
+- **Hindi gate failed, set kept for format only.** Base HiMed scored 46.0% on the MMMLU Hindi dev set (gate 53.4–73.4%),
+  but its format there matches the 388 (1.0% unparseable, 99.3% with `## Response`, 0.3% cut off, median 380 chars).
+  The Hindi set feeds only format rules, so it stays; Hindi dev accuracy is reported descriptively. The Hindi
+  unparseable rule stays at ≤ 2 pp (base is 1.0%, so it is not noisy). `format_check compare` no longer blocks on the gate.
+- **Self-replay dropped; only `noreplay` is trained.** Base HiMed's greedy answers to the 5,200 open-ended prompts:
+  kept 842 (3,879 cut off at 1,024 tokens, 479 loops), vs 3,904 / 4,058 needed for the 20% share. Kept answers have a
+  median of 1,849 chars (p90 2,071), about as long as attempt 1's replay targets, so they would not remove the cause.
+  Base HiMed itself rambles and loops on open-ended prompts. `sft_train{,_full}_selfreplay.jsonl` are not written
+  (`b8_selfreplay_data_card.md`). The format check is run on `noreplay` only; it is chosen only if it passes every rule.
+
 ## Then
 1. Train the chosen variant at 100% (`sft_train_full_<variant>.jsonl`, run name `term_sft_100_<variant>`).
 2. Scored checkpoint = the 100% run's checkpoint at the chosen 95% run's `best.epoch_fraction` (runbook section 4 rule).

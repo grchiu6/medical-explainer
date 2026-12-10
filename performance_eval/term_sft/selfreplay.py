@@ -132,11 +132,14 @@ def cmd_build(args) -> None:
             pool.append(self_replay_example(g))
     lens = sorted(len(e["assistant"]) for e in pool)
 
-    out = {}
+    out, short = {}, []
     for tag, src in (("", "sft_train.jsonl"), ("_full", "sft_train_full.jsonl")):
         terms = [e for e in _read(DATA / src) if e["kind"] != "replay"]
         assert all(_in_mix(e) for e in terms), "term rows must already be the mixed term set"
-        out[f"sft_train{tag}_selfreplay"] = mix(terms, pool, random.Random(SEED))
+        try:
+            out[f"sft_train{tag}_selfreplay"] = mix(terms, pool, random.Random(SEED))
+        except ValueError as err:  # pool too small for the 20% share: no-replay files are still written
+            short.append(f"sft_train{tag}_selfreplay: not written ({err})")
         noreplay = list(terms)
         random.Random(SEED).shuffle(noreplay)
         out[f"sft_train{tag}_noreplay"] = noreplay
@@ -158,6 +161,7 @@ def cmd_build(args) -> None:
         f"- Replay share {REPLAY_SHARE:.0%} via `build_sft.mix`.", "",
         "| file | examples | self-replay examples |", "|---|---:|---:|",
         *(f"| {k}.jsonl | {len(v)} | {n_rep[k]} |" for k, v in out.items()), "",
+        *(f"- {s}" for s in short), *([""] if short else []),
         "Targets are model output, not human-verified; they carry whatever errors base HiMed makes.",
     ]
     CARD.write_text("\n".join(lines) + "\n", encoding="utf-8")

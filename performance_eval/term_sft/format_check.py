@@ -167,13 +167,15 @@ def cmd_compare(args) -> None:
     base = load("base")
     cands = {v: load(v) for v in VARIANTS if (args.dir / f"{v}_summary.json").exists()}
     results = {v: check(base, c) for v, c in cands.items()}
-    pick = choose(results) if hi_comparable(base) else None
+    # 2026-12-09 (user decision, before any variant was checked): base failed the gate (46%), but its Hindi format
+    # matches MILU's, and the Hindi set feeds only format rules, so the gate is reported, not used to block the pick.
+    pick = choose(results)
     pct = lambda x: "n/a" if x is None else f"{x:.1%}"  # noqa: E731
     lines = ["# B8 format check (Phase B attempt 2; no 388 items)", "",
              "Dev sets: 300 Hindi MMMLU items (anatomy, clinical knowledge, medical genetics, nutrition, virology), "
              "300 English MedMCQA validation items.",
              f"Hindi comparability gate: base HiMed Hindi dev accuracy {pct(base['hi']['accuracy'])} vs {BASE_HI_ACC_388:.1%} "
-             f"on the 388 -> {'MILU-like' if hi_comparable(base) else 'NOT comparable: stop and report'}.",
+             f"on the 388 -> {'MILU-like' if hi_comparable(base) else 'harder than MILU; accepted 2026-12-09 for format rules only (Hindi accuracy is descriptive)'}.",
              "Checkpoint per variant = its own `selection.json` best; greedy, 1,024 new tokens.", "",
              "| model | set | unparseable | has `## Response` | hit token limit | has `## Thinking` | median chars | accuracy |",
              "|---|---|---|---|---|---|---|---|"]

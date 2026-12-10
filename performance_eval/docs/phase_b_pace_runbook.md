@@ -135,6 +135,24 @@ PYTHONPATH=. venv/bin/python -m performance_eval.term_sft.selfreplay prompts --n
 ```
 Commit the four `sft_*_{selfreplay,noreplay}.jsonl` files and the card, push (ask first), `git pull` on PACE.
 
+## 3b–5b. As actually run (2026-12-09): no-replay only
+
+Self-replay kept only 842 answers (needed ≈4,058) and they are long, so only `noreplay` is trained (plan doc,
+"Decisions after the base re-run"). The no-replay files and the data card are committed; on PACE just `git pull`, then:
+```bash
+D=performance_eval/data/phase_b
+sbatch scripts/phase_b_train.sh --smoke $D/sft_train_noreplay.jsonl term_sft_95_noreplay --val $D/sft_val.jsonl
+```
+Check `$S/train/smoke_term_sft_95_noreplay/`: `checkpoint-2`, `checkpoint-4`, `recall.csv`, `selection.json`; `.err`
+has no OOM. Then (optional, checks the adapter path end to end) `sbatch scripts/phase_b_format_check.sh --smoke noreplay $S/train/smoke_term_sft_95_noreplay`, and:
+```bash
+rm -r $S/train/smoke_term_sft_95_noreplay $S/format_check_smoke
+sbatch scripts/phase_b_train.sh $D/sft_train_noreplay.jsonl term_sft_95_noreplay --val $D/sft_val.jsonl
+```
+After it finishes: `sbatch scripts/phase_b_format_check.sh noreplay $S/train/term_sft_95_noreplay`, copy back
+`noreplay_summary.json` next to `base_summary.json` and run `compare` as in section 5. Sections 4–5 below are the
+original two-variant version, kept for the record; skip their selfreplay commands.
+
 ## 4. Train both 95% variants (smoke first)
 
 ```bash
