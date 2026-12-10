@@ -7,6 +7,7 @@
 #     sbatch scripts/phase_b_format_check.sh [--smoke] base
 #     sbatch scripts/phase_b_format_check.sh [--smoke] selfreplay /home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/train/term_sft_95_selfreplay
 #     sbatch scripts/phase_b_format_check.sh [--smoke] noreplay   /home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/train/term_sft_95_noreplay
+# Attempt 3 (2026-12-10): labels mcqall / mcqcorrect with $S/train/term_sft_95_<label>.
 # --smoke: 8 items per set, output under format_check_smoke/. The adapter is the checkpoint named by the 95% run's
 # selection.json. Resumable (re-run the same command). ~1 h per model on an H100.
 # GPU: one H100 by default; override with e.g. sbatch --gres=gpu:a100:1 (never mi210/v100/rtx_6000).
@@ -31,8 +32,8 @@ if [ "${1:-}" == "--smoke" ]; then SUB="format_check_smoke"; ARGS=(--limit 8); s
 LABEL="${1:-}"
 case "$LABEL" in
     base) [ "$#" -eq 1 ] || { echo "ERROR: base takes no adapter dir"; exit 1; } ;;
-    selfreplay|noreplay) [ "$#" -eq 2 ] && [ -f "$2/selection.json" ] || { echo "ERROR: $LABEL needs a 95% training dir containing selection.json"; exit 1; } ;;
-    *) echo "ERROR: usage: sbatch $0 [--smoke] base | selfreplay <train_dir> | noreplay <train_dir>"; exit 1 ;;
+    selfreplay|noreplay|mcqall|mcqcorrect) [ "$#" -eq 2 ] && [ -f "$2/selection.json" ] || { echo "ERROR: $LABEL needs a 95% training dir containing selection.json"; exit 1; } ;;
+    *) echo "ERROR: usage: sbatch $0 [--smoke] base | {selfreplay|noreplay|mcqall|mcqcorrect} <train_dir>"; exit 1 ;;
 esac
 ADAPTER=()
 if [ "$LABEL" != "base" ]; then ADAPTER=(--adapter-run "$2"); fi

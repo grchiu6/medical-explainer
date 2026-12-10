@@ -88,3 +88,40 @@ def test_pick_checkpoint_nearest_fraction():
     assert pick([631, 1262, 1893, 2524, 2526], 0.5) == 631
     assert pick([631, 1262, 1893, 2524, 2526], 1.0) == 1262
     assert pick([631, 1262, 1893, 2524, 2526], 2.0) in (2524, 2526)  # same point
+
+
+# ---------- attempt 3 ----------
+
+def test_choose_by_accuracy():
+    from performance_eval.term_sft.format_check import choose_by_accuracy
+
+    ok, bad = {"r": (True, 0)}, {"r": (False, 0)}
+    cands = lambda a, c: {"mcqall": {"hi": {"accuracy": a}}, "mcqcorrect": {"hi": {"accuracy": c}}}  # noqa: E731
+    assert choose_by_accuracy({"mcqall": bad, "mcqcorrect": bad}, cands(0.5, 0.6)) is None
+    assert choose_by_accuracy({"mcqall": bad, "mcqcorrect": ok}, cands(0.6, 0.5)) == "mcqcorrect"
+    assert choose_by_accuracy({"mcqall": ok, "mcqcorrect": bad}, cands(0.4, 0.6)) == "mcqall"
+    both = {"mcqall": ok, "mcqcorrect": ok}
+    assert choose_by_accuracy(both, cands(150 / 300, 158 / 300)) == "mcqall"  # 2.7 pp: tie -> mcqall
+    assert choose_by_accuracy(both, cands(150 / 300, 159 / 300)) == "mcqcorrect"  # exactly 3 pp: not < 3
+    assert choose_by_accuracy(both, cands(0.6, 0.5)) == "mcqall"
+
+
+def _full_summary(acc_hi=0.46, unp=0.01, chars=380):
+    s = {"n": 300, "unparseable": unp, "response_share": 0.99, "thinking_share": 0.99, "hit_limit_share": 0.0,
+         "median_chars": chars}
+    return {"hi": {**s, "accuracy": acc_hi}, "en": {**s, "accuracy": 0.56}}
+
+
+def test_compare_attempt3_writes_b9(tmp_path):
+    from performance_eval.term_sft.format_check import main
+
+    for label, s in {"base": _full_summary(), "mcqall": _full_summary(0.48), "mcqcorrect": _full_summary(0.50),
+                     "noreplay": _full_summary(chars=100)}.items():
+        (tmp_path / f"{label}_summary.json").write_text(json.dumps(s))
+    main(["compare", "--attempt", "3", "--dir", str(tmp_path), "--report", str(tmp_path / "r.md")])
+    r = (tmp_path / "r.md").read_text()
+    assert "attempt 3" in r and "**mcqall**: PASS" in r and "**mcqcorrect**: PASS" in r and "noreplay" not in r
+    assert "Chosen variant: mcqall" in r and "gap < 3 pp" in r
+    main(["compare", "--dir", str(tmp_path), "--report", str(tmp_path / "r2.md")])
+    r2 = (tmp_path / "r2.md").read_text()
+    assert "**noreplay**: FAIL" in r2 and "mcqall" not in r2

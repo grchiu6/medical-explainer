@@ -25,6 +25,11 @@ N_DEV = 300
 DEV = {"hi": DATA / "format_dev_hi.jsonl", "en": DATA / "format_dev_en.jsonl"}
 REPORT = Path("performance_eval/analysis_outputs/phase_b/b8_format_check.md")
 VARIANTS = ("selfreplay", "noreplay")  # preference order when both pass
+# Attempt 3 (design 2026-12-10-phase-b-attempt3-mcq-replay-design.md): among passing variants, the higher Hindi dev
+# accuracy wins; a gap under TIE_PP goes to mcqall (its gain can be credited to the terms directly).
+ATTEMPT3 = ("mcqall", "mcqcorrect")
+TIE_PP = 0.03
+REPORT3 = Path("performance_eval/analysis_outputs/phase_b/b9_format_check.md")
 # Hindi dev source (2026-12-09): OpenAI MMMLU, human-translated MMLU, MIT; pinned revision.
 MMMLU = ("openai/MMMLU", "test/mmlu_HI-IN.csv", "325a01dc3e173cac1578df94120499aaca2e2504")
 # Medical subjects whose question length matches MILU's (median 64-76 vs 60 chars). Left out: professional_medicine
@@ -137,6 +142,15 @@ def choose(results: dict[str, dict]) -> str | None:
     return None
 
 
+def choose_by_accuracy(results: dict[str, dict], cands: dict[str, dict]) -> str | None:
+    """Attempt 3. results: variant -> check() output; cands: variant -> summary. None if no variant passes."""
+    passing = [v for v in ATTEMPT3 if v in results and all(ok for ok, _ in results[v].values())]
+    if len(passing) < 2:
+        return passing[0] if passing else None
+    gap = cands["mcqcorrect"]["hi"]["accuracy"] - cands["mcqall"]["hi"]["accuracy"]
+    return "mcqcorrect" if gap >= TIE_PP - 1e-9 else "mcqall"
+
+
 # ---------- GPU run ----------
 
 def resolve_adapter(run_dir: Path) -> Path:
@@ -165,13 +179,16 @@ def cmd_run(args) -> None:
 def cmd_compare(args) -> None:
     load = lambda label: json.loads((args.dir / f"{label}_summary.json").read_text())  # noqa: E731
     base = load("base")
-    cands = {v: load(v) for v in VARIANTS if (args.dir / f"{v}_summary.json").exists()}
+    variants = ATTEMPT3 if args.attempt == 3 else VARIANTS
+    cands = {v: load(v) for v in variants if (args.dir / f"{v}_summary.json").exists()}
     results = {v: check(base, c) for v, c in cands.items()}
     # 2026-12-09 (user decision, before any variant was checked): base failed the gate (46%), but its Hindi format
     # matches MILU's, and the Hindi set feeds only format rules, so the gate is reported, not used to block the pick.
-    pick = choose(results)
+    pick = choose_by_accuracy(results, cands) if args.attempt == 3 else choose(results)
     pct = lambda x: "n/a" if x is None else f"{x:.1%}"  # noqa: E731
-    lines = ["# B8 format check (Phase B attempt 2; no 388 items)", "",
+    title = ("# B9 format check (Phase B attempt 3; no 388 items)" if args.attempt == 3
+             else "# B8 format check (Phase B attempt 2; no 388 items)")
+    lines = [title, "",
              "Dev sets: 300 Hindi MMMLU items (anatomy, clinical knowledge, medical genetics, nutrition, virology), "
              "300 English MedMCQA validation items.",
              f"Hindi comparability gate: base HiMed Hindi dev accuracy {pct(base['hi']['accuracy'])} vs {BASE_HI_ACC_388:.1%} "
@@ -190,9 +207,14 @@ def cmd_compare(args) -> None:
         lines += [f"- {'pass' if ok else 'FAIL'}: {rule} (change {val:+.1%})" if "length" not in rule
                   else f"- {'pass' if ok else 'FAIL'}: {rule} (ratio {val:.2f})" for rule, (ok, val) in res.items()]
         lines.append("")
-    lines.append(f"**Chosen variant: {pick or 'NONE: stop and report to the user; do not run on the 388'}**"
-                 " (selfreplay if both pass).")
-    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    rule = (f" (rule: among passing variants, higher Hindi dev accuracy; gap < {TIE_PP * 100:.0f} pp -> mcqall)"
+            if args.attempt == 3 else " (selfreplay if both pass).")
+    lines.append(f"**Chosen variant: {pick or 'NONE: stop and report to the user; do not run on the 388'}**{rule}")
+    if args.attempt == 3 and len(cands) == 2:
+        gap = cands["mcqcorrect"]["hi"]["accuracy"] - cands["mcqall"]["hi"]["accuracy"]
+        lines.append(f"Hindi dev accuracy gap (mcqcorrect - mcqall): {gap * 100:+.1f} pp.")
+    report = args.report or (REPORT3 if args.attempt == 3 else REPORT)
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
@@ -201,14 +223,15 @@ def main(argv=None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("devsets")
     r = sub.add_parser("run")
-    r.add_argument("--label", required=True, choices=["base", *VARIANTS])
+    r.add_argument("--label", required=True, choices=["base", *VARIANTS, *ATTEMPT3])
     r.add_argument("--adapter-run", type=Path, default=None, help="the 95-percent training dir (has selection.json); omit for base")
     r.add_argument("--out-dir", type=Path, required=True)
     r.add_argument("--batch-size", type=int, default=32)
     r.add_argument("--limit", type=int, default=None, help="smoke test: first N items per set")
     c = sub.add_parser("compare")
     c.add_argument("--dir", type=Path, required=True)
-    c.add_argument("--report", type=Path, default=REPORT)
+    c.add_argument("--attempt", type=int, choices=[2, 3], default=2)
+    c.add_argument("--report", type=Path, default=None, help="default: b8_format_check.md (2) / b9_format_check.md (3)")
     args = ap.parse_args(argv)
     if args.cmd == "run" and (args.label == "base") == (args.adapter_run is not None):
         ap.error("--label base takes no --adapter-run; a variant label needs --adapter-run")
