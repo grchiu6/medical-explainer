@@ -222,6 +222,12 @@ def cmd_build(args) -> None:
         lines.append(f"| {l} | {st['prompts']} | {st['well_formed']} | {st['correct']} | {_q(lens[l], 0.5)} | "
                      f"{_q(lens[l], 0.9)} | {bm} | {drops or 'none'} |")
 
+    n_missing = sum(stats[l]["not_generated"] for l in stats)
+    if n_missing and not args.allow_missing:
+        lines += ["", f"**STOP: {n_missing} prompts were never generated (a shard missing from --gens?). "
+                      "No file written; pass every gens file, or --allow-missing on purpose.**"]
+        print("\n".join(lines))
+        raise SystemExit(1)
     out, err = {}, None
     try:
         for tag, src in (("", "sft_train.jsonl"), ("_full", "sft_train_full.jsonl")):
@@ -306,6 +312,7 @@ def main(argv=None) -> None:
     b = sub.add_parser("build")
     b.add_argument("--prompts", type=Path, default=PROMPTS_FILE)
     b.add_argument("--gens", type=Path, nargs="+", required=True, help="every generation file (all shards)")
+    b.add_argument("--allow-missing", action="store_true", help="build even if some prompts were never generated")
     args = ap.parse_args(argv)
     if args.cmd == "generate" and not 0 <= args.shard < args.num_shards:
         ap.error("need 0 <= --shard < --num-shards")

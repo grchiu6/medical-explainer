@@ -125,3 +125,15 @@ def test_compare_attempt3_writes_b9(tmp_path):
     main(["compare", "--dir", str(tmp_path), "--report", str(tmp_path / "r2.md")])
     r2 = (tmp_path / "r2.md").read_text()
     assert "**noreplay**: FAIL" in r2 and "mcqall" not in r2
+
+
+def test_compare_attempt3_stops_if_a_variant_summary_is_missing(tmp_path):
+    import pytest
+
+    from performance_eval.term_sft.format_check import main
+
+    for label, s in {"base": _full_summary(), "mcqcorrect": _full_summary(0.50)}.items():
+        (tmp_path / f"{label}_summary.json").write_text(json.dumps(s))
+    with pytest.raises(SystemExit, match="mcqall_summary.json"):
+        main(["compare", "--attempt", "3", "--dir", str(tmp_path), "--report", str(tmp_path / "r.md")])
+    assert not (tmp_path / "r.md").exists()

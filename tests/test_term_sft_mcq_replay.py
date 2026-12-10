@@ -161,7 +161,7 @@ def test_build_writes_nothing_when_short(tmp_path, monkeypatch):
 
 
 def test_replayonly_equals_full_correct_replay_rows(tmp_path, monkeypatch):
-    mcq_replay.main(_setup_build(tmp_path, monkeypatch, n_hi=40, n_en=12))
+    mcq_replay.main(_setup_build(tmp_path, monkeypatch, n_hi=40, n_en=12) + ["--allow-missing"])
     read = lambda n: [json.loads(l) for l in (tmp_path / n).read_text().splitlines()]  # noqa: E731
     full_c = read("sft_train_full_mcqcorrect.jsonl")
     ctrl = read("sft_replayonly_full_mcqcorrect.jsonl")
@@ -171,3 +171,12 @@ def test_replayonly_equals_full_correct_replay_rows(tmp_path, monkeypatch):
     assert not any(e["kind"] == "replay" for e in read("sft_train_mcqall.jsonl"))
     card = (tmp_path / "card.md").read_text()
     assert "not_generated" in card and "sft_replayonly_full_mcqcorrect.jsonl" in card
+
+
+def test_build_stops_when_prompts_were_not_generated(tmp_path, monkeypatch):
+    argv = _setup_build(tmp_path, monkeypatch, n_hi=40, n_en=12)  # one prompt never generated
+    with pytest.raises(SystemExit):
+        mcq_replay.main(argv)
+    assert not list(tmp_path.glob("sft_*mcq*.jsonl"))
+    mcq_replay.main(argv + ["--allow-missing"])
+    assert (tmp_path / "sft_train_mcqall.jsonl").exists()

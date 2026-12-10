@@ -180,6 +180,9 @@ def cmd_compare(args) -> None:
     load = lambda label: json.loads((args.dir / f"{label}_summary.json").read_text())  # noqa: E731
     base = load("base")
     variants = ATTEMPT3 if args.attempt == 3 else VARIANTS
+    missing = [f"{v}_summary.json" for v in variants if not (args.dir / f"{v}_summary.json").exists()]
+    if args.attempt == 3 and missing:  # the accuracy rule compares both variants; never choose with one missing
+        raise SystemExit(f"missing {', '.join(missing)} in {args.dir}: run/copy both format checks first")
     cands = {v: load(v) for v in variants if (args.dir / f"{v}_summary.json").exists()}
     results = {v: check(base, c) for v, c in cands.items()}
     # 2026-12-09 (user decision, before any variant was checked): base failed the gate (46%), but its Hindi format
