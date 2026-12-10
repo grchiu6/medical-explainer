@@ -202,3 +202,112 @@ sbatch scripts/performance_milu_run.sh himed_lora c0_baseline_attempt2 $EX
 sbatch scripts/performance_milu_run.sh himed_lora c0_en_google_attempt2 --language en $EX --translations performance_eval/data/milu_en/translations_google.jsonl
 ```
 No `--limit` smoke on the 388 is needed: the adapter loading path was already exercised by the format check.
+
+---
+
+# Attempt 3 (MCQ self-replay) — design `2026-12-10-phase-b-attempt3-mcq-replay-design.md`, plan `2026-12-10-phase-b-attempt3-mcq-replay-plan.md`
+
+Nothing here touches the 388 items until step 7, which needs the user's go **and** the user's answer to the design's
+open questions (p < 0.025; 3 pp tie → `mcqall`; with `mcqcorrect`, the control comparison decides).
+`S=/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b`, `D=performance_eval/data/phase_b`. Every `sbatch` from
+the repo root on PACE after `git pull`. The prompts file `$D/mcq_replay_prompts.jsonl` (12,858 Hindi + 3,000 English)
+is committed.
+
+## 1. Smoke tests (≈10–15 min each; submit together)
+
+```bash
+sbatch scripts/phase_b_mcq_replay_gen.sh --smoke hi
+sbatch scripts/phase_b_mcq_replay_gen.sh --smoke en
+```
+Check the last lines of each `.out` log (`$SCRATCH/logs/phase-b-mcqreplay-<jobid>.out`): `rows: 16`, `hit token limit`
+0–1, `has ## Response` ≈ 16. The `.err` log has no CUDA OOM. Then `rm $S/mcq_replay/smoke_gens_*.jsonl`.
+
+## 2. Generation (3 jobs, submit together; each resumable by re-running the same command)
+
+```bash
+sbatch scripts/phase_b_mcq_replay_gen.sh hi 0 2
+sbatch scripts/phase_b_mcq_replay_gen.sh hi 1 2
+sbatch scripts/phase_b_mcq_replay_gen.sh en
+```
+≈2–3 h each on an H100 (6,429 / 6,429 / 3,000 prompts). If one is killed at the 6 h limit, re-submit the same line.
+
+## 3. Copy back, build the training files (laptop, worktree root)
+
+```bash
+scp '<pace-login>:/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/mcq_replay/gens_*.jsonl' performance_eval/data/phase_b/raw/
+PYTHONPATH=. ../../venv/bin/python -m performance_eval.term_sft.mcq_replay build \
+    --gens performance_eval/data/phase_b/raw/gens_hi_0of2.jsonl performance_eval/data/phase_b/raw/gens_hi_1of2.jsonl performance_eval/data/phase_b/raw/gens_en.jsonl
+```
+Read `analysis_outputs/phase_b/b9_mcq_replay_data_card.md`: `not_generated` should be 0; well-formed median length near
+base (hi ≈ 380, en ≈ 1,375 chars). If it prints **STOP** (a pool is short), stop and report. Otherwise commit the five
+`sft_*mcq*.jsonl` files and the card, push (ask first), and `git pull` on PACE.
+
+## 4. Train both 95% variants (smoke first)
+
+```bash
+sbatch scripts/phase_b_train.sh --smoke $D/sft_train_mcqall.jsonl term_sft_95_mcqall --val $D/sft_val.jsonl
+```
+Check `$S/train/smoke_term_sft_95_mcqall/`: `checkpoint-2`, `checkpoint-4`, `recall.csv`, `selection.json`; no OOM.
+Optional end-to-end adapter check: `sbatch scripts/phase_b_format_check.sh --smoke mcqall $S/train/smoke_term_sft_95_mcqall`.
+Then:
+```bash
+rm -r $S/train/smoke_term_sft_95_mcqall $S/format_check_smoke
+sbatch scripts/phase_b_train.sh $D/sft_train_mcqall.jsonl     term_sft_95_mcqall     --val $D/sft_val.jsonl
+sbatch scripts/phase_b_train.sh $D/sft_train_mcqcorrect.jsonl term_sft_95_mcqcorrect --val $D/sft_val.jsonl
+```
+Settings come from `train_lora.CFG` (same as attempts 1–2). ≈2.5 h each, in parallel.
+
+## 5. Format check of both variants (after both trainings finish)
+
+Base HiMed's dev summary from attempt 2 is reused (same dev sets, same base model, same decoding); do not re-run it.
+```bash
+sbatch scripts/phase_b_format_check.sh mcqall     $S/train/term_sft_95_mcqall
+sbatch scripts/phase_b_format_check.sh mcqcorrect $S/train/term_sft_95_mcqcorrect
+```
+Copy back and choose (laptop):
+```bash
+scp '<pace-login>:/home/hice1/gchiu6/scratch/performance_eval_outputs/phase_b/format_check/mcq*_summary.json' performance_eval/outputs/phase_b/format_check/
+PYTHONPATH=. ../../venv/bin/python -m performance_eval.term_sft.format_check compare --attempt 3 --dir performance_eval/outputs/phase_b/format_check
+```
+Writes `analysis_outputs/phase_b/b9_format_check.md`. If it prints NONE: stop and report; nothing runs on the 388.
+
+## 6. Train the chosen variant at 100% (`<v>` = `mcqall` or `mcqcorrect`)
+
+```bash
+sbatch scripts/phase_b_train.sh $D/sft_train_full_<v>.jsonl term_sft_100_<v>
+# only if <v> = mcqcorrect, in the same submit: the replay-only control
+sbatch scripts/phase_b_train.sh $D/sft_replayonly_full_mcqcorrect.jsonl replay_only_100_mcqcorrect
+```
+Pick the scored checkpoint(s) (same epoch fraction as the 95% run's `selection.json`):
+```bash
+python -m performance_eval.term_sft.pick_checkpoint --selection $S/train/term_sft_95_<v>/selection.json --run $S/train/term_sft_100_<v>
+python -m performance_eval.term_sft.pick_checkpoint --selection $S/train/term_sft_95_mcqcorrect/selection.json --run $S/train/replay_only_100_mcqcorrect   # control only
+```
+
+## 7. Scoring on the 388 — DO NOT RUN until the user says go
+
+```bash
+EX="--exclude-file performance_eval/data/excluded_items.csv --exclude-file performance_eval/data/bad_translation_items.csv"
+export HIMED_ADAPTER=<term_sft_100_<v> checkpoint printed by pick_checkpoint>
+sbatch scripts/performance_milu_run.sh himed_lora c0_baseline_attempt3 $EX
+sbatch scripts/performance_milu_run.sh himed_lora c0_en_google_attempt3 --language en $EX --translations performance_eval/data/milu_en/translations_google.jsonl
+# only if <v> = mcqcorrect: the control, same commands
+export HIMED_ADAPTER=<replay_only_100_mcqcorrect checkpoint printed by pick_checkpoint>
+sbatch scripts/performance_milu_run.sh himed_lora c0_baseline_attempt3_control $EX
+sbatch scripts/performance_milu_run.sh himed_lora c0_en_google_attempt3_control --language en $EX --translations performance_eval/data/milu_en/translations_google.jsonl
+```
+(`sbatch` takes the exported `HIMED_ADAPTER` at submit time, so export before each pair.)
+
+## 8. Verdict (laptop)
+
+```bash
+scp '<pace-login>:/home/hice1/gchiu6/scratch/performance_eval_outputs/milu_hi_med/himed_lora_c0_*attempt3*_raw.csv*' performance_eval/outputs/phase_b/
+PYTHONPATH=. ../../venv/bin/python -m performance_eval.term_sft.attempt3_report --chosen <v> \
+    --base-hi performance_eval/outputs/milu_hi_med/himed_c0_baseline_raw.csv \
+    --base-en performance_eval/outputs/milu_en_med/himed_c0_en_google_raw.csv \
+    --cand-hi performance_eval/outputs/phase_b/himed_lora_c0_baseline_attempt3_raw.csv \
+    --cand-en performance_eval/outputs/phase_b/himed_lora_c0_en_google_attempt3_raw.csv \
+    --out performance_eval/analysis_outputs/phase_b/b9_attempt3_report.md
+# mcqcorrect adds: --control-hi performance_eval/outputs/phase_b/himed_lora_c0_baseline_attempt3_control_raw.csv \
+#                  --control-en performance_eval/outputs/phase_b/himed_lora_c0_en_google_attempt3_control_raw.csv
+```

@@ -1,7 +1,7 @@
-# Phase B attempt 3: MCQ self-replay (design, awaiting user approval)
+# Phase B attempt 3: MCQ self-replay (design, approved)
 
-Status: drafted 2026-12-10 from the user's proposal; user approved it for implementation 2026-12-10 (to be built by
-a fresh session). The two open questions at the end (Bonferroni threshold, 3 pp tie rule) must be confirmed by the
+Status: drafted 2026-12-10 from the user's proposal; user approved it for implementation 2026-12-10; built 2026-12-10 per
+`2026-12-10-phase-b-attempt3-mcq-replay-plan.md` (runbook "Attempt 3"). The two open questions at the end (Bonferroni threshold, 3 pp tie rule) must be confirmed by the
 user before anything is scored on the 388; they do not block building. Branch `perf/step1-diagnostic`,
 worktree `.worktrees/step1`. Background: `analysis_outputs/phase_b/b5_b6_b7_report.md` (B7 attempt 1, B8 attempt 2).
 
